@@ -13,7 +13,8 @@ Features:
 Usage:
   python3 ig_autopublisher.py --dry-run
   python3 ig_autopublisher.py --post-id P01 --dry-run
-  python3 ig_autopublisher.py               # publishes any post due at or before current EST time
+  python3 ig_autopublisher.py --reserve --post-id P01
+  python3 ig_autopublisher.py --reserved --post-id P01
 """
 
 import argparse
@@ -27,13 +28,17 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_DIR = Path(__file__).resolve().parent
 SCHEDULE_CSV = BASE_DIR / "04_later_schedule_week1.csv"
 STATE_FILE = BASE_DIR / "published_state.json"
 VISUALS_DIR = BASE_DIR / "visuals"
 
-EST = timezone(timedelta(hours=-5))
+EST = ZoneInfo("America/New_York")
 
 
 def load_dotenv(env_path: Path) -> None:
@@ -174,19 +179,33 @@ def main() -> None:
     parser.add_argument("--post-id", default=None, help="Publish a specific post_id (e.g. P01) regardless of clock")
     parser.add_argument("--dry-run", action="store_true", help="Validate files and print API payloads without publishing")
     parser.add_argument("--max-per-run", type=int, default=1, help="Max due posts to publish in one cron invocation")
+    parser.add_argument("--reserve", action="store_true", help="Reserve one due post without publishing")
+    parser.add_argument("--reserved", action="store_true", help="Publish the reserved post specified by --post-id")
     args = parser.parse_args()
+
+    if args.reserve and (args.dry_run or args.reserved):
+        parser.error("--reserve cannot be combined with --dry-run or --reserved")
+    if not (args.reserve or args.reserved or args.dry_run):
+        parser.error("Reserve the post before publishing with --reserved")
 
     api_base = os.environ.get("IG_GRAPH_API_BASE", "https://graph.facebook.com/v21.0").rstrip("/")
     ig_user_id = os.environ.get("IG_USER_ID", "")
     token = os.environ.get("IG_ACCESS_TOKEN", "")
     media_base_url = os.environ.get("PUBLIC_MEDIA_BASE_URL", "https://YOUR_PUBLIC_HOST/visuals")
 
-    if not args.dry_run and (not ig_user_id or not token or "YOUR_PUBLIC_HOST" in media_base_url):
+    if not args.dry_run and not args.reserve and (not ig_user_id or not token or "YOUR_PUBLIC_HOST" in media_base_url):
         print("ERROR: Missing IG_USER_ID, IG_ACCESS_TOKEN, or PUBLIC_MEDIA_BASE_URL in .env / environment.", file=sys.stderr)
         print("Copy .env.example -> .env and fill your official Meta Graph API credentials first.", file=sys.stderr)
         sys.exit(1)
 
     state = load_state()
+    state.setdefault("pending", {})
+    if args.reserved and not args.post_id:
+        parser.error("--reserved requires --post-id")
+    if args.reserved and args.post_id not in state["pending"]:
+        parser.error("The requested post has no pending reservation")
+    if state["pending"] and not args.reserved and not args.dry_run:
+        raise RuntimeError("A previous publication is pending; check Instagram and reconcile published_state.json before retrying.")
     now_est = datetime.now(EST)
     published_count = 0
 
@@ -196,6 +215,8 @@ def main() -> None:
     for row in rows:
         pid = row["post_id"].strip()
         if pid in state["published"]:
+            continue
+        if args.reserved and pid not in state["pending"]:
             continue
 
         sched_dt = datetime.strptime(
@@ -207,7 +228,7 @@ def main() -> None:
             if pid != args.post_id:
                 continue
         else:
-            if sched_dt > now_est:
+            if sched_dt > now_est or now_est - sched_dt > timedelta(hours=2):
                 continue
 
         fmt = row["format"].strip().lower()
@@ -221,6 +242,12 @@ def main() -> None:
         public_urls = [build_public_url(media_base_url, rel) for rel in rel_files]
         caption = row["caption"].strip()
         hashtags = row.get("first_comment_hashtags", "").strip()
+
+        if args.reserve:
+            state["pending"][pid] = {"reserved_at": now_est.isoformat()}
+            save_state(state)
+            print(f"RESERVED_POST_ID={pid}")
+            return
 
         if args.dry_run:
             print(f"[DRY-RUN] Ready to publish {pid} ({fmt.upper()}) scheduled {sched_dt.isoformat()}")
@@ -237,15 +264,18 @@ def main() -> None:
             else:
                 raise ValueError(f"Unsupported format: {fmt}")
 
-            if hashtags:
-                post_first_comment(api_base, media_id, token, hashtags)
-
             state["published"][pid] = {
                 "ig_media_id": media_id,
                 "published_at_est": now_est.isoformat(),
                 "format": fmt,
             }
+            state["pending"].pop(pid, None)
             save_state(state)
+            if hashtags:
+                try:
+                    post_first_comment(api_base, media_id, token, hashtags)
+                except Exception as exc:
+                    print(f"[{pid}] Published, but first comment failed: {exc}", file=sys.stderr)
             print(f"[{pid}] Published successfully! IG Media ID: {media_id}")
             published_count += 1
 
