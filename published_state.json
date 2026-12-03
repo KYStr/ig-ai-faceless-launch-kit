@@ -4,11 +4,12 @@
       "ig_media_id": "18649012327054623",
       "published_at_est": "2026-12-03T16:44:43.058381-05:00",
       "format": "carousel"
+    },
+    "P02": {
+      "ig_media_id": "18140758012632226",
+      "published_at_est": "2026-12-03T17:55:30.064773-05:00",
+      "format": "reel"
     }
   },
-  "pending": {
-    "P02": {
-      "reserved_at": "2026-12-03T17:55:28.625507-05:00"
-    }
-  }
+  "pending": {}
 }
