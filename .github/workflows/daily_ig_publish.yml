@@ -1,0 +1,53 @@
+name: Daily Instagram Auto-Publisher
+
+on:
+  schedule:
+    # 09:00 AM EST (14:00 UTC) & 06:00 PM EST (23:00 UTC) every day
+    - cron: "0 14,23 * * *"
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Optional specific post_id to publish now (e.g. P01)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run only (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Instagram Graph API Auto-Publisher
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.post_id }}" ]; then
+            ARGS="$ARGS --post-id ${{ github.event.inputs.post_id }}"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 ig_autopublisher.py $ARGS
+
+      - name: Commit updated published_state.json
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "PromptStack Bot"
+          git config user.email "bot@promptstack.local"
+          git add published_state.json
+          git diff --staged --quiet || git commit -m "chore: update published_state.json"
+          git push
