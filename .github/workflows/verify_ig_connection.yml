@@ -1,0 +1,24 @@
+name: Verify Instagram Connection
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify account access without publishing
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          account = os.environ['IG_USER_ID']
+          params = urllib.parse.urlencode({'fields': 'id,username', 'access_token': os.environ['IG_ACCESS_TOKEN']})
+          with urllib.request.urlopen(f'https://graph.facebook.com/v21.0/{account}?{params}', timeout=30) as response:
+              data = json.load(response)
+          if data.get('id') != account:
+              raise RuntimeError('Unexpected Instagram account')
+          print('Authorized Instagram account:', data.get('username', '(username unavailable)'))
+          PY
