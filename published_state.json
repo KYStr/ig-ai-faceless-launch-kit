@@ -1,8 +1,10 @@
 {
-  "published": {},
-  "pending": {
+  "published": {
     "P01": {
-      "reserved_at": "2026-12-03T16:44:41.524349-05:00"
+      "ig_media_id": "18649012327054623",
+      "published_at_est": "2026-12-03T16:44:43.058381-05:00",
+      "format": "carousel"
     }
-  }
+  },
+  "pending": {}
 }
