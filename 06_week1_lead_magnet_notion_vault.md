@@ -5,7 +5,7 @@
 ---
 
 # ⚡ The 2027 AI Leverage Stack
-*Curated by **@promptstack.ai** — Replace 10+ hours/week of busywork without hiring a team.*
+*Curated by **@agentkystr** — Replace 10+ hours/week of busywork without hiring a team.*
 
 > **Bookmark this page** — updated monthly with only tools we actually test.
 

@@ -51,7 +51,7 @@ Set up these automated DM triggers in ManyChat (Free tier supports up to 1,000 c
 Copy this into a 1-page **Notion page** or **Canva PDF** once you cross 15K+ followers (update metrics weekly):
 
 ```markdown
-# PromptStack (@promptstack.ai) — Partner Media Kit
+# PromptStack (@agentkystr) — Partner Media Kit
 
 **Audience:** English-speaking founders, tech professionals, marketers & solopreneurs (68%+ US/UK/CA/AU).
 **Content Focus:** Actionable AI tools, no-code automation, and productivity stacks.
@@ -71,7 +71,7 @@ Copy this into a 1-page **Notion page** or **Canva PDF** once you cross 15K+ fol
 | **Add-On: Usage Rights** | 30-day paid ad whitelisting / raw MP4 delivery | +\$300 | +\$600 |
 
 *Disclosure: All paid partnerships comply with FTC & Instagram Paid Partnership guidelines.*
-**Booking:** partners@promptstack-media.com
+**Booking:** partners@glossquote.com
 ```
 
 ---
@@ -93,19 +93,19 @@ Are you looking for a single launch test post, or a 30-day 4-post sprint to driv
 *Where to find sponsors:* Product Hunt daily launches, Futurepedia, "There's An AI For That", and SaaS brands already running IG ads in the Meta Ad Library.
 
 ```text
-Subject: Idea for [Brand Name] x @promptstack.ai (AI workflows page)
+Subject: Idea for [Brand Name] x @agentkystr (AI workflows page)
 
 Hi [First Name],
 
 Saw [Brand Name] trending on [Product Hunt / Meta Ads] — your [specific feature] fits our exact audience of US/global solo operators and tech professionals.
 
-We run @promptstack.ai ([XX]K followers, [XXX]K monthly reach in the AI productivity niche). Unlike generic meme pages, we run comment-to-DM funnels that send viewers straight to a product trial link.
+We run @agentkystr ([XX]K followers, [XXX]K monthly reach in the AI productivity niche). Unlike generic meme pages, we run comment-to-DM funnels that send viewers straight to a product trial link.
 
 I already mapped out a 20-second faceless tutorial hook showing how [Brand Name] replaces [pain point]. Happy to send the 3-bullet concept + media kit if you're testing creator channels this month.
 
 Best,
 [Your Name / Alias]
-PromptStack Media
+GlossQuote Media
 ```
 
 ---

@@ -1,4 +1,4 @@
-# PromptStack (`@promptstack.ai`) — Zero-SaaS Faceless AI Instagram Engine
+# AgentKystr (`@agentkystr`) — Zero-SaaS Faceless AI Instagram Engine
 
 Complete self-hosted Week-1 launch kit & automated content pipeline (**\$0/mo Canva Pro & Later replacement**).  
 Produces and auto-publishes **14 English AI posts/week** (7 Carousels + 7 Faceless Reels).

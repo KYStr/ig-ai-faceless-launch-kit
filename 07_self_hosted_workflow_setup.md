@@ -20,7 +20,7 @@
 
 我們自建的 `ig_autopublisher.py` 走的是 **Meta 官方合法 API**，不會被當外掛封號：
 
-1. 建立一個空的 Facebook 粉專（例如 `PromptStack Media`，設不公開給熟人也沒關係），在 IG 設定中將你的專業 IG 帳號連結到此粉專。
+1. 建立一個空的 Facebook 粉專（例如 `GlossQuote Media`，設不公開給熟人也沒關係），在 IG 設定中將你的專業 IG 帳號連結到此粉專。
 2. 前往 [Meta for Developers](https://developers.facebook.com/) → 建立一個新 App（類型選 **Business / 商業**）→ 新增 **Instagram Graph API** 產品。
 3. 在 Graph API Explorer 勾選權限：
    - `instagram_basic`

@@ -21,7 +21,7 @@ Open **ViralFindr** (or manually check the "Reels" tab of 10 benchmark English A
 Paste the scraped viral transcript/headline into ChatGPT/Claude with this exact prompt:
 
 ```text
-You are the lead content strategist for @promptstack.ai, an English faceless Instagram authority page teaching busy professionals and solopreneurs practical AI tools, prompts, and workflows.
+You are the lead content strategist for @agentkystr, an English faceless Instagram authority page teaching busy professionals and solopreneurs practical AI tools, prompts, and workflows.
 
 Brand voice: Sharp, zero-fluff, Silicon Valley editorial, high-agency, concise (grade 6 reading level). No cringe emojis, no "In today's fast-paced world", no generic fluff.
 
@@ -30,7 +30,7 @@ Here is a viral reference post that performed well in our niche:
 
 Task:
 1. Extract the psychological hook structure (WHY people stopped scrolling).
-2. Rewrite it from scratch for @promptstack.ai using fresh, accurate 2026–2027 AI tools and concrete steps.
+2. Rewrite it from scratch for @agentkystr using fresh, accurate 2026–2027 AI tools and concrete steps.
 3. Output either:
    - A 5-slide Instagram Carousel (Slide 1: Scroll-stopping hook <12 words; Slides 2-4: Actionable value cards with tool name + exact use case; Slide 5: Save + Comment DM trigger CTA), OR
    - A 15-25s Faceless Reel script (0-3s Visual/Text Hook, 3-20s punchy voiceover beats with on-screen caption cues, 20-25s loopable CTA) + a short caption under 40 characters.
@@ -64,18 +64,17 @@ Task:
 - **Slide 5 (CTA):**
   - Tag: `FREE RESOURCE`
   - Headline: `Want the full 50+ AI Tool Directory?`
-  - Body: `Comment "STACK" below and I'll DM you the exact Notion vault for free. Save this post for later.`
+  - Body: `Save this post and follow @agentkystr for more practical AI ideas.`
 - **Caption:**
   ```text
   Most people pay for 10 subscriptions they barely open.
   These tools actually buy back your time.
 
-  Comment "STACK" and I'll send you the full 50+ AI tool vault (free).
+  Explore free browser tools via the link in bio.
   Save this before you forget. 👇
 
   #aitools #aiproductivity #solopreneur #aiworkflows #techstack
   ```
-- **ManyChat Trigger Keyword:** `STACK`
 
 #### Post 02 — Faceless Reel (6:00 PM EST) | Pillar: Prompt Hack
 - **Viral Hook Pattern:** *Pain-Point Fix (10-second transformation)*
@@ -86,12 +85,11 @@ Task:
   - `[3–8s]` "It loves words like 'delve', 'tapestry', and 'game-changer'."
   - `[8–14s]` "Fix it in 5 seconds. Paste this line at the bottom of your prompt:"
   - `[14–18s]` "'Write at a 7th-grade level. Cut fluff. Vary sentence length. Ban buzzwords.'"
-  - `[18–21s]` "Save this and comment HUMAN for my full anti-robot prompt."
+  - `[18–21s]` "Save this rule before your next draft. Follow @agentkystr."
 - **Short Caption (34 chars — optimized for 1.31x reach):**
   ```text
-  Comment "HUMAN" for the prompt. 👇
+  Save this prompt rule for later. 👇
   ```
-- **ManyChat Trigger Keyword:** `HUMAN`
 
 ---
 
@@ -118,17 +116,16 @@ Task:
 - **Slide 5 (CTA):**
   - Tag: `COPY-PASTE VAULT`
   - Headline: `Never write a weak prompt again.`
-  - Body: `Bookmark this carousel and comment "PROMPT" to get our 25-framework cheat sheet via DM.`
+  - Body: `Save this carousel for your next AI session and follow @agentkystr for daily frameworks.`
 - **Caption:**
   ```text
   Bad outputs aren't an AI problem. They're a context problem.
 
   Save these 4 frameworks for your next session.
-  Comment "PROMPT" for the PDF cheat sheet. ⚡
+  Save these 3 prompt frameworks and follow @agentkystr. ⚡
 
   #promptengineering #chatgpttips #claudetips #aiworkflow #worksmarter
   ```
-- **ManyChat Trigger Keyword:** `PROMPT`
 
 #### Post 04 — Faceless Reel (6:00 PM EST) | Pillar: Hidden Tools
 - **Viral Hook Pattern:** *Curiosity / "Feels Illegal to Know"*
@@ -143,7 +140,6 @@ Task:
   ```text
   Save this before you lose it. 📌
   ```
-- **ManyChat Trigger Keyword:** *(None — pure Save/Share viral push)*
 
 ---
 
@@ -170,17 +166,16 @@ Task:
 - **Slide 5 (CTA):**
   - Tag: `WORKFLOW BLUEPRINT`
   - Headline: `Build systems, not another job.`
-  - Body: `Comment "SYSTEM" and I'll DM you the exact diagram + tool links. Follow @promptstack.ai for daily blueprints.`
+  - Body: `Save this blueprint for later and follow @agentkystr for daily AI workflow guides.`
 - **Caption:**
   ```text
   Leverage used to require funding and 10 employees.
   Now it requires 4 clean automations.
 
-  Comment "SYSTEM" for the workflow blueprint. 👇
+  Save this blueprint for later. 👇
 
   #aiautomation #nocode #onepersonbusiness #solopreneur #digitalleverage
   ```
-- **ManyChat Trigger Keyword:** `SYSTEM`
 
 #### Post 06 — Faceless Reel (6:00 PM EST) | Pillar: Contrarian Hot Take
 - **Viral Hook Pattern:** *Bold Opinion / Debate Magnet*
@@ -239,12 +234,11 @@ Task:
   - `[0–3s]` "Stop paying $2,000 for a basic landing page."
   - `[3–9s]` "Step 1: Describe your offer, audience, and dark aesthetic in 3 sentences."
   - `[9–15s]` "Step 2: Generate the responsive layout, mobile view, and copy in 60 seconds."
-  - `[15–19s]` "Step 3: Connect your domain and ship. Comment SITE for the exact prompt."
+  - `[15–19s]` "Step 3: Review every detail and connect your custom domain. Save this checklist."
 - **Short Caption (32 chars):**
   ```text
-  Comment "SITE" for the prompt. ⚡
+  Save this 3-step workflow. ⚡
   ```
-- **ManyChat Trigger Keyword:** `SITE`
 
 ---
 
@@ -271,16 +265,15 @@ Task:
 - **Slide 5 (CTA):**
   - Tag: `FREE TEMPLATE`
   - Headline: `Your brain is for having ideas, not holding them.`
-  - Body: `Comment "BRAIN" and I'll DM you our clean Notion Second Brain template.`
+  - Body: `Save this 3-step setup to build this weekend and follow @agentkystr for more workflows.`
 - **Caption:**
   ```text
   If your best ideas live in random screenshots and sticky notes, you need a capture system.
 
-  Comment "BRAIN" for the free template. 🧠
+  Save this 3-step capture system for later. 🧠
 
   #secondbrain #notiontemplate #aiproductivity #systems #focus
   ```
-- **ManyChat Trigger Keyword:** `BRAIN`
 
 #### Post 10 — Faceless Reel (6:00 PM EST) | Pillar: Work Pain Point
 - **Viral Hook Pattern:** *Relatable Daily Friction*
@@ -321,7 +314,7 @@ Task:
 - **Slide 5 (CTA):**
   - Tag: `SAVE FOR LATER`
   - Headline: `Better questions = better income.`
-  - Body: `Save this post so you have all 3 prompts on hand. Follow @promptstack.ai for daily leverage.`
+  - Body: `Save this post so you have all 3 prompts on hand. Follow @agentkystr for daily leverage.`
 - **Caption:**
   ```text
   Most people ask AI for fluff.
@@ -370,17 +363,16 @@ Task:
 - **Slide 5 (CTA):**
   - Tag: `START TODAY`
   - Headline: `Small stack. Massive output.`
-  - Body: `Comment "TOOLS" for direct links to every tool in this stack + setup checklist. Follow @promptstack.ai.`
+  - Body: `Save this stack as your checklist and follow @agentkystr for daily AI systems.`
 - **Caption:**
   ```text
   You don't need a $500/mo agency stack to start.
   You need 4 lean tools connected cleanly.
 
-  Comment "TOOLS" for the full link list + setup guide. 👇
+  Save this checklist for later. 👇
 
   #solopreneurstack #beehiiv #manychat #notion #aibusiness
   ```
-- **ManyChat Trigger Keyword:** `TOOLS`
 
 #### Post 14 — Faceless Reel (6:00 PM EST) | Pillar: Sunday Reset Habit
 - **Viral Hook Pattern:** *Time-Anchored Save Magnet ("Save this before Monday")*
@@ -390,7 +382,7 @@ Task:
   - `[0–3s]` "3 tiny AI habits that buy back 12 hours every week."
   - `[3–8s]` "1. Never start from a blank page—always generate a rough v1 in 15 seconds."
   - `[8–13s]` "2. Record every long meeting and auto-extract 3 bullet action items."
-  - `[13–18s]` "3. Batch repetitive tasks every Sunday. Follow @promptstack.ai to build your 2027 stack."
+  - `[13–18s]` "3. Batch repetitive tasks every Sunday. Follow @agentkystr to build your 2027 stack."
 - **Short Caption (34 chars):**
   ```text
   Which habit are you starting? 👇

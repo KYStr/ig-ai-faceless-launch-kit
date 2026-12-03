@@ -1,4 +1,4 @@
-# Step 1: Faceless AI Instagram Account Blueprint (`PromptStack`)
+# Step 1: Faceless AI Instagram Account Blueprint (`AgentKystr`)
 
 > **Target Market:** Global English (US / UK / CA / AU high-CPM audience)  
 > **Niche:** AI Tools, Automation & One-Person Leverage  
@@ -9,15 +9,15 @@
 ## 1. Brand Identity & Profile Setup
 
 ### Recommended Handles (Check availability in order)
-1. `@promptstack.ai` *(Primary)*
-2. `@promptstack.hq`
-3. `@thepromptstack`
-4. `@promptstack.lab`
+1. `@agentkystr` *(Primary)*
+2. `@agentkystr.hq`
+3. `@theagentkystr`
+4. `@agentkystr.lab`
 5. `@stackshift.ai`
 
 ### Instagram Name Field *(SEO-indexed — very important!)*
 ```text
-PromptStack | AI Tools & Workflows
+AgentKystr | AI Workflows & Tools
 ```
 *(Instagram Search indexes the **Name** field heavily. Including `AI Tools & Workflows` helps you rank organically when users search for AI tools.)*
 
@@ -32,7 +32,7 @@ Daily workflows, hidden tools & prompts.
 Use **Beacons.ai**, **Stan Store**, or a free **Beehiiv** landing page with 3 stacked links:
 1. **Free Download (Email Capture):** *"Get the 2027 AI Leverage Stack (50+ Tools & Prompts)"* → builds your owned email list from Day 1.
 2. **Recommended Tool Stack (Affiliate Links):** Categorized links for Notion, ManyChat, Make, Beehiiv, Perplexity, etc.
-3. **Brand Partnerships / Inquiries:** Direct link to your Media Kit & sponsorship email (`partners@promptstack-media.com` or a clean Gmail like `promptstack.partners@gmail.com`).
+3. **Brand Partnerships / Inquiries:** Direct link to your Media Kit & sponsorship email (`partners@glossquote.com` or a clean Gmail like `partners@glossquote.com`).
 
 ### Profile Picture
 Use the generated titanium-and-mint layered prism avatar:
