@@ -1,0 +1,69 @@
+name: Manual Instagram Test Publisher
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: Optional post ID to publish now
+        required: false
+        default: ''
+      dry_run:
+        description: Dry run only
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: instagram-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dry run
+        if: ${{ inputs.dry_run == true }}
+        env:
+          POST_ID: ${{ inputs.post_id }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: |
+          args=(--dry-run)
+          if [ -n "$POST_ID" ]; then args+=(--post-id "$POST_ID"); fi
+          python ig_autopublisher.py "${args[@]}"
+      - name: Reserve and persist before publishing
+        id: reserve
+        if: ${{ inputs.dry_run != true }}
+        env:
+          POST_ID: ${{ inputs.post_id }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: |
+          args=(--reserve)
+          if [ -n "$POST_ID" ]; then args+=(--post-id "$POST_ID"); fi
+          python ig_autopublisher.py "${args[@]}" | tee reservation.log
+          post_id=$(sed -n 's/^RESERVED_POST_ID=//p' reservation.log)
+          if [ -n "$post_id" ]; then
+            git config user.name 'PromptStack Bot'
+            git config user.email 'bot@promptstack.local'
+            git add published_state.json
+            git commit -m 'chore: reserve Instagram post'
+            git push
+            echo "post_id=$post_id" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish reserved post
+        if: ${{ steps.reserve.outputs.post_id != '' }}
+        env:
+          POST_ID: ${{ steps.reserve.outputs.post_id }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: python ig_autopublisher.py --reserved --post-id "$POST_ID"
+      - name: Persist publication result
+        if: ${{ always() && steps.reserve.outputs.post_id != '' }}
+        run: |
+          git add published_state.json
+          if ! git diff --staged --quiet; then
+            git commit -m 'chore: record Instagram post'
+            git push
+          fi
