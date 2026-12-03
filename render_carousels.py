@@ -202,7 +202,7 @@ def render_cover_slide(row: dict, out_path: Path) -> None:
         y_cursor += 54
 
     draw_footer(base, row["handle"], slide_num=1, show_swipe=True)
-    base.convert("RGB").save(out_path, "PNG", optimize=True)
+    base.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
 def render_value_slide(row: dict, slide_idx: int, title: str, subtitle: str, body: str, out_path: Path) -> None:
@@ -291,7 +291,7 @@ def render_value_slide(row: dict, slide_idx: int, title: str, subtitle: str, bod
         y_cursor += 58
 
     draw_footer(base, row["handle"], slide_num=slide_idx, show_swipe=True)
-    base.convert("RGB").save(out_path, "PNG", optimize=True)
+    base.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
 def render_cta_slide(row: dict, out_path: Path) -> None:
@@ -351,7 +351,7 @@ def render_cta_slide(row: dict, out_path: Path) -> None:
     # Highlighted Action Button if a quoted keyword exists
     match = re.search(r'"([A-Z0-9]+)"', row["cta_body"])
     y_cursor += 44
-    btn_text = f'COMMENT "{match.group(1)}" BELOW' if match else "SAVE & FOLLOW FOR DAILY STACKS"
+    btn_text = f'COMMENT "{match.group(1)}" BELOW' if match else "SAVE & FOLLOW FOR DAILY AI TIPS"
     f_btn = font(FONT_BOLD, 30)
     bb = draw.textbbox((0, 0), btn_text, font=f_btn)
     bw = (bb[2] - bb[0]) + 72
@@ -361,10 +361,10 @@ def render_cta_slide(row: dict, out_path: Path) -> None:
     draw.text((bx + 36, y_cursor + 20 - bb[1]), btn_text, font=f_btn, fill=BG_DARK)
 
     draw_footer(base, row["handle"], slide_num=5, show_swipe=False)
-    base.convert("RGB").save(out_path, "PNG", optimize=True)
+    base.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
-def render_reel_bg_template(out_path: Path) -> None:
+def render_reel_bg_template(out_path: Path, handle: str = "@AGENTKYSTR") -> None:
     """Generate a clean 1080x1920 9:16 dark obsidian editorial Reel background."""
     rw, rh = 1080, 1920
     base = Image.new("RGBA", (rw, rh), (*BG_DARK, 255))
@@ -375,7 +375,7 @@ def render_reel_bg_template(out_path: Path) -> None:
     # Subtle glass top watermark pill
     draw = ImageDraw.Draw(base)
     f_wm = font(FONT_MONO, 26)
-    wm = "@PROMPTSTACK.AI"
+    wm = handle.upper()
     wb = draw.textbbox((0, 0), wm, font=f_wm)
     pw = (wb[2] - wb[0]) + 48
     draw_pill(
@@ -391,24 +391,26 @@ def render_reel_bg_template(out_path: Path) -> None:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rendered = 0
+    brand_handle = "@AGENTKYSTR"
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
             day_num = int(row["day"].replace("Day ", "").strip())
             post_num = int(row["post_id"].replace("P", "").strip())
+            brand_handle = row["handle"].strip().upper()
             prefix = f"day{day_num:02d}_post{post_num:02d}"
 
-            render_cover_slide(row, OUT_DIR / f"{prefix}_slide1.png")
-            render_value_slide(row, 2, row["s2_title"], row["s2_subtitle"], row["s2_body"], OUT_DIR / f"{prefix}_slide2.png")
-            render_value_slide(row, 3, row["s3_title"], row["s3_subtitle"], row["s3_body"], OUT_DIR / f"{prefix}_slide3.png")
-            render_value_slide(row, 4, row["s4_title"], row["s4_subtitle"], row["s4_body"], OUT_DIR / f"{prefix}_slide4.png")
-            render_cta_slide(row, OUT_DIR / f"{prefix}_slide5.png")
+            render_cover_slide(row, OUT_DIR / f"{prefix}_slide1.jpg")
+            render_value_slide(row, 2, row["s2_title"], row["s2_subtitle"], row["s2_body"], OUT_DIR / f"{prefix}_slide2.jpg")
+            render_value_slide(row, 3, row["s3_title"], row["s3_subtitle"], row["s3_body"], OUT_DIR / f"{prefix}_slide3.jpg")
+            render_value_slide(row, 4, row["s4_title"], row["s4_subtitle"], row["s4_body"], OUT_DIR / f"{prefix}_slide4.jpg")
+            render_cta_slide(row, OUT_DIR / f"{prefix}_slide5.jpg")
             rendered += 5
 
     reel_bg_path = VISUALS_DIR / "reel_bg_minimal_dark.png"
-    render_reel_bg_template(reel_bg_path)
-    print(f"Successfully rendered {rendered} carousel slides into {OUT_DIR}")
-    print(f"Successfully rendered 9:16 Reel background template at {reel_bg_path}")
+    render_reel_bg_template(reel_bg_path, handle=brand_handle)
+    print(f"Successfully rendered {rendered} JPEG carousel slides into {OUT_DIR}")
+    print(f"Successfully rendered 9:16 Reel background template ({brand_handle}) at {reel_bg_path}")
 
 
 if __name__ == "__main__":

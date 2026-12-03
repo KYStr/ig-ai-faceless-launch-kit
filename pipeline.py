@@ -22,6 +22,7 @@ VISUALS_DIR = BASE_DIR / "visuals"
 
 def verify_all() -> None:
     missing_total = 0
+    invalid_fmt = 0
     with open(SCHEDULE_CSV, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for row in rows:
@@ -29,15 +30,19 @@ def verify_all() -> None:
         fmt = row["format"].strip()
         files = [p.strip() for p in row["media_files"].split(";") if p.strip()]
         missing = [p for p in files if not (VISUALS_DIR / p).exists()]
+        bad_ext = [p for p in files if fmt.lower() == "carousel" and not p.lower().endswith((".jpg", ".jpeg"))]
         if missing:
             print(f"[MISSING] {pid} ({fmt}): {missing}")
             missing_total += len(missing)
+        elif bad_ext:
+            print(f"[BAD_EXT] {pid} ({fmt}): Meta Graph API requires JPEG (.jpg), found {bad_ext}")
+            invalid_fmt += len(bad_ext)
         else:
             print(f"[OK]      {pid} ({fmt:8s}) | {row['publish_date_est']} {row['publish_time_est']} EST | {len(files)} file(s)")
-    if missing_total:
-        print(f"\nFound {missing_total} missing media file(s). Run `python3 pipeline.py render-all`.")
+    if missing_total or invalid_fmt:
+        print(f"\nFound {missing_total} missing file(s) and {invalid_fmt} invalid format(s). Run `python3 pipeline.py render-all`.")
         sys.exit(1)
-    print(f"\nAll {len(rows)} scheduled posts verified and ready for auto-publishing!")
+    print(f"\nAll {len(rows)} scheduled posts verified (JPEG carousels + MP4 reels) and ready for auto-publishing!")
 
 
 def main() -> None:
@@ -53,10 +58,20 @@ def main() -> None:
     elif cmd == "verify":
         verify_all()
     elif cmd == "publish":
-        args = [sys.executable, str(BASE_DIR / "ig_autopublisher.py")]
+        reserve_cmd = [sys.executable, str(BASE_DIR / "ig_autopublisher.py"), "--reserve"]
         if len(sys.argv) >= 3:
-            args += ["--post-id", sys.argv[2]]
-        subprocess.run(args, check=True)
+            reserve_cmd += ["--post-id", sys.argv[2]]
+        res = subprocess.run(reserve_cmd, capture_output=True, text=True, check=True)
+        print(res.stdout, end="")
+        reserved_id = ""
+        for line in res.stdout.splitlines():
+            if line.startswith("RESERVED_POST_ID="):
+                reserved_id = line.split("=", 1)[1].strip()
+        if reserved_id:
+            subprocess.run(
+                [sys.executable, str(BASE_DIR / "ig_autopublisher.py"), "--reserved", "--post-id", reserved_id],
+                check=True,
+            )
     else:
         print(f"Unknown command: {cmd}\n{__doc__}")
         sys.exit(1)
