@@ -6,5 +6,9 @@
       "format": "carousel"
     }
   },
-  "pending": {}
+  "pending": {
+    "P02": {
+      "reserved_at": "2026-12-03T17:55:28.625507-05:00"
+    }
+  }
 }
