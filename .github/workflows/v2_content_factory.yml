@@ -1,0 +1,60 @@
+name: V2 Studio Content Factory (AI Dispatch & GlossQuote)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Content track to produce
+        type: choice
+        options:
+          - ai-dispatch
+          - glossquote-bonus
+        default: ai-dispatch
+      schedule_date:
+        description: Target publish date in EST (YYYY-MM-DD)
+        required: true
+      aspect:
+        description: Aspect ratio (9:16 Reels or 16:9 Long-form)
+        type: choice
+        options:
+          - "9:16"
+          - "16:9"
+        default: "9:16"
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg, Playwright & Chrome
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright Pillow
+          playwright install chromium
+          sudo ln -sf "$(find /home/runner/.cache/ms-playwright -name chrome -type f | head -n 1)" /usr/bin/google-chrome
+      - name: Run V2 Autopilot Factory
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          FISH_VOICE_ID: "047bf4c8ba554cb5aa96839cd4c88e24"
+        run: |
+          python3 studio/autopilot_factory.py \
+            --mode "${{ inputs.mode }}" \
+            --schedule-date "${{ inputs.schedule_date }}" \
+            --aspect "${{ inputs.aspect }}"
+      - name: Commit generated MP4 & updated schedule
+        run: |
+          git config user.name 'AgentKystr Studio'
+          git config user.email 'bot@glossquote.com'
+          git add visuals/reels/ 04_later_schedule_week1.csv glossquote_bonus_schedule.csv studio/topic_history.json
+          if ! git diff --staged --quiet; then
+            git commit -m "feat(studio): generate ${{ inputs.mode }} reel for ${{ inputs.schedule_date }}"
+            git push
+          fi

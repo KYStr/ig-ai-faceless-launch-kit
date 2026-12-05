@@ -52,14 +52,14 @@ def load_dotenv(env_path: Path) -> None:
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def load_state() -> dict:
-    if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+def load_state(state_path: Path = STATE_FILE) -> dict:
+    if state_path.exists():
+        return json.loads(state_path.read_text(encoding="utf-8"))
     return {"published": {}}
 
 
-def save_state(state: dict) -> None:
-    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+def save_state(state: dict, state_path: Path = STATE_FILE) -> None:
+    state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def graph_request(method: str, url: str, params: dict | None = None) -> dict:
@@ -176,12 +176,14 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Self-hosted Instagram Graph API Auto-Publisher")
     parser.add_argument("--schedule", default=str(SCHEDULE_CSV), help="Path to schedule CSV")
+    parser.add_argument("--state-file", default=str(STATE_FILE), help="Path to published state JSON")
     parser.add_argument("--post-id", default=None, help="Publish a specific post_id (e.g. P01) regardless of clock")
     parser.add_argument("--dry-run", action="store_true", help="Validate files and print API payloads without publishing")
     parser.add_argument("--max-per-run", type=int, default=1, help="Max due posts to publish in one cron invocation")
     parser.add_argument("--reserve", action="store_true", help="Reserve one due post without publishing")
     parser.add_argument("--reserved", action="store_true", help="Publish the reserved post specified by --post-id")
     args = parser.parse_args()
+    state_path = Path(args.state_file)
 
     if args.reserve and (args.dry_run or args.reserved):
         parser.error("--reserve cannot be combined with --dry-run or --reserved")
@@ -198,14 +200,14 @@ def main() -> None:
         print("Copy .env.example -> .env and fill your official Meta Graph API credentials first.", file=sys.stderr)
         sys.exit(1)
 
-    state = load_state()
+    state = load_state(state_path)
     state.setdefault("pending", {})
     if args.reserved and not args.post_id:
         parser.error("--reserved requires --post-id")
     if args.reserved and args.post_id not in state["pending"]:
         parser.error("The requested post has no pending reservation")
     if state["pending"] and not args.reserved and not args.dry_run:
-        raise RuntimeError("A previous publication is pending; check Instagram and reconcile published_state.json before retrying.")
+        raise RuntimeError(f"A previous publication is pending; check Instagram and reconcile {state_path.name} before retrying.")
     now_est = datetime.now(EST)
     published_count = 0
 
@@ -245,7 +247,7 @@ def main() -> None:
 
         if args.reserve:
             state["pending"][pid] = {"reserved_at": now_est.isoformat()}
-            save_state(state)
+            save_state(state, state_path)
             print(f"RESERVED_POST_ID={pid}")
             return
 
@@ -270,7 +272,7 @@ def main() -> None:
                 "format": fmt,
             }
             state["pending"].pop(pid, None)
-            save_state(state)
+            save_state(state, state_path)
             if hashtags:
                 try:
                     post_first_comment(api_base, media_id, token, hashtags)

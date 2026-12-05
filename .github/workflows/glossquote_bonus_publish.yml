@@ -1,0 +1,80 @@
+name: GlossQuote Bonus Track Publisher (Tue & Fri 12:30 EST)
+
+on:
+  schedule:
+    # 12:30 PM EST = 17:30 UTC (Tue & Fri) — completely isolated from core 09:00/18:00 schedule
+    - cron: '30 16,17 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: Optional GlossQuote post ID (e.g. GQ01)
+        required: false
+        default: ''
+      dry_run:
+        description: Dry run only
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glossquote-bonus-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish_bonus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dry run
+        if: ${{ inputs.dry_run == true }}
+        env:
+          POST_ID: ${{ inputs.post_id }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: |
+          args=(--schedule glossquote_bonus_schedule.csv --state-file glossquote_published_state.json --dry-run)
+          if [ -n "$POST_ID" ]; then args+=(--post-id "$POST_ID"); fi
+          python ig_autopublisher.py "${args[@]}"
+      - name: Reserve bonus post
+        id: reserve
+        if: ${{ inputs.dry_run != true }}
+        env:
+          POST_ID: ${{ inputs.post_id }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: |
+          args=(--schedule glossquote_bonus_schedule.csv --state-file glossquote_published_state.json --reserve)
+          if [ -n "$POST_ID" ]; then args+=(--post-id "$POST_ID"); fi
+          python ig_autopublisher.py "${args[@]}" | tee reservation.log
+          post_id=$(sed -n 's/^RESERVED_POST_ID=//p' reservation.log)
+          if [ -n "$post_id" ]; then
+            git config user.name 'AgentKystr Bot'
+            git config user.email 'bot@glossquote.com'
+            git add glossquote_published_state.json
+            git commit -m 'chore: reserve GlossQuote bonus post'
+            git push
+            echo "post_id=$post_id" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish reserved bonus post
+        if: ${{ steps.reserve.outputs.post_id != '' }}
+        env:
+          POST_ID: ${{ steps.reserve.outputs.post_id }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+        run: |
+          python ig_autopublisher.py \
+            --schedule glossquote_bonus_schedule.csv \
+            --state-file glossquote_published_state.json \
+            --reserved --post-id "$POST_ID"
+      - name: Persist bonus publication result
+        if: ${{ always() && steps.reserve.outputs.post_id != '' }}
+        run: |
+          git add glossquote_published_state.json
+          if ! git diff --staged --quiet; then
+            git commit -m 'chore: record GlossQuote bonus post'
+            git push
+          fi
