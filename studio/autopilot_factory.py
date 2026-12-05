@@ -28,6 +28,7 @@ from media_fetcher import (
     fetch_l2_pexels_broll,
     fetch_l5_ai_video_hook,
     fetch_trending_ai_topics,
+    generate_l2_openai_image_clip,
 )
 from voice_engine import extract_word_timestamps, synthesize_voiceover
 from compositor import render_composite_video
@@ -240,11 +241,16 @@ Return ONLY raw JSON with keys:
     bg_clips: list[Path] = []
     if l1.get("video_mp4"):
         bg_clips.append(Path(l1["video_mp4"]))
-    l2_clip = fetch_l2_pexels_broll(
-        script_data.get("pexels_query", "technology workspace dark"),
-        work_dir / "l2_pexels.mp4",
-        orientation="portrait" if aspect == "9:16" else "landscape",
-    )
+    l2_query = script_data.get("pexels_query", "technology workspace dark")
+    l2_orient = "portrait" if aspect == "9:16" else "landscape"
+    l2_clip = fetch_l2_pexels_broll(l2_query, work_dir / "l2_pexels.mp4", orientation=l2_orient)
+    if not l2_clip:
+        l2_clip = generate_l2_openai_image_clip(
+            l2_query,
+            work_dir / "l2_image26.mp4",
+            model=os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare"),
+            orientation=l2_orient,
+        )
     if l2_clip:
         bg_clips.insert(0, l2_clip)
 

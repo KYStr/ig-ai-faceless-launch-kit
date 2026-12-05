@@ -205,6 +205,80 @@ def fetch_l2_pexels_broll(
     return None
 
 
+def generate_l2_openai_image_clip(
+    scene_prompt: str,
+    out_mp4: Path,
+    model: str = "gpt-image-2.6-flare",
+    orientation: str = "portrait",
+    duration: float = 6.0,
+    fps: int = 24,
+) -> Path | None:
+    """
+    L2 Fallback / Visual Upgrade:
+    Generates a photorealistic dark-editorial scene with OpenAI `gpt-image-2.6-flare`
+    (or `gpt-image-2.6-sunburst`) and converts it into a smooth Ken Burns zoom/pan MP4!
+    """
+    import base64
+
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    size = "1024x1536" if orientation == "portrait" else "1536x1024"
+    w, h = (1080, 1920) if orientation == "portrait" else (1920, 1080)
+    full_prompt = (
+        f"Photorealistic moody dark tech documentary cinematography, {scene_prompt}. "
+        "Shallow depth of field, subtle emerald and cool cyan ambient rim lighting, "
+        "dark uncluttered center suitable for editorial text overlay, 35mm film grain, "
+        "no text, no letters, no watermarks, no faces."
+    )
+    payload = {
+        "model": model,
+        "prompt": full_prompt,
+        "size": size,
+        "quality": "medium",
+    }
+    req = urllib.request.Request(
+        "https://api.openai.com/v1/images/generations",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[L2 {model}] Image generation failed: {exc}")
+        return None
+
+    item = data["data"][0]
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    img_path = out_mp4.with_suffix(".png")
+    if item.get("b64_json"):
+        img_path.write_bytes(base64.b64decode(item["b64_json"]))
+    elif item.get("url"):
+        with urllib.request.urlopen(item["url"], timeout=60) as r, open(img_path, "wb") as wf:
+            shutil.copyfileobj(r, wf)
+    else:
+        return None
+
+    # Turn static 2.6 photo into silky-smooth Ken Burns zoom-in MP4
+    total_frames = int(round(duration * fps))
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-loop", "1", "-i", str(img_path),
+        "-vf",
+        f"scale={int(w*1.18)}:{int(h*1.18)}:force_original_aspect_ratio=increase,"
+        f"zoompan=z='min(zoom+0.0008,1.14)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"d={total_frames}:s={w}x{h}:fps={fps},format=yuv420p",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-an",
+        "-t", f"{duration:.2f}",
+        str(out_mp4),
+    ], check=True)
+    print(f"[L2 {model}] Generated {img_path.name} -> {out_mp4.name} ({out_mp4.stat().st_size // 1024} KB)")
+    return out_mp4
+
+
 def fetch_l5_ai_video_hook(prompt: str, out_path: Path) -> Path | None:
     """
     L5 Media Tier (Optional Flagship Hook):
