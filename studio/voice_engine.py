@@ -16,17 +16,34 @@ from pathlib import Path
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
 
 
+def _apply_tempo(mp3_path: Path, speed: float) -> None:
+    """Apply pitch-preserving FFmpeg atempo adjustment in-place so voiceover hits snappy Reel pacing."""
+    if abs(speed - 1.0) < 0.01:
+        return
+    tmp_out = mp3_path.with_suffix(".tempo.mp3")
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-i", str(mp3_path),
+        "-filter:a", f"atempo={speed:.2f}",
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        str(tmp_out),
+    ], check=True)
+    tmp_out.replace(mp3_path)
+
+
 def synthesize_voiceover(
     drama3_text: str,
     out_mp3: Path,
     voice_id: str | None = None,
     fish_model: str = "drama-3",
+    speed: float | None = None,
 ) -> dict:
-    """Generate MP3 voiceover using Fish Audio Drama 3 (or fallback OpenAI TTS)."""
+    """Generate MP3 voiceover using Fish Audio Drama 3 (or fallback OpenAI TTS) with default 1.25x Reel pacing."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     fish_key = os.environ.get("FISH_API_KEY", "").strip()
     openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
     vid = (voice_id or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID).strip()
+    tempo = float(speed if speed is not None else os.environ.get("VOICE_SPEED", "1.25"))
 
     if fish_key:
         payload = {
@@ -49,12 +66,14 @@ def synthesize_voiceover(
             with urllib.request.urlopen(req, timeout=90) as resp:
                 audio_bytes = resp.read()
             out_mp3.write_bytes(audio_bytes)
+            _apply_tempo(out_mp3, tempo)
             return {
                 "provider": "fish_audio",
                 "model": fish_model,
                 "voice_id": vid,
+                "speed": tempo,
                 "utf8_bytes": len(drama3_text.encode("utf-8")),
-                "file_bytes": len(audio_bytes),
+                "file_bytes": out_mp3.stat().st_size,
             }
         except urllib.error.HTTPError as e:
             print(f"[Voice] Fish Audio HTTP {e.code}, falling back to OpenAI TTS: {e.read().decode('utf-8', errors='replace')}")
@@ -82,7 +101,8 @@ def synthesize_voiceover(
     with urllib.request.urlopen(req, timeout=60) as resp:
         audio_bytes = resp.read()
     out_mp3.write_bytes(audio_bytes)
-    return {"provider": "openai", "model": "gpt-4o-mini-tts", "file_bytes": len(audio_bytes)}
+    _apply_tempo(out_mp3, tempo)
+    return {"provider": "openai", "model": "gpt-4o-mini-tts", "speed": tempo, "file_bytes": out_mp3.stat().st_size}
 
 
 def extract_word_timestamps(mp3_path: Path, out_json: Path, handle_fix: str = "@agentkystr") -> tuple[list[dict], float]:
