@@ -56,3 +56,54 @@ Source: https://modelcontextprotocol.io/introduction
 If you could give your assistant access to one tool today, which would make the biggest difference?
 
 #ModelContextProtocol #MCP #AIAgents #DeveloperTools #AIIntegrations",,NONE,Viral Reach + Saves,Ready to Publish
+P17,2026-12-11,09:00,Reel,reels/p17_evergreen.mp4,"The real local AI test: ask a new question after you go offline.
+
+Ollama runs supported open-weight LLMs on your own hardware without a network connection once the model weights are downloaded and you’re using a local model. Bigger models generally need more memory, so choose one that fits your machine. Source: github.com (https://github.com/ollama/ollama)
+
+Which model would you try offline first, and on what hardware?
+
+#Ollama #LocalAI #OpenWeightModels #LocalLLM #OfflineAI",,NONE,Viral Reach + Saves,Ready to Publish
+P18,2026-12-12,09:00,Reel,reels/p18_evergreen.mp4,"The answer isn’t the trick. Opening the right tab is.
+
+Browser Use is an open-source AI browser agent that writes Python in a persistent REPL to control Chrome through the Chrome DevTools Protocol (CDP). It feeds browser results back to the model and is released under the MIT license.
+
+Source: github.com/browser-use/browser-use
+
+Which browser chore would you hand off first—and where would you want the agent to stop and ask?
+
+#BrowserUse #AIAgents #BrowserAutomation #ChromeDevTools #OpenSourceAI",,NONE,Viral Reach + Saves,Ready to Publish
+P19,2026-12-13,09:00,Reel,reels/p19_evergreen.mp4,"Your LLM doesn’t need the page margins. It needs to know which column that number belongs to.
+
+Microsoft MarkItDown is a Python utility that converts PDFs, Word documents, and Excel spreadsheets into Markdown for LLM and text-analysis workflows. It aims to retain headings, lists, tables, and links rather than reproduce the original page design.
+
+Source: github.com — https://github.com/microsoft/markitdown
+
+Which would you test first: a PDF with dense tables or a multi-sheet Excel workbook?
+
+#MarkItDown #Markdown #PythonTools #DocumentParsing #LLMWorkflows",,NONE,Viral Reach + Saves,Ready to Publish
+P20,2026-12-11,18:00,Reel,reels/p20_ai_dispatch.mp4,"The bigger the repo, the less a code change is just a code change.
+
+Mistral Vibe is a coding agent for large codebases that can trace architecture across services and APIs and scaffold multi-file features with tests, types, and docs. Its async agents can write code, run tests, and open pull requests while your team is offline.
+
+Source: mistral.ai — https://mistral.ai/products/vibe/
+
+Which code change would you never delegate to an AI coding agent?
+
+#MistralVibe #CodingAgents #DeveloperTools #SoftwareArchitecture #AICoding",,NONE,Viral Reach + Saves,Ready to Publish
+P21,2026-12-12,18:00,Reel,reels/p21_ai_dispatch.mp4,"A transcript can get every word right and still give it to the wrong person.
+
+Microsoft says MAI Transcribe 2.5 processes an hour of audio in under six seconds, supports up to 10,000 keywords, and covers 65 languages at $0.10 per audio hour. In complex meetings, its word diarization error rate was 66% lower than MAI Transcribe 2’s.
+Source: microsoft.ai
+
+What breaks your transcripts more often: misheard jargon or words assigned to the wrong speaker?
+
+#SpeechRecognition #SpeakerDiarization #AITranscription #MicrosoftAI #AgentKystr",,NONE,Viral Reach + Saves,Ready to Publish
+P22,2026-12-13,18:00,Reel,reels/p22_ai_dispatch.mp4,"The $100 drone had a camera. It didn’t have obstacle sensing.
+
+Oleksandr Gorpynich paired Claude with a Ryze Tello in a proof of concept that highlights two constraints for autonomous drones: fast decisions and tight weight and power budgets. Search and rescue was a proposed use, not something the project tested.
+
+Source: oleksgorpynich.com
+
+What would an AI drone need to prove before you’d trust it on a rescue mission?
+
+#ClaudeAI #RyzeTello #DroneRobotics #EdgeAI #AIDispatch",,NONE,Viral Reach + Saves,Ready to Publish

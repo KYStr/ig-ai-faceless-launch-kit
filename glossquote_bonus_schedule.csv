@@ -7,3 +7,26 @@ Source: image-pdf.glossquote.com
 What would you bundle first: expense receipts or application scans?
 
 #ImageToPDF #PDFMerger #BrowserTools #LocalProcessing #PaperlessWorkflow",,NONE,GlossQuote Traffic,Ready to Publish
+GQ02,2026-12-11,12:30,Reel,reels/gq02_table-reconciliation.mp4,"The price changed. The SKU didn’t.
+
+GlossQuote’s CSV reconciliation tool matches two tables by a unique key, so shuffled rows don’t hide missing records, extra rows, or changed values. It runs locally in your browser without uploading either file.
+Source: reconcile.glossquote.com
+
+Which two exports would you compare first?
+
+#CSVTools #DataReconciliation #SpreadsheetTips #DataQuality #BrowserTools",,NONE,GlossQuote Traffic,Ready to Publish
+GQ03,2026-12-15,12:30,Reel,reels/gq03_merge-bilingual-subtitles.mp4,"Your subtitles can be out of sync and still share one file.
+
+Merge two UTF-8 SRT files into bilingual subtitles with GlossQuote, right in your browser without uploading either file. It matches cues by time overlap, lets you review ambiguous matches before downloading, and keeps unmatched cues by default. Source: bilingual-subs.glossquote.com
+
+Which two languages would you put on screen together?
+
+#BilingualSubtitles #SRTFiles #SubtitleEditing #VideoLocalization #CreatorTools",,NONE,GlossQuote Traffic,Ready to Publish
+GQ04,2026-12-18,12:30,Reel,reels/gq04_local-privacy-redact.mp4,"A black bar is not a privacy check.
+
+GlossQuote’s browser-based text redactor replaces the exact strings you list with [REDACTED] without uploading your text. It doesn’t detect personal data for you, so review the full output before sharing.
+Source: redact.glossquote.com
+
+What’s the one detail you always double-check before sharing a document?
+
+#TextRedaction #DataPrivacy #BrowserTools #DocumentPrivacy #PrivacyTools",,NONE,GlossQuote Traffic,Ready to Publish
