@@ -188,9 +188,26 @@ def render_composite_video(
         if proc.wait() != 0:
             raise RuntimeError("FFmpeg compositing failed.")
 
-    # Verify zero H.264/AAC decode errors before returning
+    # Automated Broadcast QA Gate: verify zero decode errors AND zero pitch-black/blank frames
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(out_mp4), "-f", "null", "-"], check=True)
-    print(f"[Compositor] Verified {out_mp4.name} ({width}x{height} @ {fps}fps, {duration:.2f}s, BGM={bgm_mp3.name if bgm_mp3 else 'None'})")
+    from PIL import Image, ImageStat
+    with tempfile.TemporaryDirectory(prefix="qa_") as qadir:
+        for frac in (0.10, 0.30, 0.52, 0.76, 0.92):
+            ts = max(0.2, duration * frac)
+            qp = Path(qadir) / f"qa_{int(frac*100)}.jpg"
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ts:.2f}", "-i", str(out_mp4), "-vframes", "1", str(qp)],
+                check=True,
+            )
+            if qp.exists():
+                im = Image.open(qp).convert("L")
+                stat = ImageStat.Stat(im)
+                mean_luma, std_luma = stat.mean[0], stat.stddev[0]
+                if mean_luma < 8.0 or std_luma < 12.0:
+                    raise RuntimeError(
+                        f"QA FAILED: Frame at t={ts:.2f}s looks blank/pitch-black (mean={mean_luma:.1f}, std={std_luma:.1f})"
+                    )
+    print(f"[Compositor] QA PASSED (5-point luma + zero decode errors) -> {out_mp4.name} ({width}x{height} @ {fps}fps, {duration:.2f}s, BGM={bgm_mp3.name if bgm_mp3 else 'None'})")
     return out_mp4
 
 

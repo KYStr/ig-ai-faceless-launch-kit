@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """
-AgentKystr Studio — Modular Automated Production Factory (v2)
-Supports both:
-  1. Core AI Track (`--mode ai-dispatch`): Real-world trending AI news (L1+L2+L3+L4 + Fish Drama 3 + BGM)
-  2. GlossQuote Bonus Track (`--mode glossquote-bonus`): Isolated `glossquote.com` live tool demo (never touches core schedule!)
-  3. High-Spec / Long-Form Ready (`--aspect 9:16` or `16:9`, L1–L5 toggleable via env vars)
-
-Usage:
-  python3 studio/autopilot_factory.py --mode ai-dispatch --schedule-date 2026-12-10
-  python3 studio/autopilot_factory.py --mode glossquote-bonus --schedule-date 2026-12-11
+AgentKystr Studio — Broadcast-Grade V2.1 Automated Production Factory
+Zero high-cost AI video (no Seedance/Veo) — combines:
+  - L1: Real live webpage captures framed cleanly inside dark-chrome browser windows (zero text collision)
+  - L2: 2 bespoke photorealistic editorial visuals via OpenAI `gpt-image-2.6-flare` (smooth Ken Burns motion)
+  - L4: `gpt-6.2-sol` 5-beat magazine motion graphics + animated stat/callout cards + Whisper millisecond captions
+  - Audio: Fish Audio `drama-3` + rotating copyright-free BGM with FFmpeg `sidechaincompress` auto-ducking
+  - QA Gate: Automated 5-point luma/black-frame check + zero-error FFmpeg decode verification
 """
 
 import argparse
@@ -17,18 +15,19 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR / "studio"))
 
 from media_fetcher import (
     capture_l1_browser_media,
-    fetch_l2_pexels_broll,
-    fetch_l5_ai_video_hook,
     fetch_trending_ai_topics,
-    generate_l2_openai_image_clip,
+    generate_l2_openai_image,
 )
 from voice_engine import extract_word_timestamps, synthesize_voiceover
 from compositor import render_composite_video
@@ -43,28 +42,24 @@ GLOSSQUOTE_FEATURED_TOOLS = [
         "title": "Images to PDF — 100% Local Browser Merger",
         "url": "https://glossquote.com/en/index.html",
         "pain_point": "Stop uploading private receipts, IDs, or contracts to sketchy free PDF websites. GlossQuote combines JPEG/PNG into a clean PDF 100% locally in your browser.",
-        "pexels_query": "person working on laptop dark office",
     },
     {
         "slug": "table-reconciliation",
         "title": "CSV Table Reconciliation — Find Row Differences Instantly",
         "url": "https://glossquote.com/en/index.html",
         "pain_point": "Comparing two huge spreadsheets by eye wastes hours. GlossQuote matches rows by key locally in your browser to flag missing, new, and changed entries in seconds.",
-        "pexels_query": "data analytics screen dark minimal",
     },
     {
         "slug": "merge-bilingual-subtitles",
         "title": "Merge Bilingual Subtitles — Combine Two SRT Tracks",
         "url": "https://glossquote.com/en/index.html",
         "pain_point": "Need dual-language subtitles for your videos without paid software? GlossQuote merges two SRT tracks cleanly right in your browser.",
-        "pexels_query": "video editing timeline monitor dark",
     },
     {
         "slug": "quick-quote-builder",
         "title": "Quick Quote Builder — Clean Client Quotes in 60 Seconds",
         "url": "https://glossquote.com/en/index.html",
         "pain_point": "Stop rebuilding messy freelance quote spreadsheets. Enter items, quantities, and prices in GlossQuote and export a clean quote instantly.",
-        "pexels_query": "freelancer desk minimal aesthetic",
     },
 ]
 
@@ -93,6 +88,16 @@ def call_gpt62(system: str, user: str, model: str = "gpt-6.2-sol") -> str:
     return raw
 
 
+def has_existing_slot(csv_path: Path, schedule_date: str, pub_time: str) -> bool:
+    if not csv_path.exists():
+        return False
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["publish_date_est"].strip() == schedule_date and row["publish_time_est"].strip() == pub_time:
+                return True
+    return False
+
+
 def next_post_id(csv_path: Path, prefix: str) -> str:
     max_n = 0
     if csv_path.exists():
@@ -104,18 +109,28 @@ def next_post_id(csv_path: Path, prefix: str) -> str:
     return f"{prefix}{max_n + 1:02d}"
 
 
-def append_schedule_row(csv_path: Path, row: dict) -> None:
+def upsert_schedule_row(csv_path: Path, new_row: dict) -> None:
     fields = [
         "post_id", "publish_date_est", "publish_time_est", "format",
         "media_files", "caption", "first_comment_hashtags",
         "manychat_keyword", "cta_goal", "status",
     ]
-    exists = csv_path.exists()
-    with open(csv_path, "a", newline="", encoding="utf-8") as f:
+    rows = []
+    replaced = False
+    if csv_path.exists():
+        with open(csv_path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["post_id"].strip() == new_row["post_id"]:
+                    rows.append(new_row)
+                    replaced = True
+                else:
+                    rows.append(r)
+    if not replaced:
+        rows.append(new_row)
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
-        if not exists:
-            w.writeheader()
-        w.writerow(row)
+        w.writeheader()
+        w.writerows(rows)
 
 
 def record_used_url(url: str) -> None:
@@ -127,66 +142,72 @@ def record_used_url(url: str) -> None:
     HISTORY_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
-def build_l4_overlay_html(
+def build_broadcast_5beat_html(
     work_dir: Path,
     topic_title: str,
+    target_url: str,
     source_domain: str,
     badge_text: str,
-    scene_titles: list[str],
+    script_data: dict,
     words: list[dict],
     duration: float,
-    has_bg_video: bool,
     width: int,
     height: int,
 ) -> Path:
-    """Use gpt-6.2-sol to generate L4 editorial motion HTML (transparent overlay if real video exists, or full-canvas with L1 screenshots)."""
-    bg_instruction = (
-        "CRITICAL: `html, body` MUST have `background: transparent !important;` because a real-world MP4 video track (Playwright live browser capture + Pexels B-Roll) plays directly behind this transparent overlay! Use dark frosted glass panels (`rgba(7,9,14,0.78)`) for headers, titles, and captions so text pops cleanly over moving real footage."
-        if has_bg_video
-        else "Embed `l1_shot_1.jpg`, `l1_shot_2.jpg`, `l1_shot_3.jpg` inside a sleek dark browser frame with smooth Ken Burns zoom/pan on an obsidian `#07090E` editorial canvas (keep CSS blur <= 10px for fast rendering)."
-    )
+    """
+    Generate Broadcast-Grade 5-Beat HTML Motion Stage via `gpt-6.2-sol`.
+    Every beat has a rich visual focal point (ZERO empty center, ZERO pitch-black screen, ZERO text collision).
+    """
+    b1 = round(duration * 0.18, 2)
+    b2 = round(duration * 0.43, 2)
+    b3 = round(duration * 0.65, 2)
+    b4 = round(duration * 0.86, 2)
 
-    prompt = f"""Build a {duration}s motion-graphics HTML composition ({width}x{height}) for @agentkystr.
+    prompt = f"""You are a world-class broadcast motion-graphics director building a {duration}s vertical Instagram Reel ({width}x{height}) as a single self-contained HTML file.
 
-TOPIC: {topic_title}
-SOURCE BADGE: {badge_text} | {source_domain}
-SCENE HEADLINES: {json.dumps(scene_titles, ensure_ascii=False)}
-EXACT WHISPER WORD TIMESTAMPS (duration={duration}s):
+LOCAL VISUAL ASSETS AVAILABLE IN THE EXACT SAME FOLDER (YOU MUST USE ALL 4 IMAGES!):
+1. `l2_scene_1.jpg` — Photorealistic cinematic dark tech scene #1 (Hook & atmospheric backdrop)
+2. `l2_scene_2.jpg` — Photorealistic cinematic dark tech scene #2 (Mid-story concept cut)
+3. `l1_shot_1.jpg` — Real live webpage capture #1 of `{target_url}`
+4. `l1_shot_2.jpg` — Real scrolled webpage capture #2 of `{target_url}`
+
+STORY DATA:
+- Topic: {topic_title}
+- Badge: {badge_text} | Domain: {source_domain}
+- 3 Editorial Scene Headlines: {json.dumps(script_data['scene_titles'], ensure_ascii=False)}
+- Key Stat / Callout Card (for Beat 3): {json.dumps(script_data['key_callout'], ensure_ascii=False)}
+- Exact Whisper Word Timestamps (duration={duration}s):
 {json.dumps(words, ensure_ascii=False)}
 
-RENDER MODE:
-{bg_instruction}
+STRICT BROADCAST QUALITY RULES (ZERO EXCEPTIONS):
+1. ZERO PITCH-BLACK SCREENS: Every single millisecond from 0.0s to {duration}s MUST have rich, visible cinematic imagery behind a balanced dark editorial scrim (`rgba(7,9,14,0.45)` to `0.78`).
+2. ZERO WEBPAGE TEXT COLLISION: NEVER put `l1_shot_1.jpg` or `l1_shot_2.jpg` raw full-screen behind white titles! ALWAYS display `l1_shot_1.jpg` and `l1_shot_2.jpg` INSIDE a sleek, clipped (`overflow: hidden`) **dark-chrome browser window card** (`width: 920px; height: 560px; border-radius: 24px;`) centered in the middle of the frame (`y: ~640px to 1200px`), with a dark browser URL bar (`{source_domain}`) and smooth Ken Burns slow zoom/pan INSIDE the window!
+3. ZERO EMPTY CENTER DEAD SPACE: The middle focal zone (`y: 520px–1260px`) MUST always contain a strong visual hero (either full-bleed cinematic photo + bold headline, framed real browser window, or frosted-glass Key Stat / Infographic card).
+4. FAST VISUAL CUTS — 5 DISTINCT BEATS (fresh visual every ~4 seconds):
+   - **Beat 1 (0.00s – {b1}s) CINEMATIC HOOK**: Full-bleed `l2_scene_1.jpg` with smooth Ken Burns zoom (`1.00 -> 1.09`) + bottom/top dark gradient scrim + huge bold white/emerald breaking headline (`>=78px`) + glowing `{badge_text}` pill.
+   - **Beat 2 ({b1}s – {b2}s) REAL WEBPAGE PROOF #1**: Darkened `l2_scene_1.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][0]}` above + **Framed Browser Window** showing `l1_shot_1.jpg` panning smoothly + floating emerald callout pill (`VERIFIED SOURCE · {source_domain}`).
+   - **Beat 3 ({b2}s – {b3}s) CINEMATIC CONCEPT + INFOGRAPHIC**: Full-bleed `l2_scene_2.jpg` with smooth Ken Burns pan + dark frosted-glass **Key Callout Card** centered in the middle showing big bold metric/stat `{script_data['key_callout']['big_stat']}`, label `{script_data['key_callout']['label']}`, 1-line insight `{script_data['key_callout']['subtext']}`, and an animated emerald SVG progress/signal bar!
+   - **Beat 4 ({b3}s – {b4}s) REAL WEBPAGE PROOF #2**: Darkened `l2_scene_2.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][1]}` above + **Framed Browser Window** showing `l1_shot_2.jpg` panning smoothly + animated glowing emerald focus-highlight rectangle scanning across the key paragraph.
+   - **Beat 5 ({b4}s – {duration}s) HIGH-CONTRAST BRAND CTA**: Atmospheric darkened `l2_scene_1.jpg` + subtle emerald radial glow + inline geometric prism SVG emblem + `@AGENTKYSTR` + headline `{script_data['scene_titles'][2]}` + pulsing emerald `SAVE & FOLLOW` pill button.
+5. HEADER & CAPTIONS (Instagram Safe Zone x:[70,{width-70}], y:[210,{height-370}]):
+   - Top editorial header at `y=215px`: `KYSTR / AI DISPATCH` + `{badge_text}` + `{source_domain}`.
+   - Bottom kinetic captions at `y=1345px–1495px`: group Whisper words into crisp 4–5 word chunks (`>=44px` bold white in a clean dark frosted pill), highlighting the EXACT spoken word (`t >= w.s && t <= w.e`) in glowing emerald `#00F0B5`.
+   - 5-segment emerald progress bar cleanly at `y=1520px`.
+6. PERFORMANCE & DETERMINISM:
+   - Keep any CSS `filter: blur(...)` <= `8px` (for fast CPU headless Chrome rendering).
+   - NO CSS `@keyframes` or `Date.now()`. Expose `window.setTime(t)` for `t` in `[0.0, {duration}]` that deterministically updates all beats, Ken Burns transforms, opacities, and active caption words. Call `window.setTime(0)` on load.
 
-LAYOUT & STYLE (`KYSTR / AI DISPATCH` magazine aesthetic):
-- Safe zone for 9:16 IG Reels: keep key text inside x:[70,{width-70}], y:[220,{height-380}].
-- Top header: `KYSTR / AI DISPATCH` + emerald pill `{badge_text}` + `{source_domain}`.
-- 3 crisp animated section headlines rotating across the timeline + 5-segment emerald progress bar.
-- Bottom kinetic captions (4-5 words per chunk, >=44px bold white, highlighting exact active word `t >= w.s && t <= w.e` in glowing emerald `#00F0B5`).
-- End CTA (last 2.8s): `@agentkystr` + `SAVE & FOLLOW`.
-- Deterministic contract: NO CSS `@keyframes` or `Date.now()`. Expose `window.setTime(t)` for `t` in `[0.0, {duration}]` and call `window.setTime(0)` on load.
-
-Return ONLY raw HTML starting with `<!DOCTYPE html>` and ending with `</html>`."""
+Return ONLY complete raw HTML starting with `<!DOCTYPE html>` and ending with `</html>`."""
 
     html = call_gpt62(
         "Return ONLY valid raw HTML starting with <!DOCTYPE html> and ending with </html>.",
         prompt,
         model="gpt-6.2-sol",
     )
-    # Guard against heavy software blur slowdowns
-    html = re.sub(r"blur\(\d+px\)", "blur(8px)", html)
+    html = re.sub(r"blur\(\d+px\)", "blur(6px)", html)
     out_html = work_dir / "l4_motion.html"
     out_html.write_text(html, encoding="utf-8")
     return out_html
-
-
-def has_existing_slot(csv_path: Path, schedule_date: str, pub_time: str) -> bool:
-    if not csv_path.exists():
-        return False
-    with open(csv_path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["publish_date_est"].strip() == schedule_date and row["publish_time_est"].strip() == pub_time:
-                return True
-    return False
 
 
 def produce_reel(
@@ -194,113 +215,113 @@ def produce_reel(
     schedule_date: str,
     aspect: str = "9:16",
     force: bool = False,
-) -> None:
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-
+    override_url: str | None = None,
+    override_title: str | None = None,
+    override_post_id: str | None = None,
+    override_badge: str | None = None,
+) -> Path | None:
     if schedule_date.lower() == "today":
         schedule_date = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
 
     width, height = (1080, 1920) if aspect == "9:16" else (1920, 1080)
+    orient = "portrait" if aspect == "9:16" else "landscape"
 
     if mode == "ai-dispatch":
         csv_path = CORE_SCHEDULE
         pub_time = "18:00"
-        if not force and has_existing_slot(csv_path, schedule_date, pub_time):
+        if not force and not override_post_id and has_existing_slot(csv_path, schedule_date, pub_time):
             print(f"[Skip] Core {schedule_date} {pub_time} EST slot already scheduled. Pass --force to override.", flush=True)
-            return
-        topics = fetch_trending_ai_topics(HISTORY_FILE, limit=3)
-        if not topics:
-            raise RuntimeError("No fresh trending AI topics found on Hacker News.")
-        topic = topics[0]
-        target_url = topic["url"]
-        title = topic["title"]
-        badge = f"HN #{topic['score']} PTS"
-        domain = topic["domain"]
-        post_id = next_post_id(csv_path, "P")
+            return None
+        if override_url and override_title:
+            target_url = override_url
+            title = override_title
+            domain = urllib.parse.urlparse(target_url).netloc.replace("www.", "")
+            badge = override_badge or "BREAKING AI"
+        else:
+            topics = fetch_trending_ai_topics(HISTORY_FILE, limit=3)
+            if not topics:
+                raise RuntimeError("No fresh trending AI topics found on Hacker News.")
+            topic = topics[0]
+            target_url = topic["url"]
+            title = topic["title"]
+            domain = topic["domain"]
+            badge = f"HN #{topic['score']} PTS"
+        post_id = override_post_id or next_post_id(csv_path, "P")
         rel_out = f"reels/{post_id.lower()}_ai_dispatch.mp4"
     else:
         csv_path = BONUS_SCHEDULE
         pub_time = "12:30"
-        if not force and has_existing_slot(csv_path, schedule_date, pub_time):
+        if not force and not override_post_id and has_existing_slot(csv_path, schedule_date, pub_time):
             print(f"[Skip] GlossQuote bonus {schedule_date} {pub_time} EST slot already scheduled.", flush=True)
-            return
+            return None
         idx = 0
         if BONUS_SCHEDULE.exists():
             with open(BONUS_SCHEDULE, newline="", encoding="utf-8") as f:
                 idx = len(list(csv.DictReader(f)))
         tool = GLOSSQUOTE_FEATURED_TOOLS[idx % len(GLOSSQUOTE_FEATURED_TOOLS)]
-        target_url = tool["url"]
-        title = tool["title"]
-        badge = "FREE BROWSER TOOL"
+        target_url = override_url or tool["url"]
+        title = override_title or tool["title"]
+        badge = override_badge or "FREE BROWSER TOOL"
         domain = "glossquote.com"
-        post_id = next_post_id(csv_path, "GQ")
+        post_id = override_post_id or next_post_id(csv_path, "GQ")
         rel_out = f"reels/{post_id.lower()}_{tool['slug']}.mp4"
 
     work_dir = BASE_DIR / "studio" / "work" / post_id.lower()
     work_dir.mkdir(parents=True, exist_ok=True)
-    print(f"\n=== Producing {post_id} ({mode}) for {schedule_date} {pub_time} EST | {title} ===", flush=True)
+    print(f"\n=== [V2.1 Broadcast] Producing {post_id} ({mode}) for {schedule_date} {pub_time} EST | {title} ===", flush=True)
 
-    # L1: Live browser video recording + screenshots + real text
-    l1 = capture_l1_browser_media(target_url, work_dir, record_video=True)
+    # 1. L1: Capture crisp live webpage screenshots + grounded text (no full-screen text bleed!)
+    l1 = capture_l1_browser_media(
+        target_url, work_dir, record_video=False,
+        viewport=(1280, 820), scroll_steps=(0, 620),
+    )
 
-    # Script generation via gpt-6.2-sol
-    script_prompt = f"""Write a punchy 16-20s English Instagram Reel script for @agentkystr.
+    # 2. Script + 2 custom cinematic visual prompts + key stat callout via gpt-6.2-sol
+    script_prompt = f"""Write a punchy 18-22s English Instagram Reel script & visual direction package for @agentkystr.
 Topic: {title} ({target_url})
-Grounded facts: {l1['extracted_text'][:2200]}
-Rules:
-- 45-58 English words total, sharp viral hook in first 3s, zero fluff.
-- If mode is glossquote-bonus, highlight that it runs 100% locally in the browser with no file upload, and end with: "Try it free via the link in bio. Follow Agent Kystr."
+Grounded page facts:
+{l1['extracted_text'][:2500]}
+
+RULES:
+- 48-62 English words total, sharp viral hook in first 3s, 100% factual from page text, zero fluff.
+- If mode is glossquote-bonus, emphasize 100% local browser privacy (no file upload) and end with: "Try it free via the link in bio. Follow Agent Kystr."
 - If mode is ai-dispatch, end with: "Save this and follow Agent Kystr for daily AI drops."
-Return ONLY raw JSON with keys:
-- "drama3_text": script with subtle Fish Drama 3 cues ([punchy], [curious], [confident])
-- "scene_titles": 3 short headlines (3-5 words each)
-- "pexels_query": 3-word English search query for dark tech real-world B-roll
-- "caption": short IG caption + 5 niche hashtags"""
+
+Return ONLY valid raw JSON with exact keys:
+- "drama3_text": spoken script with subtle Fish Drama 3 cues ([punchy], [curious], [brief pause], [confident])
+- "scene_titles": array of 3 crisp 3-5 word editorial headlines (for Beat 2, Beat 4, Beat 5)
+- "key_callout": {{"big_stat": "2-4 char or short impact stat e.g. 2027 or 100% LOCAL", "label": "SHORT UPPERCASE LABEL", "subtext": "One crisp 8-12 word takeaway"}}
+- "image_prompt_1": cinematic photorealistic dark tech scene for Hook Beat 1 (no text/faces)
+- "image_prompt_2": distinct second cinematic photorealistic dark tech scene for Concept Beat 3 (no text/faces)
+- "caption": concise IG caption + 5 niche hashtags"""
     script_data = json.loads(call_gpt62("Return ONLY valid raw JSON.", script_prompt))
+    (work_dir / "script_package.json").write_text(json.dumps(script_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # L2: Pexels B-Roll or automatic OpenAI gpt-image-2.6-flare Ken Burns MP4
-    bg_clips: list[Path] = []
-    if l1.get("video_mp4"):
-        bg_clips.append(Path(l1["video_mp4"]))
-    l2_query = script_data.get("pexels_query", "technology workspace dark")
-    l2_orient = "portrait" if aspect == "9:16" else "landscape"
-    l2_clip = fetch_l2_pexels_broll(l2_query, work_dir / "l2_pexels.mp4", orientation=l2_orient)
-    if not l2_clip:
-        l2_clip = generate_l2_openai_image_clip(
-            l2_query,
-            work_dir / "l2_image26.mp4",
-            model=os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare"),
-            orientation=l2_orient,
-        )
-    if l2_clip:
-        bg_clips.insert(0, l2_clip)
+    # 3. L2: Generate 2 distinct bespoke cinematic visuals via OpenAI `gpt-image-2.6-flare` (zero Seedance cost!)
+    img_model = os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare")
+    generate_l2_openai_image(script_data["image_prompt_1"], work_dir / "l2_scene_1.jpg", model=img_model, orientation=orient)
+    generate_l2_openai_image(script_data["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation=orient)
 
-    # L5: Optional flagship AI video hook
-    l5_clip = fetch_l5_ai_video_hook(title, work_dir / "l5_ai_clip.mp4")
-    if l5_clip:
-        bg_clips.append(l5_clip)
-
-    # Voice (Fish Audio Drama 3) + Millisecond Whisper timestamps
+    # 4. Voice (Fish Audio Drama 3) + Whisper exact millisecond word timestamps
     vo_mp3 = work_dir / "voiceover.mp3"
     synthesize_voiceover(script_data["drama3_text"], vo_mp3)
     words, duration = extract_word_timestamps(vo_mp3, work_dir / "whisper_ts.json")
 
-    # L4: HTML Motion Graphics (transparent overlay over L1/L2 video, or full-canvas with L1 screenshots)
-    use_video_bg = len(bg_clips) > 0 and os.environ.get("USE_VIDEO_BG_COMPOSITE", "true").lower() == "true"
-    html_path = build_l4_overlay_html(
-        work_dir, title, domain, badge, script_data["scene_titles"],
-        words, duration, has_bg_video=use_video_bg, width=width, height=height,
+    # 5. L4: Generate Broadcast 5-Beat HTML embedding all 4 local images cleanly
+    html_path = build_broadcast_5beat_html(
+        work_dir, title, target_url, domain, badge,
+        script_data, words, duration, width=width, height=height,
     )
 
+    # 6. Render deterministic 24fps MP4 + auto-ducked BGM + 5-point visual QA gate
     out_mp4 = BASE_DIR / "visuals" / rel_out
     render_composite_video(
         html_path, out_mp4, vo_mp3, duration,
         fps=24, width=width, height=height,
-        bg_clips=bg_clips if use_video_bg else None,
+        bg_clips=None,  # All 4 high-res visuals live inside deterministic 5-beat HTML stage (zero black screen, zero text collision!)
     )
 
-    append_schedule_row(csv_path, {
+    upsert_schedule_row(csv_path, {
         "post_id": post_id,
         "publish_date_est": schedule_date,
         "publish_time_est": pub_time,
@@ -315,6 +336,7 @@ Return ONLY raw JSON with keys:
     if mode == "ai-dispatch":
         record_used_url(target_url)
     print(f"Scheduled {post_id} into {csv_path.name} -> visuals/{rel_out}", flush=True)
+    return out_mp4
 
 
 def main() -> None:
@@ -323,8 +345,19 @@ def main() -> None:
     ap.add_argument("--schedule-date", default="today", help="YYYY-MM-DD (EST) or 'today'")
     ap.add_argument("--aspect", choices=["9:16", "16:9"], default="9:16")
     ap.add_argument("--force", action="store_true", help="Produce even if slot already exists")
+    ap.add_argument("--url", default=None, help="Optional explicit source URL")
+    ap.add_argument("--title", default=None, help="Optional explicit topic title")
+    ap.add_argument("--post-id", default=None, help="Optional explicit post_id (e.g. P15)")
+    ap.add_argument("--badge", default=None, help="Optional badge label (e.g. HN #929 PTS)")
     args = ap.parse_args()
-    produce_reel(args.mode, args.schedule_date, args.aspect, force=args.force)
+    produce_reel(
+        args.mode, args.schedule_date, args.aspect,
+        force=args.force,
+        override_url=args.url,
+        override_title=args.title,
+        override_post_id=args.post_id,
+        override_badge=args.badge,
+    )
 
 
 if __name__ == "__main__":

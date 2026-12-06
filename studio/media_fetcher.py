@@ -279,6 +279,60 @@ def generate_l2_openai_image_clip(
     return out_mp4
 
 
+def generate_l2_openai_image(
+    scene_prompt: str,
+    out_jpg: Path,
+    model: str = "gpt-image-2.6-flare",
+    orientation: str = "portrait",
+) -> Path | None:
+    """
+    Fast L2 Photorealistic Scene Image Generator (`gpt-image-2.6-flare` / `sunburst`).
+    Saves an optimized JPEG directly for deterministic HTML Ken Burns animation.
+    """
+    import base64
+    from PIL import Image
+    import io
+
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    size = "1024x1536" if orientation == "portrait" else "1536x1024"
+    full_prompt = (
+        f"Photorealistic moody dark tech documentary cinematography, {scene_prompt}. "
+        "Shallow depth of field, subtle emerald (#00F0B5) and cool cyan ambient rim lighting, "
+        "cinematic composition with clean breathing room for typography, 35mm film aesthetic, "
+        "strictly no text, no letters, no logos, no watermarks, no faces."
+    )
+    payload = {"model": model, "prompt": full_prompt, "size": size, "quality": "medium"}
+    req = urllib.request.Request(
+        "https://api.openai.com/v1/images/generations",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[L2 {model}] Image generation failed: {exc}")
+        return None
+
+    item = data["data"][0]
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    if item.get("b64_json"):
+        raw = base64.b64decode(item["b64_json"])
+    elif item.get("url"):
+        raw = urllib.request.urlopen(item["url"], timeout=60).read()
+    else:
+        return None
+
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    im.save(out_jpg, "JPEG", quality=90, optimize=True)
+    print(f"[L2 {model}] Saved {out_jpg.name} ({out_jpg.stat().st_size // 1024} KB)")
+    return out_jpg
+
+
 def fetch_l5_ai_video_hook(prompt: str, out_path: Path) -> Path | None:
     """
     L5 Media Tier (Optional Flagship Hook):
