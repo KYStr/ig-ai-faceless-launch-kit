@@ -282,15 +282,14 @@ def capture_targeted_proof_pairs(
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(2000)
 
-        # Hide sticky headers/banners and add vertical scroll slack so even Paragraph 0 centers dead-center!
+        # Hide only top nav/header & cookie dialogs (NEVER wildcard [class*="sticky"] which hides Tailwind/Mintlify layouts!)
         page.evaluate("""() => {
             const style = document.createElement('style');
             style.textContent = `
-                header, nav, [role="banner"], [class*="cookie"], [id*="cookie"],
-                [class*="banner"], [class*="sticky"], [class*="floating"] {
+                body > header, body > nav, [id*="cookie"], [class*="cookie-banner"] {
                     display: none !important;
                 }
-                body { padding-top: 320px !important; padding-bottom: 320px !important; }
+                body { padding-top: 260px !important; padding-bottom: 260px !important; }
                 mark.kystr-hl {
                     background: rgba(0, 240, 181, 0.42) !important;
                     color: #04130f !important;
@@ -356,6 +355,21 @@ def capture_targeted_proof_pairs(
             page.wait_for_timeout(450)
             page.screenshot(path=str(raw_path), type="jpeg", quality=92)
 
+            # Verify viewport capture is not blank (e.g. Mintlify/SPA custom scroll containers); fallback to element screenshot!
+            from PIL import Image, ImageStat
+            def _is_blank(img_p: Path) -> bool:
+                st = ImageStat.Stat(Image.open(img_p).convert("L"))
+                return st.stddev[0] < 8.0
+
+            use_el_shot = _is_blank(raw_path)
+            if use_el_shot:
+                el_handle = page.evaluate_handle("() => window.__kystrTarget")
+                if el_handle:
+                    try:
+                        el_handle.as_element().screenshot(path=str(raw_path), type="jpeg", quality=92)
+                    except Exception:
+                        pass
+
             # 2. Apply exact-sentence fluorescent <mark> highlight in DOM at IDENTICAL scroll pixel
             page.evaluate("""(phrase) => {
                 const el = window.__kystrTarget;
@@ -363,7 +377,6 @@ def capture_targeted_proof_pairs(
                 let marked = false;
                 const cleanPhrase = (phrase || '').trim();
                 if (cleanPhrase.length >= 8) {
-                    // Build flexible whitespace/punctuation regex for the exact phrase inside innerHTML text nodes
                     const escaped = cleanPhrase
                         .replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')
                         .replace(/\\s+/g, '\\\\s+')
@@ -384,7 +397,6 @@ def capture_targeted_proof_pairs(
                         }
                     }
                 }
-                // Fallback if phrase spanned multiple inline <a> tags: highlight matching sentence cleanly inside element
                 if (!marked && cleanPhrase.length >= 8) {
                     const words = cleanPhrase.split(/\\s+/).filter(w => w.length >= 5).slice(0, 4);
                     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -411,7 +423,15 @@ def capture_targeted_proof_pairs(
                 el.style.paddingLeft = '12px';
             }""", phrase)
             page.wait_for_timeout(250)
-            page.screenshot(path=str(hl_path), type="jpeg", quality=92)
+            if use_el_shot:
+                el_handle = page.evaluate_handle("() => window.__kystrTarget")
+                if el_handle:
+                    try:
+                        el_handle.as_element().screenshot(path=str(hl_path), type="jpeg", quality=92)
+                    except Exception:
+                        page.screenshot(path=str(hl_path), type="jpeg", quality=92)
+            else:
+                page.screenshot(path=str(hl_path), type="jpeg", quality=92)
 
             # 3. Restore DOM cleanly before moving to the next target (ZERO cross-contamination!)
             page.evaluate("""() => {
