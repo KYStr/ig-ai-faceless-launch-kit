@@ -1,6 +1,10 @@
-name: V2 Studio Content Factory (AI Dispatch & GlossQuote)
+name: V2 Studio Content Factory (Daily Fresh AI News + GlossQuote)
 
 on:
+  schedule:
+    # Runs daily at 15:30 EST (20:30 UTC) — 2.5 hrs before the 18:00 EST Reel publish slot
+    # Automatically skips if today's 18:00 EST slot already has a Reel scheduled!
+    - cron: '30 20 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -11,8 +15,9 @@ on:
           - glossquote-bonus
         default: ai-dispatch
       schedule_date:
-        description: Target publish date in EST (YYYY-MM-DD)
+        description: Target publish date in EST (YYYY-MM-DD or 'today')
         required: true
+        default: today
       aspect:
         description: Aspect ratio (9:16 Reels or 16:9 Long-form)
         type: choice
@@ -23,6 +28,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: v2-content-factory
+  cancel-in-progress: false
 
 jobs:
   produce:
@@ -37,24 +46,30 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q playwright Pillow
           playwright install chromium
-          sudo ln -sf "$(find /home/runner/.cache/ms-playwright -name chrome -type f | head -n 1)" /usr/bin/google-chrome
+          CHROME_BIN="$(find /home/runner/.cache/ms-playwright -name chrome -type f | head -n 1)"
+          sudo ln -sf "$CHROME_BIN" /usr/bin/google-chrome
       - name: Run V2 Autopilot Factory
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           FISH_VOICE_ID: "047bf4c8ba554cb5aa96839cd4c88e24"
+          OPENAI_IMAGE_MODEL: "gpt-image-2.6-flare"
         run: |
+          MODE="${{ inputs.mode || 'ai-dispatch' }}"
+          SCHED="${{ inputs.schedule_date || 'today' }}"
+          ASPECT="${{ inputs.aspect || '9:16' }}"
           python3 studio/autopilot_factory.py \
-            --mode "${{ inputs.mode }}" \
-            --schedule-date "${{ inputs.schedule_date }}" \
-            --aspect "${{ inputs.aspect }}"
+            --mode "$MODE" \
+            --schedule-date "$SCHED" \
+            --aspect "$ASPECT"
       - name: Commit generated MP4 & updated schedule
         run: |
           git config user.name 'AgentKystr Studio'
           git config user.email 'bot@glossquote.com'
-          git add visuals/reels/ 04_later_schedule_week1.csv glossquote_bonus_schedule.csv studio/topic_history.json
+          git add visuals/reels/ 04_later_schedule_week1.csv glossquote_bonus_schedule.csv studio/topic_history.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
-            git commit -m "feat(studio): generate ${{ inputs.mode }} reel for ${{ inputs.schedule_date }}"
+            git commit -m "feat(studio): daily auto-produced reel (${{ inputs.mode || 'ai-dispatch' }})"
+            git pull --rebase origin main
             git push
           fi

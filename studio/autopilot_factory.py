@@ -179,14 +179,36 @@ Return ONLY raw HTML starting with `<!DOCTYPE html>` and ending with `</html>`."
     return out_html
 
 
+def has_existing_slot(csv_path: Path, schedule_date: str, pub_time: str) -> bool:
+    if not csv_path.exists():
+        return False
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["publish_date_est"].strip() == schedule_date and row["publish_time_est"].strip() == pub_time:
+                return True
+    return False
+
+
 def produce_reel(
     mode: str,
     schedule_date: str,
     aspect: str = "9:16",
+    force: bool = False,
 ) -> None:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    if schedule_date.lower() == "today":
+        schedule_date = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+
     width, height = (1080, 1920) if aspect == "9:16" else (1920, 1080)
 
     if mode == "ai-dispatch":
+        csv_path = CORE_SCHEDULE
+        pub_time = "18:00"
+        if not force and has_existing_slot(csv_path, schedule_date, pub_time):
+            print(f"[Skip] Core {schedule_date} {pub_time} EST slot already scheduled. Pass --force to override.", flush=True)
+            return
         topics = fetch_trending_ai_topics(HISTORY_FILE, limit=3)
         if not topics:
             raise RuntimeError("No fresh trending AI topics found on Hacker News.")
@@ -195,12 +217,14 @@ def produce_reel(
         title = topic["title"]
         badge = f"HN #{topic['score']} PTS"
         domain = topic["domain"]
-        csv_path = CORE_SCHEDULE
         post_id = next_post_id(csv_path, "P")
-        pub_time = "18:00"
         rel_out = f"reels/{post_id.lower()}_ai_dispatch.mp4"
     else:
-        # GlossQuote Bonus Track (completely isolated from core schedule!)
+        csv_path = BONUS_SCHEDULE
+        pub_time = "12:30"
+        if not force and has_existing_slot(csv_path, schedule_date, pub_time):
+            print(f"[Skip] GlossQuote bonus {schedule_date} {pub_time} EST slot already scheduled.", flush=True)
+            return
         idx = 0
         if BONUS_SCHEDULE.exists():
             with open(BONUS_SCHEDULE, newline="", encoding="utf-8") as f:
@@ -210,14 +234,12 @@ def produce_reel(
         title = tool["title"]
         badge = "FREE BROWSER TOOL"
         domain = "glossquote.com"
-        csv_path = BONUS_SCHEDULE
         post_id = next_post_id(csv_path, "GQ")
-        pub_time = "12:30"
         rel_out = f"reels/{post_id.lower()}_{tool['slug']}.mp4"
 
     work_dir = BASE_DIR / "studio" / "work" / post_id.lower()
     work_dir.mkdir(parents=True, exist_ok=True)
-    print(f"\n=== Producing {post_id} ({mode}) | {title} ===", flush=True)
+    print(f"\n=== Producing {post_id} ({mode}) for {schedule_date} {pub_time} EST | {title} ===", flush=True)
 
     # L1: Live browser video recording + screenshots + real text
     l1 = capture_l1_browser_media(target_url, work_dir, record_video=True)
@@ -237,7 +259,7 @@ Return ONLY raw JSON with keys:
 - "caption": short IG caption + 5 niche hashtags"""
     script_data = json.loads(call_gpt62("Return ONLY valid raw JSON.", script_prompt))
 
-    # L2: Optional Pexels real-world B-roll clip (works automatically once PEXELS_API_KEY is set)
+    # L2: Pexels B-Roll or automatic OpenAI gpt-image-2.6-flare Ken Burns MP4
     bg_clips: list[Path] = []
     if l1.get("video_mp4"):
         bg_clips.append(Path(l1["video_mp4"]))
@@ -298,10 +320,11 @@ Return ONLY raw JSON with keys:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["ai-dispatch", "glossquote-bonus"], required=True)
-    ap.add_argument("--schedule-date", required=True, help="YYYY-MM-DD (EST)")
+    ap.add_argument("--schedule-date", default="today", help="YYYY-MM-DD (EST) or 'today'")
     ap.add_argument("--aspect", choices=["9:16", "16:9"], default="9:16")
+    ap.add_argument("--force", action="store_true", help="Produce even if slot already exists")
     args = ap.parse_args()
-    produce_reel(args.mode, args.schedule_date, args.aspect)
+    produce_reel(args.mode, args.schedule_date, args.aspect, force=args.force)
 
 
 if __name__ == "__main__":
