@@ -83,11 +83,31 @@ def build_v31_stage_html(
 
         if vtype == "hook_fullbleed":
             sub_pill = _esc(b.get("kicker", "BREAKING AI BRIEFING"))
+            focal_word = _esc((accent or headline.split()[-1] if headline else "ALERT").upper())
             inner = f"""
             <div class="hero-hook">
-                <div class="kicker-pill">{sub_pill}</div>
-                <h1 class="h-hook">{hl_html}</h1>
-                <div class="accent-bar"></div>
+                <div class="hook-title-block" id="hook-title-block">
+                    <div class="kicker-pill">{sub_pill}</div>
+                    <h1 class="h-hook">{hl_html}</h1>
+                </div>
+                <div class="hook-visual-box" id="hook-visual-box">
+                    <img class="hook-visual-img" id="hook-visual-img" src="{bg_src}" alt="visual hook">
+                    <div class="hook-vignette"></div>
+                    <div class="hook-scan-beam" id="hook-scan-beam"></div>
+                    <svg class="hook-reticle" id="hook-reticle" viewBox="0 0 860 440" fill="none">
+                        <path d="M26 78 L26 26 L78 26" stroke="#00F0B5" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M834 78 L834 26 L782 26" stroke="#00F0B5" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M26 362 L26 414 L78 414" stroke="#00F0B5" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M834 362 L834 414 L782 414" stroke="#00F0B5" stroke-width="5" stroke-linecap="round"/>
+                        <circle id="hook-ring-1" cx="430" cy="220" r="78" stroke="#00F0B5" stroke-width="4" stroke-dasharray="14 10" opacity="0.9"/>
+                        <circle id="hook-ring-2" cx="430" cy="220" r="126" stroke="#00F0B5" stroke-width="2.5" opacity="0.55"/>
+                        <line x1="365" y1="220" x2="404" y2="220" stroke="#00F0B5" stroke-width="3.5"/>
+                        <line x1="456" y1="220" x2="495" y2="220" stroke="#00F0B5" stroke-width="3.5"/>
+                        <line x1="430" y1="155" x2="430" y2="194" stroke="#00F0B5" stroke-width="3.5"/>
+                        <line x1="430" y1="246" x2="430" y2="285" stroke="#00F0B5" stroke-width="3.5"/>
+                    </svg>
+                    <div class="hook-focal-stamp" id="hook-focal-stamp">{focal_word}</div>
+                </div>
             </div>"""
         elif vtype == "evidence_quote":
             proof_counter += 1
@@ -258,7 +278,7 @@ html, body {{
     position: absolute; inset: 0;
 }}
 .scrim-hook {{
-    background: linear-gradient(180deg, rgba(4,8,16,0.72) 0%, rgba(4,8,16,0.36) 44%, rgba(4,8,16,0.82) 100%);
+    background: linear-gradient(180deg, rgba(4,8,16,0.82) 0%, rgba(4,8,16,0.72) 48%, rgba(4,8,16,0.90) 100%);
 }}
 .scrim-std {{
     background: linear-gradient(180deg, rgba(4,8,16,0.80) 0%, rgba(4,8,16,0.58) 50%, rgba(4,8,16,0.88) 100%);
@@ -297,22 +317,53 @@ html, body {{
 }}
 .em {{ color: var(--em); }}
 
-/* Beat Type 0: Full-Bleed Hook (100% Opaque at Frame 0!) */
+/* Beat Type 0: Electric Visual Hook First (t=0.000s) -> Editorial Headline Punch-In (t=0.55s) */
 .hero-hook {{
-    display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 22px; width: 100%;
+}}
+.hook-title-block {{
+    display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+    will-change: transform, opacity;
 }}
 .kicker-pill {{
-    display: inline-block; padding: 12px 24px; border-radius: 999px;
+    display: inline-block; padding: 10px 22px; border-radius: 999px;
     background: rgba(0, 240, 181, 0.16); border: 2px solid rgba(0, 240, 181, 0.72);
     color: var(--em); font-size: 30px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
 }}
 .h-hook {{
-    font-size: 80px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
-    text-wrap: balance; text-shadow: 0 8px 32px rgba(0,0,0,0.85);
+    font-size: 68px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em;
+    text-wrap: balance; text-shadow: 0 8px 32px rgba(0,0,0,0.88);
 }}
-.accent-bar {{
-    width: 140px; height: 8px; border-radius: 99px; background: var(--em);
-    box-shadow: 0 0 18px rgba(0,240,181,0.8);
+.hook-visual-box {{
+    position: relative; width: 100%; height: 440px; border-radius: 26px; overflow: hidden;
+    border: 2.5px solid rgba(0, 240, 181, 0.65);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.78), 0 0 36px rgba(0,240,181,0.22);
+    background: #060B14; will-change: transform;
+}}
+.hook-visual-img {{
+    width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block;
+    filter: brightness(1.26) contrast(1.18) saturate(1.22); will-change: transform;
+}}
+.hook-vignette {{
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.04) 38%, rgba(4,8,16,0.58) 100%);
+}}
+.hook-scan-beam {{
+    position: absolute; top: 0; bottom: 0; left: -12%; width: 90px;
+    background: linear-gradient(90deg, transparent, rgba(0,240,181,0.75), rgba(255,255,255,0.65), transparent);
+    opacity: 0; pointer-events: none;
+}}
+.hook-reticle {{
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}}
+.hook-focal-stamp {{
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 14px 36px; border-radius: 16px;
+    background: rgba(5, 11, 18, 0.82); border: 3px solid var(--em);
+    color: #FFFFFF; font-size: 64px; font-weight: 900; letter-spacing: 0.12em;
+    text-shadow: 0 0 26px rgba(0,240,181,0.85);
+    box-shadow: 0 12px 42px rgba(0,0,0,0.75), 0 0 30px rgba(0,240,181,0.45);
+    white-space: nowrap; will-change: transform, opacity;
 }}
 
 /* Beat Type 1 & 3: Retina Mobile Webpage Proof + Live Highlighter Pen Sweep */
@@ -382,7 +433,7 @@ html, body {{
 .stag-em {{
     background: rgba(0,240,181,0.18); border: 2px solid var(--em); color: var(--em);
 }}
-.stag-arrow {{ font-size: 40px; font-weight: 900; color: var(--em); }}
+.stag-arrow {{ font-size: 44px; font-weight: 900; color: var(--em); text-shadow: 0 0 14px rgba(0,240,181,0.7); }}
 .twist-sub {{
     font-size: 38px; font-weight: 700; color: rgba(255,255,255,0.88); line-height: 1.32;
     text-shadow: 0 4px 18px rgba(0,0,0,0.8);
@@ -491,28 +542,29 @@ html, body {{
     position: absolute; inset: 0; background: var(--em); opacity: 0; pointer-events: none; z-index: 35;
 }}
 
-/* Phrase-Aware Keyword-Pop Subtitles (Locked at y=1076..1238px = 56%-64% height — 100% IG Safe!) */
+/* Phrase-Aware Keyword-Pop Subtitles (Locked at y=1076..1238px = 56%-64% height — ZERO REFLOW!) */
 #caption-wrap {{
     position: absolute; left: var(--safe-left); top: var(--cap-top);
     width: var(--safe-width); min-height: 144px;
     display: flex; align-items: center; justify-content: center; z-index: 50;
 }}
 #caption-pill {{
-    max-width: 100%; padding: 18px 28px; border-radius: 22px;
+    max-width: 100%; padding: 16px 24px; border-radius: 22px;
     background: rgba(6, 10, 18, 0.88); border: 2px solid rgba(255,255,255,0.16);
     box-shadow: 0 14px 36px rgba(0,0,0,0.68);
-    text-align: center; font-size: 46px; font-weight: 800; line-height: 1.32;
+    text-align: center; font-size: 44px; font-weight: 800; line-height: 1.32;
     letter-spacing: -0.01em; opacity: 0;
 }}
+/* CRITICAL ZERO-REFLOW RULE: padding & margin are IDENTICAL in all states so words NEVER jump lines! */
 .cw {{
-    display: inline-block; margin: 0 6px; color: rgba(255,255,255,0.84);
-    border-radius: 10px; padding: 1px 4px;
+    display: inline-block; margin: 0 2px; padding: 2px 10px;
+    color: rgba(255,255,255,0.84); border-radius: 10px;
 }}
 .cw.spoken {{ color: #FFFFFF; }}
 .cw.kw {{ color: var(--em); }}
 .cw.kw.active {{
-    background: var(--em); color: #050B11; padding: 1px 12px;
-    transform: scale(1.07); box-shadow: 0 4px 18px rgba(0,240,181,0.55);
+    background: var(--em); color: #050B11;
+    transform: scale(1.05); box-shadow: 0 4px 16px rgba(0,240,181,0.52);
 }}
 .cw.active:not(.kw) {{
     color: #FFFFFF; text-shadow: 0 0 14px rgba(255,255,255,0.45);
@@ -568,6 +620,13 @@ const flashEl = document.getElementById('cut-flash');
 const capPill = document.getElementById('caption-pill');
 const ctaEmblem = document.getElementById('cta-emblem');
 const ctaBtn = document.getElementById('cta-btn');
+const hookTitleBlock = document.getElementById('hook-title-block');
+const hookVisualBox = document.getElementById('hook-visual-box');
+const hookVisualImg = document.getElementById('hook-visual-img');
+const hookScanBeam = document.getElementById('hook-scan-beam');
+const hookRing1 = document.getElementById('hook-ring-1');
+const hookRing2 = document.getElementById('hook-ring-2');
+const hookFocalStamp = document.getElementById('hook-focal-stamp');
 
 window.setTime = function(t) {{
     t = clamp(t, 0, DURATION);
@@ -619,12 +678,49 @@ window.setTime = function(t) {{
         const bgTy = -8 * prog;
         bgImgs[i].style.transform = `translate3d(${{bgTx.toFixed(1)}}px, ${{bgTy.toFixed(1)}}px, 0) scale(${{bgScale.toFixed(4)}})`;
 
-        // Hero entrance: Beat 0 is 100% VISIBLE AT t=0.000s (Frame-0 Cover Rule!)
+        // Hero entrance: Beat 0 opens with INSTANT Electric Visual Hook (0.00s) -> Editorial Headline Reveal (0.55s)!
         const hero = heroEls[i];
         if (i === 0) {{
-            const punch = 1.0 + 0.025 * Math.sin(clamp(localT / 0.35, 0, 1) * Math.PI);
             hero.style.opacity = '1';
-            hero.style.transform = `scale(${{punch.toFixed(4)}})`;
+            hero.style.transform = 'none';
+            // 0.00s-0.65s: Fast dramatic spotlight lock-in + energy scan sweep across visual centerpiece!
+            if (hookVisualImg) {{
+                const snapZ = 1.24 - 0.14 * easeOutCubic(localT / 0.55) + 0.08 * prog;
+                hookVisualImg.style.transform = `scale(${{snapZ.toFixed(4)}})`;
+            }}
+            if (hookVisualBox) {{
+                // Starts slightly lower-centered during 0.00-0.55s visual impact, glides cleanly into place as title punches in
+                const settle = easeOutCubic((localT - 0.45) / 0.35);
+                const boxTy = -85 * (1 - settle);
+                const boxSc = 1.05 - 0.05 * settle;
+                hookVisualBox.style.transform = `translate3d(0, ${{boxTy.toFixed(1)}}px, 0) scale(${{boxSc.toFixed(4)}})`;
+            }}
+            if (hookScanBeam) {{
+                const scanP = clamp((localT - 0.05) / 0.72, 0, 1);
+                hookScanBeam.style.left = (-14 + scanP * 124).toFixed(1) + '%';
+                hookScanBeam.style.opacity = (scanP > 0.01 && scanP < 0.99) ? '0.92' : '0';
+            }}
+            if (hookRing1 && hookRing2) {{
+                const rot = localT * 42;
+                hookRing1.setAttribute('transform', `rotate(${{rot.toFixed(1)}} 430 220)`);
+                const pulseR = 104 + 28 * ((localT * 1.15) % 1);
+                hookRing2.setAttribute('r', pulseR.toFixed(1));
+                hookRing2.setAttribute('opacity', (0.70 * (1 - ((localT * 1.15) % 1))).toFixed(2));
+            }}
+            // Focal Impact Stamp: 100% bold & visible at t=0.000s (Frame-0 Visual Punch!), fades out as full title reveals at 0.55s
+            if (hookFocalStamp) {{
+                const stampOut = clamp((localT - 0.48) / 0.28, 0, 1);
+                const stampSc = 1.0 + 0.08 * Math.sin(clamp(localT / 0.25, 0, 1) * Math.PI) + 0.12 * stampOut;
+                hookFocalStamp.style.opacity = (1 - stampOut).toFixed(3);
+                hookFocalStamp.style.transform = `translate(-50%, -50%) scale(${{stampSc.toFixed(4)}})`;
+            }}
+            // Editorial Hook Headline: Reveals cleanly right AFTER the 0.00-0.55s Visual Hook!
+            if (hookTitleBlock) {{
+                const tIn = easeOutCubic((localT - 0.50) / 0.32);
+                const tTy = 26 * (1 - tIn);
+                hookTitleBlock.style.opacity = tIn.toFixed(3);
+                hookTitleBlock.style.transform = `translate3d(0, ${{tTy.toFixed(1)}}px, 0)`;
+            }}
         }} else {{
             const ent = easeOutCubic(localT / 0.26);
             const ty = 28 * (1 - ent);

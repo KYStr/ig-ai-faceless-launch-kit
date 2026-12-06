@@ -6,10 +6,11 @@ This rulebook defines the HARD editorial, structural, and visual boundaries for 
 
 ## 1. MUST DO (Non-Negotiable Editorial Rules)
 
-1. **Tension/Curiosity Hook First (Beat 1, 0–3s)**:
+1. **Tension/Curiosity Hook + Eye-Catching Visual Hook First (Beat 1, 0–3s)**:
    - NEVER open with a flat press-release title (e.g., *"Joint Statement on Cryptography"*).
    - NEVER open by answering a question the viewer hasn't asked yet (e.g., *"AI didn't create these weaknesses"* before telling them cracks were found!).
    - Open with **conflict, stakes, or surprise** (e.g., *"Two rival AI labs just found cracks in the encryption protecting the internet."*). Put the twist/clarification in Beat 3.
+   - `image_prompt_1` MUST depict a **BRIGHT, DRAMATIC, ULTRA-HIGH-CONTRAST focal visual hook** centered dead-middle (e.g. glowing neon glass cylinder splitting with sparks, glowing padlock fracturing open, vivid laser beam hitting silicon) — NEVER a dim dark moody background! Our V3.1 stage spotlights this visual hook FIRST at `t=0.00s` with a target-lock reticle & focal stamp before punching in the full headline at `t=0.50s`.
    - `hook_headline` MUST be 3–6 punchy uppercase/title words that fit cleanly on 2 balanced lines (NO orphan prepositions like `on` alone on a line!).
 2. **100% Beat-Locked Narration (Zero Audio-Visual Desync)**:
    - Every single Beat (`1..7`) has its OWN dedicated `spoken` sentence (9–15 words each, ~2.5–3.4s at 1.25× voice speed).

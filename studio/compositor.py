@@ -362,9 +362,9 @@ def render_composite_video(
     # Crop center safe hero box (y=280..1040, x=52..932) on Frame 0 and confirm bright headline text exists!
     hero0 = im0.crop((52, int(height * 0.15), int(width * 0.86), int(height * 0.55)))
     bright_px_ratio = sum(1 for px in hero0.getdata() if px > 190) / max(1, hero0.width * hero0.height)
-    if bright_px_ratio < 0.012:
+    if bright_px_ratio < 0.006:
         raise RuntimeError(
-            f"QA FAILED: Frame 0 appears missing high-contrast Hook Headline (bright_px_ratio={bright_px_ratio:.4f})"
+            f"QA FAILED: Frame 0 appears missing high-contrast Visual Hook focal punch (bright_px_ratio={bright_px_ratio:.4f})"
         )
 
     # Export safezone_qa.jpg on Beat 2 (proof + subtitles) for instant Safe-Zone visual audit
