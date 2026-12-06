@@ -29,7 +29,7 @@ from media_fetcher import (
     fetch_trending_ai_topics,
     generate_l2_openai_image,
 )
-from voice_engine import extract_word_timestamps, synthesize_voiceover
+from voice_engine import build_caption_chunks, extract_word_timestamps, synthesize_voiceover
 from compositor import render_composite_video
 
 HISTORY_FILE = BASE_DIR / "studio" / "topic_history.json"
@@ -162,6 +162,7 @@ def build_broadcast_5beat_html(
     b2 = round(duration * 0.43, 2)
     b3 = round(duration * 0.65, 2)
     b4 = round(duration * 0.86, 2)
+    caption_chunks = build_caption_chunks(words)
 
     prompt = f"""You are a world-class broadcast motion-graphics director building a {duration}s vertical Instagram Reel ({width}x{height}) as a single self-contained HTML file.
 
@@ -169,31 +170,32 @@ LOCAL VISUAL ASSETS AVAILABLE IN THE EXACT SAME FOLDER (YOU MUST USE ALL 4 IMAGE
 1. `l2_scene_1.jpg` — Photorealistic cinematic dark tech scene #1 (Hook & atmospheric backdrop)
 2. `l2_scene_2.jpg` — Photorealistic cinematic dark tech scene #2 (Mid-story concept cut)
 3. `l1_shot_1.jpg` — Real live webpage capture #1 of `{target_url}`
-4. `l1_shot_2.jpg` — Real scrolled webpage capture #2 of `{target_url}`
+4. `l1_shot_2.jpg` — Real scrolled webpage capture #2 of `{target_url}` (ALREADY contains a pixel-accurate emerald DOM highlight outline around the exact target paragraph!)
 
 STORY DATA:
 - Topic: {topic_title}
 - Badge: {badge_text} | Domain: {source_domain}
 - 3 Editorial Scene Headlines: {json.dumps(script_data['scene_titles'], ensure_ascii=False)}
 - Key Stat / Callout Card (for Beat 3): {json.dumps(script_data['key_callout'], ensure_ascii=False)}
-- Exact Whisper Word Timestamps (duration={duration}s):
-{json.dumps(words, ensure_ascii=False)}
+- PRE-SEGMENTED PHRASE-AWARE CAPTION CHUNKS (duration={duration}s — RENDER THESE EXACT CHUNKS VERBATIM, DO NOT RE-SPLIT!):
+{json.dumps(caption_chunks, ensure_ascii=False)}
 
 STRICT BROADCAST QUALITY RULES (ZERO EXCEPTIONS):
 1. ZERO PITCH-BLACK SCREENS: Every single millisecond from 0.0s to {duration}s MUST have rich, visible cinematic imagery behind a balanced dark editorial scrim (`rgba(7,9,14,0.45)` to `0.78`).
-2. ZERO WEBPAGE TEXT COLLISION: NEVER put `l1_shot_1.jpg` or `l1_shot_2.jpg` raw full-screen behind white titles! ALWAYS display `l1_shot_1.jpg` and `l1_shot_2.jpg` INSIDE a sleek, clipped (`overflow: hidden`) **dark-chrome browser window card** (`width: 920px; height: 560px; border-radius: 24px;`) centered in the middle of the frame (`y: ~640px to 1200px`), with a dark browser URL bar (`{source_domain}`) and smooth Ken Burns slow zoom/pan INSIDE the window!
-3. ZERO EMPTY CENTER DEAD SPACE: The middle focal zone (`y: 520px–1260px`) MUST always contain a strong visual hero (either full-bleed cinematic photo + bold headline, framed real browser window, or frosted-glass Key Stat / Infographic card).
-4. FAST VISUAL CUTS — 5 DISTINCT BEATS (fresh visual every ~4 seconds):
+2. ZERO WEBPAGE TEXT COLLISION: NEVER put `l1_shot_1.jpg` or `l1_shot_2.jpg` raw full-screen behind white titles! ALWAYS display `l1_shot_1.jpg` and `l1_shot_2.jpg` INSIDE a sleek, clipped (`overflow: hidden`) **dark-chrome browser window card** (`width: 920px; height: 560px; border-radius: 24px;`) centered in the middle of the frame (`y: ~640px to 1200px`), with a dark browser URL bar (`{source_domain}`) and smooth gentle zoom (`1.00 -> 1.06`) centered cleanly inside the window!
+3. ZERO MISALIGNED FLOATING BOXES: NEVER draw any floating CSS highlight rectangle, scanner box, or outline overlay on top of `l1_shot_1.jpg` or `l1_shot_2.jpg`! `l1_shot_2.jpg` ALREADY has the exact DOM paragraph highlighted pixel-accurately inside the image itself.
+4. ZERO EMPTY CENTER DEAD SPACE: The middle focal zone (`y: 520px–1260px`) MUST always contain a strong visual hero (either full-bleed cinematic photo + bold headline, framed real browser window, or frosted-glass Key Stat / Infographic card).
+5. FAST VISUAL CUTS — 5 DISTINCT BEATS (fresh visual every ~4 seconds):
    - **Beat 1 (0.00s – {b1}s) CINEMATIC HOOK**: Full-bleed `l2_scene_1.jpg` with smooth Ken Burns zoom (`1.00 -> 1.09`) + bottom/top dark gradient scrim + huge bold white/emerald breaking headline (`>=78px`) + glowing `{badge_text}` pill.
-   - **Beat 2 ({b1}s – {b2}s) REAL WEBPAGE PROOF #1**: Darkened `l2_scene_1.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][0]}` above + **Framed Browser Window** showing `l1_shot_1.jpg` panning smoothly + floating emerald callout pill (`VERIFIED SOURCE · {source_domain}`).
+   - **Beat 2 ({b1}s – {b2}s) REAL WEBPAGE PROOF #1**: Darkened `l2_scene_1.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][0]}` above + **Framed Browser Window** showing `l1_shot_1.jpg` with gentle centered zoom + floating emerald callout pill (`VERIFIED SOURCE · {source_domain}`).
    - **Beat 3 ({b2}s – {b3}s) CINEMATIC CONCEPT + INFOGRAPHIC**: Full-bleed `l2_scene_2.jpg` with smooth Ken Burns pan + dark frosted-glass **Key Callout Card** centered in the middle showing big bold metric/stat `{script_data['key_callout']['big_stat']}`, label `{script_data['key_callout']['label']}`, 1-line insight `{script_data['key_callout']['subtext']}`, and an animated emerald SVG progress/signal bar!
-   - **Beat 4 ({b3}s – {b4}s) REAL WEBPAGE PROOF #2**: Darkened `l2_scene_2.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][1]}` above + **Framed Browser Window** showing `l1_shot_2.jpg` panning smoothly + animated glowing emerald focus-highlight rectangle scanning across the key paragraph.
+   - **Beat 4 ({b3}s – {b4}s) REAL WEBPAGE PROOF #2**: Darkened `l2_scene_2.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][1]}` above + **Framed Browser Window** showing `l1_shot_2.jpg` (which ALREADY has the pixel-perfect emerald DOM highlight centered on the real paragraph — NO floating CSS box overlay!) with smooth gentle zoom (`1.00 -> 1.06`, `object-fit: cover; object-position: center center;`) + clean pill below (`EXACT SOURCE EXCERPT · {source_domain}`).
    - **Beat 5 ({b4}s – {duration}s) HIGH-CONTRAST BRAND CTA**: Atmospheric darkened `l2_scene_1.jpg` + subtle emerald radial glow + inline geometric prism SVG emblem + `@AGENTKYSTR` + headline `{script_data['scene_titles'][2]}` + pulsing emerald `SAVE & FOLLOW` pill button.
-5. HEADER & CAPTIONS (Instagram Safe Zone x:[70,{width-70}], y:[210,{height-370}]):
+6. HEADER & PHRASE-AWARE CAPTIONS (Instagram Safe Zone x:[70,{width-70}], y:[210,{height-370}]):
    - Top editorial header at `y=215px`: `KYSTR / AI DISPATCH` + `{badge_text}` + `{source_domain}`.
-   - Bottom kinetic captions at `y=1345px–1495px`: group Whisper words into crisp 4–5 word chunks (`>=44px` bold white in a clean dark frosted pill), highlighting the EXACT spoken word (`t >= w.s && t <= w.e`) in glowing emerald `#00F0B5`.
+   - Bottom kinetic captions at `y=1345px–1495px`: Use the EXACT pre-segmented `CAPTION_CHUNKS` array provided above (do NOT re-group or re-split words!). At time `t`, display the active chunk where `t >= chunk.s && t < chunk.e` inside a clean dark frosted pill (`max-width: 920px; text-align: center; font-size: 44px; font-weight: 800; line-height: 1.25;`), highlighting the active word (`t >= w.s && t <= w.e`) in glowing emerald `#00F0B5`.
    - 5-segment emerald progress bar cleanly at `y=1520px`.
-6. PERFORMANCE & DETERMINISM:
+7. PERFORMANCE & DETERMINISM:
    - Keep any CSS `filter: blur(...)` <= `8px` (for fast CPU headless Chrome rendering).
    - NO CSS `@keyframes` or `Date.now()`. Expose `window.setTime(t)` for `t` in `[0.0, {duration}]` that deterministically updates all beats, Ken Burns transforms, opacities, and active caption words. Call `window.setTime(0)` on load.
 

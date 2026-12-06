@@ -123,9 +123,42 @@ def capture_l1_browser_media(
                     .map(i => i.src);
             }""")
 
+            highlighted_excerpt = ""
             for idx, sy in enumerate(scroll_steps, start=1):
-                page.evaluate(f"window.scrollTo({{top: {sy}, behavior: 'smooth'}})")
-                page.wait_for_timeout(1200)
+                if idx == 2:
+                    # Pixel-accurate DOM highlight on a real substantive mid-article paragraph
+                    highlighted_excerpt = page.evaluate("""(targetY) => {
+                        const root = document.querySelector('article.markdown-body, main, article') || document.body;
+                        const paras = Array.from(root.querySelectorAll('p, li'))
+                            .filter(el => {
+                                const t = (el.innerText || '').trim();
+                                const r = el.getBoundingClientRect();
+                                return t.length >= 110 && t.length <= 540 && r.width >= 260 && r.height >= 40;
+                            });
+                        if (!paras.length) return '';
+                        // Pick a substantive paragraph near the target scroll depth (or 2nd/3rd paragraph)
+                        let chosen = paras[Math.min(2, paras.length - 1)];
+                        let bestDist = Infinity;
+                        for (const el of paras) {
+                            const absTop = el.getBoundingClientRect().top + window.scrollY;
+                            const d = Math.abs(absTop - (targetY + 260));
+                            if (d < bestDist) {
+                                bestDist = d;
+                                chosen = el;
+                            }
+                        }
+                        chosen.scrollIntoView({ behavior: 'instant', block: 'center' });
+                        chosen.style.backgroundColor = 'rgba(0, 212, 160, 0.14)';
+                        chosen.style.outline = '2.5px solid #00C896';
+                        chosen.style.outlineOffset = '10px';
+                        chosen.style.borderRadius = '8px';
+                        chosen.style.boxShadow = '0 0 24px rgba(0, 212, 160, 0.25)';
+                        return (chosen.innerText || '').trim().slice(0, 420);
+                    }""", sy)
+                    page.wait_for_timeout(600)
+                else:
+                    page.evaluate(f"window.scrollTo({{top: {sy}, behavior: 'smooth'}})")
+                    page.wait_for_timeout(1200)
                 shot_path = out_dir / f"l1_shot_{idx}.jpg"
                 page.screenshot(path=str(shot_path), type="jpeg", quality=92)
                 shots.append(str(shot_path))
@@ -156,6 +189,7 @@ def capture_l1_browser_media(
         "video_mp4": video_mp4,
         "l3_official_image_urls": official_imgs,
         "extracted_text": extracted_text,
+        "highlighted_excerpt": highlighted_excerpt,
     }
 
 
