@@ -303,7 +303,8 @@ CRAFT MANDATES (MAKE THIS FEEL LIKE A 95/100 HAND-CRAFTED STUDIO REEL!):
 2. **FRAME 0 VISUAL HOOK (`beatIdx === 0 && localT === 0`)**: Frame 0 MUST ALREADY show a bold, bright, high-contrast **topic-native visual centerpiece** (animated icon/diagram/metaphor/callout) at `opacity: 1` so the first frame immediately stops the scroll! Then punch/reveal the crisp editorial headline smoothly right after (`localT: 0.35..0.70s`) or animate it into place cleanly!
 3. **EVERY BEAT LOOKS DISTINCT**: Each beat `0..{len(beats_brief)-1}` has its own `<div class="scene" id="scene-0">` ... `<div class="scene" id="scene-{len(beats_brief)-1}">` (`position: absolute; inset: 0;`). Only the active beat is visible (`opacity: 1; visibility: visible;`), entering with crisp kinetic energy (`easeOutCubic`/`easeOutBack`, `0.25s`) and continuous smooth motion throughout the beat!
 4. **FINAL CTA BEAT (`beatIdx === {len(beats_brief)-1}`)**: Include `@AGENTKYSTR`, a sleek subtle geometric brand mark (NEVER rotate > `±16deg` edge-on!), the discussion question from the final beat's spoken text, and a clear glowing follow pill (`{"FREE TOOL IN BIO · FOLLOW @AGENTKYSTR" if mode == "glossquote-bonus" else "FOLLOW @AGENTKYSTR · DAILY AI BRIEFINGS"}`).
-5. **PHONE READABILITY & CLEANLINESS**:
+5. **PHONE READABILITY, ZERO OVERLAP & CLEANLINESS**:
+   - **CRITICAL**: Build ALL buttons, pills, badges, UI rows, and CTA bars using **HTML/CSS Flexbox** (`display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; max-width: 100%;`) — NEVER fixed-width SVG `<rect>` + `<text>` for buttons/pills (which causes icon-text collision and right-edge overflow!).
    - Every visible text label `>= 28px` (headlines `54–70px`, diagram labels `28–34px`). Zero microscopic `<22px` clutter!
    - Keep everything comfortably centered/fitted inside `{stage_w}x{stage_h}px` with at least `16px` breathing room so nothing clips off edges.
    - ZERO CSS `@keyframes`, ZERO `requestAnimationFrame`, ZERO `Date.now()`.
@@ -325,9 +326,17 @@ RETURN ONLY VALID RAW JSON WITH EXACT KEYS:
 
 
 def smoke_test_v40_stage(html_path: Path, beat_starts: list[float], duration: float, width: int, height: int) -> None:
-    """Fast 2-second Playwright check verifying zero JS errors & visible content in #creative-stage across every beat."""
+    """
+    Automated Playwright Self-Check QA (runs BEFORE rendering a single video frame):
+    Verifies zero JS errors, visible content on every beat, AND zero geometry defects:
+      1. Zero text/button clipping outside `#creative-stage`
+      2. Zero SVG `<text>` overflowing its enclosing `<rect>` pill/box
+      3. Zero SVG icon `<path>`/`<polyline>` colliding with sibling `<text>`
+      4. Zero HTML button/pill horizontal overflow (`scrollWidth > clientWidth`)
+    """
     from playwright.sync_api import sync_playwright
     errors: list[str] = []
+    layout_issues: list[str] = []
     with sync_playwright() as p:
         browser = p.chromium.launch(
             executable_path="/usr/bin/google-chrome",
@@ -342,24 +351,110 @@ def smoke_test_v40_stage(html_path: Path, beat_starts: list[float], duration: fl
             browser.close()
             raise RuntimeError("window.renderCreative is not defined by creative JS.")
 
-        test_times = [0.0] + [min(duration - 0.1, s + 0.9) for s in beat_starts]
-        for ts in test_times:
+        # Test Frame 0 + midpoint of every beat (when all pills/CTA/elements have settled)
+        test_points = [(0, 0.0)]
+        for i, s in enumerate(beat_starts):
+            e = beat_starts[i + 1] if i + 1 < len(beat_starts) else duration
+            test_points.append((i, round(s + (e - s) * 0.62, 2)))
+
+        for b_idx, ts in test_points:
             page.evaluate(f"window.setTime({ts:.3f})")
             if errors:
                 browser.close()
                 raise RuntimeError(f"JS runtime error at t={ts:.2f}s: {errors[0]}")
-            vis_count = page.evaluate("""() => {
+
+            diag = page.evaluate("""(beatIdx) => {
                 const st = document.getElementById('creative-stage');
-                if (!st) return 0;
-                return Array.from(st.children).filter(el => {
+                if (!st) return { vis: 0, issues: ['Missing #creative-stage'] };
+                const stR = st.getBoundingClientRect();
+                const visScenes = Array.from(st.children).filter(el => {
                     const cs = getComputedStyle(el);
                     return cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.2;
-                }).length;
-            }""")
-            if vis_count == 0:
+                });
+                const issues = [];
+                if (visScenes.length === 0) return { vis: 0, issues: ['No visible scene'] };
+
+                const isVis = (el) => {
+                    let cur = el;
+                    while (cur && cur !== st) {
+                        const cs = getComputedStyle(cur);
+                        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.15) return false;
+                        cur = cur.parentElement;
+                    }
+                    return true;
+                };
+
+                for (const sc of visScenes) {
+                    // 1. Check SVG <text> clipping outside stage, overflowing its <rect>, or colliding with sibling icon <path>
+                    for (const tEl of sc.querySelectorAll('svg text')) {
+                        if (!isVis(tEl)) continue;
+                        const txt = (tEl.textContent || '').trim();
+                        if (!txt) continue;
+                        const tr = tEl.getBoundingClientRect();
+                        if (tr.width < 2 || tr.height < 2) continue;
+                        if (tr.right > stR.right + 2 || tr.left < stR.left - 2 || tr.bottom > stR.bottom + 2 || tr.top < stR.top - 2) {
+                            issues.push(`Beat ${beatIdx}: SVG text "${txt.slice(0,36)}" clips outside #creative-stage!`);
+                        }
+                        const parentG = tEl.parentElement;
+                        if (parentG && parentG.tagName.toLowerCase() === 'g') {
+                            // Check against direct child <rect> pill container
+                            const rects = Array.from(parentG.children).filter(c => c.tagName.toLowerCase() === 'rect' && isVis(c));
+                            for (const rc of rects) {
+                                const rr = rc.getBoundingClientRect();
+                                // Only treat rect as pill/box if it vertically encloses this text
+                                if (rr.top <= tr.top + 8 && rr.bottom >= tr.bottom - 8 && rr.width > 40) {
+                                    if (tr.right > rr.right - 2 || tr.left < rr.left + 2) {
+                                        issues.push(`Beat ${beatIdx}: SVG text "${txt.slice(0,36)}" overflows its <rect> border (use HTML Flexbox pill instead)!`);
+                                    }
+                                }
+                            }
+                            // Check against sibling icon paths/polylines (arrows, checkmarks)
+                            const icons = Array.from(parentG.children).filter(c =>
+                                ['path', 'polyline', 'polygon'].includes(c.tagName.toLowerCase()) && isVis(c)
+                            );
+                            for (const ic of icons) {
+                                const ir = ic.getBoundingClientRect();
+                                if (ir.width > 60 || ir.height > 60 || ir.width < 4 || ir.height < 4) continue;
+                                const ox = Math.min(tr.right, ir.right) - Math.max(tr.left, ir.left);
+                                const oy = Math.min(tr.bottom, ir.bottom) - Math.max(tr.top, ir.top);
+                                if (ox > 2 && oy > 2) {
+                                    issues.push(`Beat ${beatIdx}: SVG icon overlaps text "${txt.slice(0,30)}" by ${Math.round(ox)}px (use HTML Flexbox gap instead)!`);
+                                }
+                            }
+                        }
+                    }
+
+                    // 2. Check HTML text/pill elements for stage clipping or horizontal box overflow
+                    for (const hEl of sc.querySelectorAll('h1, h2, h3, button, a, div, span, p')) {
+                        if (!isVis(hEl) || hEl.closest('svg')) continue;
+                        const cs = getComputedStyle(hEl);
+                        if (hEl.scrollWidth > hEl.clientWidth + 4 && cs.overflowX !== 'visible') {
+                            const txt = (hEl.innerText || '').trim().replace(/\\s+/g, ' ');
+                            if (txt) issues.push(`Beat ${beatIdx}: HTML element "${txt.slice(0,36)}" overflows its box horizontally!`);
+                        }
+                        if (hEl.children.length === 0) {
+                            const txt = (hEl.innerText || '').trim();
+                            if (!txt) continue;
+                            const hr = hEl.getBoundingClientRect();
+                            if (hr.right > stR.right + 2 || hr.left < stR.left - 2 || hr.bottom > stR.bottom + 2 || hr.top < stR.top - 2) {
+                                issues.push(`Beat ${beatIdx}: HTML text "${txt.slice(0,36)}" clips outside #creative-stage!`);
+                            }
+                        }
+                    }
+                }
+                return { vis: visScenes.length, issues: Array.from(new Set(issues)) };
+            }""", b_idx)
+
+            if diag["vis"] == 0:
                 browser.close()
                 raise RuntimeError(f"No visible scene inside #creative-stage at t={ts:.2f}s!")
+            layout_issues.extend(diag["issues"])
+
         browser.close()
+
+    if layout_issues:
+        uniq = list(dict.fromkeys(layout_issues))[:8]
+        raise RuntimeError("Layout self-check failed:\n- " + "\n- ".join(uniq))
 
 
 def produce_reel(

@@ -32,7 +32,8 @@
 
 1. **Stay Inside the Iron Shell Sandbox**:
    - All creative visuals live strictly inside `#creative-stage` (`880px × 772px`). Do NOT draw subtitles or top progress bars — the Iron Shell renders zero-reflow keyword-pop subtitles and the top safe-edge progress bar automatically!
-2. **Mobile Legibility & Visual Restraint**:
+2. **Mobile Legibility, Zero-Overflow Layout & Visual Restraint**:
+   - **HTML FLEXBOX FOR ALL TEXT PILLS / BUTTONS / UI ROWS (CRITICAL!)**: NEVER draw buttons, pills, badges, checklists, or CTA bars as fixed-width SVG `<rect>` + `<text>`! ALWAYS build buttons, pills, badges, UI rows, and CTA bars as **HTML/CSS Flexbox** (`display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; white-space: nowrap;`) so borders auto-fit text cleanly and icons NEVER collide with letters! Reserve inline `<svg>` strictly for pure illustrations, icons, connectors, and diagrams with short 1–2 word labels (`text-anchor="middle"`).
    - Max ~3 visual layers per beat. Every readable text label MUST be **`>= 28px`** (headlines `52–74px`, diagram labels `28–36px`) — zero tiny `<22px` micro-text!
    - Keep headlines balanced (no orphan prepositions like `"on"` alone on a line).
    - ZERO Hacker News jargon (`HN #929 PTS`).
