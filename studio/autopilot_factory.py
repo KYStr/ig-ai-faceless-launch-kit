@@ -158,18 +158,28 @@ def build_broadcast_5beat_html(
     Generate Broadcast-Grade 5-Beat HTML Motion Stage via `gpt-6.2-sol`.
     Every beat has a rich visual focal point (ZERO empty center, ZERO pitch-black screen, ZERO text collision).
     """
-    b1 = round(duration * 0.18, 2)
-    b2 = round(duration * 0.43, 2)
-    b3 = round(duration * 0.65, 2)
-    b4 = round(duration * 0.86, 2)
+    b1 = round(duration * 0.16, 2)
+    b2 = round(duration * 0.34, 2)
+    b3 = round(duration * 0.52, 2)
+    b4 = round(duration * 0.70, 2)
+    b5 = round(duration * 0.86, 2)
+    beat_times = [b1, b2, b3, b4, b5]
     caption_chunks = build_caption_chunks(words)
+    takeaways = script_data.get("takeaways") or [
+        script_data["scene_titles"][0],
+        f"{script_data['key_callout']['big_stat']} — {script_data['key_callout']['label']}",
+        script_data["scene_titles"][1],
+    ]
+    has_tall = (work_dir / "l1_tall.jpg").exists()
+    beat2_img = "l1_tall.jpg" if has_tall else "l1_shot_1.jpg"
 
-    prompt = f"""You are a world-class broadcast motion-graphics director building a {duration}s vertical Instagram Reel ({width}x{height}) as a single self-contained HTML file.
+    prompt = f"""You are a world-class viral motion-graphics director (Apple Keynote + Vox + top 1M-view AI Reels) building a {duration}s vertical Instagram Reel ({width}x{height}) as a single self-contained HTML file.
+CRITICAL GOAL: MAXIMUM KINETIC DYNAMISM — EVERY SINGLE SECOND MUST FEEL ALIVE, SNAPPY, AND CINEMATIC (NEVER STATIC SLIDESHOW!).
 
-LOCAL VISUAL ASSETS AVAILABLE IN THE EXACT SAME FOLDER (YOU MUST USE ALL 4 IMAGES!):
-1. `l2_scene_1.jpg` — Photorealistic cinematic dark tech scene #1 (Hook & atmospheric backdrop)
-2. `l2_scene_2.jpg` — Photorealistic cinematic dark tech scene #2 (Mid-story concept cut)
-3. `l1_shot_1.jpg` — Real live webpage capture #1 of `{target_url}`
+LOCAL VISUAL ASSETS AVAILABLE IN THE EXACT SAME FOLDER:
+1. `l2_scene_1.jpg` — Photorealistic cinematic dark tech scene #1
+2. `l2_scene_2.jpg` — Photorealistic cinematic dark tech scene #2
+3. `{beat2_img}` — Tall live webpage capture of `{target_url}` (use for REAL smooth vertical scrolling inside the 3D browser!)
 4. `l1_shot_2.jpg` — Real scrolled webpage capture #2 of `{target_url}` (ALREADY contains a pixel-accurate emerald DOM highlight outline around the exact target paragraph!)
 
 STORY DATA:
@@ -177,27 +187,32 @@ STORY DATA:
 - Badge: {badge_text} | Domain: {source_domain}
 - 3 Editorial Scene Headlines: {json.dumps(script_data['scene_titles'], ensure_ascii=False)}
 - Key Stat / Callout Card (for Beat 3): {json.dumps(script_data['key_callout'], ensure_ascii=False)}
+- 3 Fast Kinetic Takeaways (for Beat 5): {json.dumps(takeaways[:3], ensure_ascii=False)}
 - PRE-SEGMENTED PHRASE-AWARE CAPTION CHUNKS (duration={duration}s — RENDER THESE EXACT CHUNKS VERBATIM, DO NOT RE-SPLIT!):
 {json.dumps(caption_chunks, ensure_ascii=False)}
 
-STRICT BROADCAST QUALITY RULES (ZERO EXCEPTIONS):
-1. ZERO PITCH-BLACK SCREENS: Every single millisecond from 0.0s to {duration}s MUST have rich, visible cinematic imagery behind a balanced dark editorial scrim (`rgba(7,9,14,0.45)` to `0.78`).
-2. ZERO WEBPAGE TEXT COLLISION: NEVER put `l1_shot_1.jpg` or `l1_shot_2.jpg` raw full-screen behind white titles! ALWAYS display `l1_shot_1.jpg` and `l1_shot_2.jpg` INSIDE a sleek, clipped (`overflow: hidden`) **dark-chrome browser window card** (`width: 920px; height: 560px; border-radius: 24px;`) centered in the middle of the frame (`y: ~640px to 1200px`), with a dark browser URL bar (`{source_domain}`) and smooth gentle zoom (`1.00 -> 1.06`) centered cleanly inside the window!
-3. ZERO MISALIGNED FLOATING BOXES: NEVER draw any floating CSS highlight rectangle, scanner box, or outline overlay on top of `l1_shot_1.jpg` or `l1_shot_2.jpg`! `l1_shot_2.jpg` ALREADY has the exact DOM paragraph highlighted pixel-accurately inside the image itself.
-4. ZERO EMPTY CENTER DEAD SPACE: The middle focal zone (`y: 520px–1260px`) MUST always contain a strong visual hero (either full-bleed cinematic photo + bold headline, framed real browser window, or frosted-glass Key Stat / Infographic card).
-5. FAST VISUAL CUTS — 5 DISTINCT BEATS (fresh visual every ~4 seconds):
-   - **Beat 1 (0.00s – {b1}s) CINEMATIC HOOK**: Full-bleed `l2_scene_1.jpg` with smooth Ken Burns zoom (`1.00 -> 1.09`) + bottom/top dark gradient scrim + huge bold white/emerald breaking headline (`>=78px`) + glowing `{badge_text}` pill.
-   - **Beat 2 ({b1}s – {b2}s) REAL WEBPAGE PROOF #1**: Darkened `l2_scene_1.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][0]}` above + **Framed Browser Window** showing `l1_shot_1.jpg` with gentle centered zoom + floating emerald callout pill (`VERIFIED SOURCE · {source_domain}`).
-   - **Beat 3 ({b2}s – {b3}s) CINEMATIC CONCEPT + INFOGRAPHIC**: Full-bleed `l2_scene_2.jpg` with smooth Ken Burns pan + dark frosted-glass **Key Callout Card** centered in the middle showing big bold metric/stat `{script_data['key_callout']['big_stat']}`, label `{script_data['key_callout']['label']}`, 1-line insight `{script_data['key_callout']['subtext']}`, and an animated emerald SVG progress/signal bar!
-   - **Beat 4 ({b3}s – {b4}s) REAL WEBPAGE PROOF #2**: Darkened `l2_scene_2.jpg` atmospheric backdrop + crisp section headline `{script_data['scene_titles'][1]}` above + **Framed Browser Window** showing `l1_shot_2.jpg` (which ALREADY has the pixel-perfect emerald DOM highlight centered on the real paragraph — NO floating CSS box overlay!) with smooth gentle zoom (`1.00 -> 1.06`, `object-fit: cover; object-position: center center;`) + clean pill below (`EXACT SOURCE EXCERPT · {source_domain}`).
-   - **Beat 5 ({b4}s – {duration}s) HIGH-CONTRAST BRAND CTA**: Atmospheric darkened `l2_scene_1.jpg` + subtle emerald radial glow + inline geometric prism SVG emblem + `@AGENTKYSTR` + headline `{script_data['scene_titles'][2]}` + pulsing emerald `SAVE & FOLLOW` pill button.
-6. HEADER & PHRASE-AWARE CAPTIONS (Instagram Safe Zone x:[70,{width-70}], y:[210,{height-370}]):
+MANDATORY V3.0 HIGH-MOTION CHOREOGRAPHY RULES (ZERO EXCEPTIONS):
+1. ZERO PITCH-BLACK SCREENS & ZERO TEXT COLLISION: Every millisecond from 0.0s to {duration}s has rich visible cinematic imagery behind a balanced editorial scrim (`rgba(6,8,13,0.42)` to `0.76`). Webpage screenshots ALWAYS stay clipped (`overflow: hidden`) inside a sleek dark-chrome browser window card.
+2. ZERO MISALIGNED FLOATING BOXES: NEVER draw any floating CSS highlight rectangle or scanner box on top of `{beat2_img}` or `l1_shot_2.jpg`! `l1_shot_2.jpg` ALREADY has the exact DOM paragraph highlighted pixel-accurately inside the image.
+3. CONTINUOUS LIVING MOTION LAYER (ALWAYS ACTIVE EVERY FRAME):
+   - Subtle animated perspective tech-grid floor + 14 floating luminous emerald micro-particles drifting smoothly (`translate3d` driven by `t`).
+   - Punchy **0.30s cubic-ease-out Whip-Zoom + Slide-Up Transitions** (`easeOutCubic = 1 - Math.pow(1 - u, 3)`) on EVERY beat cut (`0.0s, {b1}s, {b2}s, {b3}s, {b4}s, {b5}s`): incoming hero scales smoothly `1.14 -> 1.00` + slides `translateY(65px -> 0)` + crisp 0.14s emerald flash-sweep accent!
+   - **Staggered Masked Kinetic Headlines**: Split beat headlines into words/lines that slide up out of `overflow: hidden` masks staggered by `0.06s` per word on beat entry!
+   - **Live 12-Bar Voice-Synced Audio Equalizer**: Crisp glowing emerald vertical bars (`y=1305px`) that actively bounce with organic harmonic heights whenever `t` is inside any spoken word (`t >= w.s && t <= w.e`) and settle gently to idle height during pauses!
+4. 6 FAST KINETIC BEATS (fresh visual energy every ~3–4 seconds!):
+   - **Beat 1 (0.00s – {b1}s) KINETIC CINEMATIC HOOK**: Full-bleed `l2_scene_1.jpg` with dynamic camera zoom-in (`1.02 -> 1.14`) + diagonal light sweep + huge bold kinetic word-stagger headline (`>=80px`) + glowing `{badge_text}` pill.
+   - **Beat 2 ({b1}s – {b2}s) LIVE-SCROLLING 3D BROWSER PROOF**: Darkened parallax `l2_scene_1.jpg` + kinetic headline `{script_data['scene_titles'][0]}` + **3D-Tilted Dark-Chrome Browser Window** (`width: 920px; height: 550px; transform: perspective(1200px) rotateX(4deg) rotateY(-2.5deg)`) showing `{beat2_img}` (`width: 100%; height: auto;`) **ACTUALLY SCROLLING SMOOTHLY DOWNWARD** (`translateY(0px)` to `translateY(-420px)`) over the beat duration like a real 60fps screen recording!
+   - **Beat 3 ({b2}s – {b3}s) COUNTING STAT + LIVE SVG SIGNAL GRAPH**: Full-bleed `l2_scene_2.jpg` with energetic diagonal Ken Burns pan + dark frosted-glass **3D Floating Stat Card** (`gentle float Math.sin(t*2.4)*6px`) showing big bold metric `{script_data['key_callout']['big_stat']}` (if numeric like `2027` or `100%`, **animate it counting up** over the first `0.9s` of Beat 3!), label `{script_data['key_callout']['label']}`, 1-line insight `{script_data['key_callout']['subtext']}`, and a **live animated SVG trend curve** (`stroke-dashoffset` drawing smoothly across with a glowing moving dot)!
+   - **Beat 4 ({b3}s – {b4}s) 3D ZOOM INTO DOM-HIGHLIGHTED EXCERPT**: Darkened `l2_scene_2.jpg` + kinetic headline `{script_data['scene_titles'][1]}` + **3D-Tilted Browser Window** showing `l1_shot_2.jpg` (`object-fit: cover; object-position: center center;`) zooming smoothly (`1.00 -> 1.09`) into the ALREADY-HIGHLIGHTED emerald paragraph (NO floating CSS box overlay!) + clean pill `EXACT SOURCE EXCERPT · {source_domain}`.
+   - **Beat 5 ({b4}s – {b5}s) 3-POINT KINETIC TAKEAWAY STACK**: High-contrast darkened `l2_scene_1.jpg` with dynamic zoom + 3 sleek glassmorphic takeaway cards (`{json.dumps(takeaways[:3], ensure_ascii=False)}`) popping in sequentially (`0.35s` apart with spring overshoot `scale(0.88 -> 1.02 -> 1.0)`) with glowing emerald checkmarks!
+   - **Beat 6 ({b5}s – {duration}s) HIGH-ENERGY BRAND CTA**: Atmospheric darkened `l2_scene_2.jpg` + expanding emerald radial rings + rotating geometric prism SVG emblem + `@AGENTKYSTR` + kinetic headline `{script_data['scene_titles'][2]}` + pulsing neon `SAVE & FOLLOW` pill button.
+5. HEADER & VIRAL POP CAPTIONS (Instagram Safe Zone x:[70,{width-70}], y:[210,{height-370}]):
    - Top editorial header at `y=215px`: `KYSTR / AI DISPATCH` + `{badge_text}` + `{source_domain}`.
-   - Bottom kinetic captions at `y=1345px–1495px`: Use the EXACT pre-segmented `CAPTION_CHUNKS` array provided above (do NOT re-group or re-split words!). At time `t`, display the active chunk where `t >= chunk.s && t < chunk.e` inside a clean dark frosted pill (`max-width: 920px; text-align: center; font-size: 44px; font-weight: 800; line-height: 1.25;`), highlighting the active word (`t >= w.s && t <= w.e`) in glowing emerald `#00F0B5`.
-   - 5-segment emerald progress bar cleanly at `y=1520px`.
-7. PERFORMANCE & DETERMINISM:
-   - Keep any CSS `filter: blur(...)` <= `8px` (for fast CPU headless Chrome rendering).
-   - NO CSS `@keyframes` or `Date.now()`. Expose `window.setTime(t)` for `t` in `[0.0, {duration}]` that deterministically updates all beats, Ken Burns transforms, opacities, and active caption words. Call `window.setTime(0)` on load.
+   - Bottom kinetic **Viral Pop Captions** at `y=1350px–1495px`: Use the EXACT pre-segmented `CAPTION_CHUNKS` array provided above (DO NOT re-split words!). Render the active chunk (`t >= chunk.s && t < chunk.e`) inside a sleek dark pill (`max-width: 930px; font-size: 44px; font-weight: 800; line-height: 1.3;`). For the currently spoken word (`t >= w.s && t <= w.e`), make it **POP** with `background: #00F0B5; color: #05080F; border-radius: 10px; padding: 2px 12px; transform: scale(1.08); display: inline-block;`!
+   - 6-segment glowing emerald progress bar cleanly at `y=1525px`.
+6. PERFORMANCE & DETERMINISM:
+   - Keep any CSS `filter: blur(...)` <= `6px` (for fast headless Chrome rendering).
+   - NO CSS `@keyframes`, NO `requestAnimationFrame`, NO `Date.now()`. Expose `window.setTime(t)` for `t` in `[0.0, {duration}]` that deterministically drives ALL transitions, browser scrolling, counting stats, SVG strokes, particles, equalizer bars, and captions. Call `window.setTime(0)` on load.
 
 Return ONLY complete raw HTML starting with `<!DOCTYPE html>` and ending with `</html>`."""
 
@@ -209,7 +224,7 @@ Return ONLY complete raw HTML starting with `<!DOCTYPE html>` and ending with `<
     html = re.sub(r"blur\(\d+px\)", "blur(6px)", html)
     out_html = work_dir / "l4_motion.html"
     out_html.write_text(html, encoding="utf-8")
-    return out_html
+    return out_html, beat_times
 
 
 def produce_reel(
@@ -250,6 +265,20 @@ def produce_reel(
             badge = f"HN #{topic['score']} PTS"
         post_id = override_post_id or next_post_id(csv_path, "P")
         rel_out = f"reels/{post_id.lower()}_ai_dispatch.mp4"
+    elif mode == "evergreen-reel":
+        csv_path = CORE_SCHEDULE
+        pub_time = "09:00"
+        if not force and not override_post_id and has_existing_slot(csv_path, schedule_date, pub_time):
+            print(f"[Skip] Core {schedule_date} {pub_time} EST slot already scheduled. Pass --force to override.", flush=True)
+            return None
+        if not override_url or not override_title:
+            raise ValueError("evergreen-reel mode requires --url and --title.")
+        target_url = override_url
+        title = override_title
+        domain = urllib.parse.urlparse(target_url).netloc.replace("www.", "")
+        badge = override_badge or "AI PLAYBOOK"
+        post_id = override_post_id or next_post_id(csv_path, "P")
+        rel_out = f"reels/{post_id.lower()}_evergreen.mp4"
     else:
         csv_path = BONUS_SCHEDULE
         pub_time = "12:30"
@@ -278,7 +307,7 @@ def produce_reel(
         viewport=(1280, 820), scroll_steps=(0, 620),
     )
 
-    # 2. Script + 2 custom cinematic visual prompts + key stat callout via gpt-6.2-sol
+    # 2. Script + 2 custom cinematic visual prompts + key stat callout + 3 takeaways via gpt-6.2-sol
     script_prompt = f"""Write a punchy 18-22s English Instagram Reel script & visual direction package for @agentkystr.
 Topic: {title} ({target_url})
 Grounded page facts:
@@ -287,12 +316,13 @@ Grounded page facts:
 RULES:
 - 48-62 English words total, sharp viral hook in first 3s, 100% factual from page text, zero fluff.
 - If mode is glossquote-bonus, emphasize 100% local browser privacy (no file upload) and end with: "Try it free via the link in bio. Follow Agent Kystr."
-- If mode is ai-dispatch, end with: "Save this and follow Agent Kystr for daily AI drops."
+- Otherwise, end with: "Save this and follow Agent Kystr for daily AI drops."
 
 Return ONLY valid raw JSON with exact keys:
 - "drama3_text": spoken script with subtle Fish Drama 3 cues ([punchy], [curious], [brief pause], [confident])
-- "scene_titles": array of 3 crisp 3-5 word editorial headlines (for Beat 2, Beat 4, Beat 5)
+- "scene_titles": array of 3 crisp 3-5 word editorial headlines (for Beat 2, Beat 4, Beat 6)
 - "key_callout": {{"big_stat": "2-4 char or short impact stat e.g. 2027 or 100% LOCAL", "label": "SHORT UPPERCASE LABEL", "subtext": "One crisp 8-12 word takeaway"}}
+- "takeaways": array of 3 punchy 4-6 word takeaway bullets for Beat 5 checklist
 - "image_prompt_1": cinematic photorealistic dark tech scene for Hook Beat 1 (no text/faces)
 - "image_prompt_2": distinct second cinematic photorealistic dark tech scene for Concept Beat 3 (no text/faces)
 - "caption": concise IG caption + 5 niche hashtags"""
@@ -309,18 +339,19 @@ Return ONLY valid raw JSON with exact keys:
     synthesize_voiceover(script_data["drama3_text"], vo_mp3)
     words, duration = extract_word_timestamps(vo_mp3, work_dir / "whisper_ts.json")
 
-    # 5. L4: Generate Broadcast 5-Beat HTML embedding all 4 local images cleanly
-    html_path = build_broadcast_5beat_html(
+    # 5. L4: Generate V3.0 High-Motion 6-Beat Kinetic HTML embedding all local visuals cleanly
+    html_path, beat_times = build_broadcast_5beat_html(
         work_dir, title, target_url, domain, badge,
         script_data, words, duration, width=width, height=height,
     )
 
-    # 6. Render deterministic 24fps MP4 + auto-ducked BGM + 5-point visual QA gate
+    # 6. Render deterministic 24fps MP4 + auto-ducked BGM + beat transition SFX + 5-point visual QA gate
     out_mp4 = BASE_DIR / "visuals" / rel_out
     render_composite_video(
         html_path, out_mp4, vo_mp3, duration,
         fps=24, width=width, height=height,
-        bg_clips=None,  # All 4 high-res visuals live inside deterministic 5-beat HTML stage (zero black screen, zero text collision!)
+        bg_clips=None,
+        beat_times=beat_times,
     )
 
     upsert_schedule_row(csv_path, {
@@ -343,7 +374,7 @@ Return ONLY valid raw JSON with exact keys:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["ai-dispatch", "glossquote-bonus"], required=True)
+    ap.add_argument("--mode", choices=["ai-dispatch", "glossquote-bonus", "evergreen-reel"], required=True)
     ap.add_argument("--schedule-date", default="today", help="YYYY-MM-DD (EST) or 'today'")
     ap.add_argument("--aspect", choices=["9:16", "16:9"], default="9:16")
     ap.add_argument("--force", action="store_true", help="Produce even if slot already exists")

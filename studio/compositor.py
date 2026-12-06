@@ -54,6 +54,62 @@ def build_background_reel(clips: list[Path], out_mp4: Path, width: int, height: 
     return out_mp4
 
 
+def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[float], sr: int = 44100) -> Path:
+    """
+    Pure-Python ($0, zero external assets) cinematic transition SFX track:
+    Synthesizes subtle filtered air-whooshes + soft 68Hz sub-bass hits right at each visual beat cut.
+    """
+    import math
+    import random
+    import struct
+    import wave
+
+    n_samples = int(round(duration * sr))
+    buf = [0.0] * n_samples
+    rng = random.Random(42)
+
+    for bt in beat_times:
+        if bt < 0.05 or bt > duration - 0.15:
+            continue
+        # 0.22s air whoosh leading into the beat + 0.18s soft sub-bass pulse on the cut
+        whoosh_len = int(0.24 * sr)
+        start_idx = max(0, int((bt - 0.14) * sr))
+        lp = 0.0
+        for i in range(whoosh_len):
+            idx = start_idx + i
+            if idx >= n_samples:
+                break
+            u = i / whoosh_len
+            env = math.sin(math.pi * u) ** 1.8
+            # Simple 1-pole lowpass sweep on white noise for silky air whoosh
+            alpha = 0.04 + 0.22 * (math.sin(math.pi * u) ** 1.4)
+            lp = lp + alpha * (rng.uniform(-1.0, 1.0) - lp)
+            buf[idx] += lp * env * 0.26
+
+        hit_len = int(0.20 * sr)
+        hit_start = int(bt * sr)
+        for i in range(hit_len):
+            idx = hit_start + i
+            if idx >= n_samples:
+                break
+            t_local = i / sr
+            u = i / hit_len
+            freq = 92.0 - 34.0 * u
+            env = math.exp(-t_local * 16.0)
+            buf[idx] += math.sin(2.0 * math.pi * freq * t_local) * env * 0.30
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        frames = bytearray()
+        for s in buf:
+            v = max(-0.95, min(0.95, s))
+            frames += struct.pack("<h", int(v * 32767))
+        wf.writeframes(frames)
+    return out_wav
+
+
 def render_composite_video(
     html_path: Path,
     out_mp4: Path,
@@ -65,13 +121,14 @@ def render_composite_video(
     bg_clips: list[Path] | None = None,
     bgm_mp3: Path | None = None,
     bgm_volume: float = 0.25,
+    beat_times: list[float] | None = None,
 ) -> Path:
     """
     Renders final broadcast-quality MP4:
     - If `bg_clips` is provided: captures transparent PNG overlay from HTML (`omit_background=True`)
       and composites it cleanly over the real-world video track!
     - Otherwise: captures full-canvas JPEG frames from HTML directly (opaque L4 mode).
-    - Mixes `voiceover_mp3` + auto-ducked `bgm_mp3` (via FFmpeg sidechaincompress).
+    - Mixes `voiceover_mp3` + auto-ducked `bgm_mp3` (via FFmpeg sidechaincompress) + optional beat transition SFX.
     """
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     total_frames = int(round(duration * fps))
@@ -85,6 +142,10 @@ def render_composite_video(
         bg_track_mp4 = None
         if use_transparent_overlay and bg_clips:
             bg_track_mp4 = build_background_reel(bg_clips, tmp / "bg_track.mp4", width, height, duration, fps)
+
+        sfx_wav = None
+        if beat_times:
+            sfx_wav = synthesize_transition_sfx(tmp / "beat_sfx.wav", duration, beat_times)
 
         cmd = ["ffmpeg", "-y", "-loglevel", "error"]
         # Input 0: Playwright frame pipe
@@ -113,6 +174,12 @@ def render_composite_video(
             bgm_idx = next_idx
             next_idx += 1
 
+        sfx_idx = None
+        if sfx_wav and sfx_wav.exists():
+            cmd += ["-i", str(sfx_wav)]
+            sfx_idx = next_idx
+            next_idx += 1
+
         fc_parts = []
         if bg_idx is not None:
             fc_parts.append(f"[{bg_idx}:v][0:v]overlay=0:0:shortest=1,format=yuv420p[vout]")
@@ -120,19 +187,29 @@ def render_composite_video(
         else:
             v_map = "0:v"
 
-        # Audio mixing with automatic voiceover sidechain ducking
+        # Audio mixing with automatic voiceover sidechain ducking + subtle transition SFX
         fade_out_st = max(0.0, duration - 1.0)
         if vo_idx is not None and bgm_idx is not None:
-            fc_parts.append(
-                f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.15,asplit=2[vo_out][vo_sc];"
-                f"[{bgm_idx}:a]atrim=0:{duration:.2f},volume={bgm_volume:.2f},"
-                f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=1.0[bgm_raw];"
-                f"[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[bgm_duck];"
-                f"[vo_out][bgm_duck]amix=inputs=2:duration=first:dropout_transition=0[aout]"
-            )
+            if sfx_idx is not None:
+                fc_parts.append(
+                    f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.18,asplit=2[vo_out][vo_sc];"
+                    f"[{bgm_idx}:a]atrim=0:{duration:.2f},volume={bgm_volume:.2f},"
+                    f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=1.0[bgm_raw];"
+                    f"[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[bgm_duck];"
+                    f"[{sfx_idx}:a]atrim=0:{duration:.2f},volume=0.42[sfx_clean];"
+                    f"[vo_out][bgm_duck][sfx_clean]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[aout]"
+                )
+            else:
+                fc_parts.append(
+                    f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.18,asplit=2[vo_out][vo_sc];"
+                    f"[{bgm_idx}:a]atrim=0:{duration:.2f},volume={bgm_volume:.2f},"
+                    f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=1.0[bgm_raw];"
+                    f"[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[bgm_duck];"
+                    f"[vo_out][bgm_duck]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
+                )
             a_map = "[aout]"
         elif vo_idx is not None:
-            fc_parts.append(f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.15[aout]")
+            fc_parts.append(f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.18[aout]")
             a_map = "[aout]"
         elif bgm_idx is not None:
             fc_parts.append(

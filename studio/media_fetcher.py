@@ -163,6 +163,18 @@ def capture_l1_browser_media(
                 page.screenshot(path=str(shot_path), type="jpeg", quality=92)
                 shots.append(str(shot_path))
 
+            # Capture a tall vertical scroll strip (1280x1900) for live smooth scrolling in Beat 2
+            tall_path = out_dir / "l1_tall.jpg"
+            try:
+                page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+                page.wait_for_timeout(300)
+                page.set_viewport_size({"width": viewport[0], "height": 1900})
+                page.wait_for_timeout(400)
+                page.screenshot(path=str(tall_path), type="jpeg", quality=88)
+            except Exception:
+                if shots:
+                    shutil.copyfile(shots[0], tall_path)
+
             vid_handle = page.video if record_video else None
             ctx.close()
             browser.close()
