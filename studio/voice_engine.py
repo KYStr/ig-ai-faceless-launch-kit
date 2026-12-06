@@ -17,15 +17,16 @@ DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
 
 
 def _apply_tempo(mp3_path: Path, speed: float) -> None:
-    """Apply pitch-preserving FFmpeg atempo adjustment in-place so voiceover hits snappy Reel pacing."""
-    if abs(speed - 1.0) < 0.01:
-        return
+    """Trim dead leading silence (start at 0.00s), apply pitch-preserving atempo, and master at 48kHz."""
     tmp_out = mp3_path.with_suffix(".tempo.mp3")
+    filters = ["silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB"]
+    if abs(speed - 1.0) >= 0.01:
+        filters.append(f"atempo={speed:.2f}")
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error",
         "-i", str(mp3_path),
-        "-filter:a", f"atempo={speed:.2f}",
-        "-c:a", "libmp3lame", "-b:a", "192k",
+        "-af", ",".join(filters),
+        "-ar", "48000", "-c:a", "libmp3lame", "-b:a", "256k",
         str(tmp_out),
     ], check=True)
     tmp_out.replace(mp3_path)
@@ -137,7 +138,6 @@ def extract_word_timestamps(mp3_path: Path, out_json: Path, handle_fix: str = "@
             continue
         punct = ""
         norm_w = re.sub(r"[^a-z0-9]", "", txt.lower())
-        # Look ahead up to 4 tokens in punctuated text to attach trailing punctuation
         for look in range(p_idx, min(p_idx + 4, len(punct_tokens))):
             tok = punct_tokens[look]
             norm_tok = re.sub(r"[^a-z0-9]", "", tok.lower())
@@ -162,15 +162,26 @@ DANGLING_END_WORDS = {
     "is", "are", "was", "were", "be", "been", "being", "will", "would", "can",
     "their", "our", "your", "its", "my", "his", "her", "this", "these", "those",
     "no", "not", "very", "more", "most", "post", "pre", "non", "anti", "us",
+    "found", "reported", "moving", "just", "won't", "don't", "didn't",
+}
+
+CAPTION_STOPWORDS = {
+    "a", "an", "the", "and", "or", "but", "nor", "so", "yet",
+    "to", "of", "in", "on", "at", "by", "for", "from", "with", "into", "onto",
+    "as", "if", "that", "which", "who", "while", "when", "where", "than",
+    "is", "are", "was", "were", "be", "been", "being", "will", "would", "can",
+    "it", "its", "they", "them", "their", "we", "our", "you", "your", "this",
+    "these", "those", "there", "there's", "here", "just", "very", "own", "up",
+    "out", "about", "also", "have", "has", "had", "do", "does", "did", "what",
 }
 
 
-def build_caption_chunks(words: list[dict], max_words: int = 4, max_chars: int = 29) -> list[dict]:
+def build_caption_chunks(words: list[dict], max_words: int = 4, max_chars: int = 28) -> list[dict]:
     """
     Group word-level timestamps into natural, broadcast-quality subtitle chunks:
-    - Always breaks at sentence/clause punctuation (. , ; : ? ! —) or voice pauses >= 0.30s
-    - Never leaves dangling articles/prepositions/conjunctions/possessives at the end of a chunk
-    - Keeps lines crisp (<= 4-5 words / <= 29-32 chars) for clean single-line mobile legibility
+    - Always breaks at sentence/clause punctuation (. , ; : ? ! —) or voice pauses >= 0.28s
+    - Never leaves dangling articles/prepositions/conjunctions/possessives/verbs at the end
+    - Merges 1-word or 2-word orphan tails like "of 2027." cleanly back onto their parent phrase
     """
     import re
     if not words:
@@ -195,7 +206,7 @@ def build_caption_chunks(words: list[dict], max_words: int = 4, max_chars: int =
         should_break = False
         if nxt is None:
             should_break = True
-        elif ends_punct or gap >= 0.30:
+        elif ends_punct or gap >= 0.28:
             should_break = True
         elif len(cur) >= max_words or cur_chars(cur) >= max_chars:
             if is_dangling(w["w"]) and len(cur) >= 3:
@@ -218,14 +229,16 @@ def build_caption_chunks(words: list[dict], max_words: int = 4, max_chars: int =
     if cur:
         chunks.append(cur)
 
-    # Merge any tiny 1-word orphan chunk cleanly (only if result stays <= 32 chars and no hard sentence end)
+    # Merge tiny 1-word (or short 2-word prepositional tail like "of 2027.") orphans cleanly
     merged: list[list[dict]] = []
     for ch in chunks:
+        first_clean = re.sub(r"[^a-z0-9']", "", ch[0]["w"].lower())
+        is_short_prep_tail = len(ch) == 2 and first_clean in {"of", "to", "in", "on", "for", "by", "at"} and cur_chars(ch) <= 10
         if (
-            len(ch) == 1
+            (len(ch) == 1 or is_short_prep_tail)
             and merged
             and not re.search(r"[.!?]$", merged[-1][-1]["w"])
-            and cur_chars(merged[-1]) + 1 + len(ch[0]["w"]) <= 32
+            and cur_chars(merged[-1]) + 1 + cur_chars(ch) <= 34
         ):
             merged[-1].extend(ch)
         else:
@@ -234,11 +247,168 @@ def build_caption_chunks(words: list[dict], max_words: int = 4, max_chars: int =
     result: list[dict] = []
     for idx, ch in enumerate(merged):
         start_t = ch[0]["s"]
-        end_t = merged[idx + 1][0]["s"] if idx + 1 < len(merged) else round(ch[-1]["e"] + 0.45, 2)
+        end_t = merged[idx + 1][0]["s"] if idx + 1 < len(merged) else round(ch[-1]["e"] + 0.35, 2)
         result.append({
             "s": start_t,
             "e": round(max(ch[-1]["e"], end_t), 2),
             "words": ch,
         })
     return result
+
+
+def align_beats_and_captions(
+    beats: list[dict],
+    whisper_json_path: Path,
+    keywords: list[str] | None = None,
+    handle_fix: str = "@agentkystr",
+) -> dict:
+    """
+    V3.1 Beat-Locked Alignment Engine (100% Audio-Visual Sync, Zero Desync Forever):
+    1. Aligns the ORIGINAL punctuated & hyphenated script tokens (preserving `post-quantum`, `U.S.`, `,`, `?`, `—`)
+       directly onto Whisper's exact word-level millisecond timestamps.
+    2. Computes exact `beat_starts[k]` from the first spoken word of Beat `k`.
+    3. Builds Beat-Contained, Phrase-Aware Caption Chunks (never straddling two beats!)
+       with semantic `kw: true/false` flags so ONLY true keywords pop in emerald (NEVER `the/of/and/to`).
+    4. Guarantees at least 2.2s hold on the final CTA beat + clean ending tail.
+    """
+    import re
+    data = json.loads(whisper_json_path.read_text(encoding="utf-8"))
+    raw_whisper = data.get("words", [])
+    audio_dur = float(data.get("duration", 18.0))
+
+    # Build normalized Whisper flat stream
+    w_stream: list[dict] = []
+    for w in raw_whisper:
+        txt = (w.get("word") or "").strip()
+        if not txt:
+            continue
+        w_stream.append({
+            "norm": re.sub(r"[^a-z0-9]", "", txt.lower()),
+            "s": float(w["start"]),
+            "e": float(w["end"]),
+        })
+
+    kw_set: set[str] = set()
+    for kw in (keywords or []):
+        for part in re.split(r"[\s/,]+", kw.lower()):
+            cl = re.sub(r"[^a-z0-9-]", "", part)
+            if cl and cl not in CAPTION_STOPWORDS and len(cl) >= 2:
+                kw_set.add(cl)
+                for sub in cl.split("-"):
+                    if sub and sub not in CAPTION_STOPWORDS and len(sub) >= 3:
+                        kw_set.add(sub)
+
+    def is_keyword_token(tok: str) -> bool:
+        cl = re.sub(r"[^a-z0-9-]", "", tok.lower())
+        if not cl or cl in CAPTION_STOPWORDS:
+            return False
+        if cl in kw_set or any(sub in kw_set for sub in cl.split("-") if len(sub) >= 3):
+            return True
+        if any(ch.isdigit() for ch in cl):
+            return True
+        if tok.startswith("@"):
+            return True
+        return False
+
+    # Tokenize each beat cleanly while keeping hyphens & trailing punctuation intact
+    beat_word_lists: list[list[dict]] = []
+    w_ptr = 0
+    last_e = 0.0
+
+    for b_idx, beat in enumerate(beats):
+        clean_spoken = re.sub(r"\[[^\]]+\]", "", beat.get("spoken", ""))
+        clean_spoken = re.sub(r"</?[a-z]+>", "", clean_spoken)
+        # Collapse "Agent Kystr" into "@agentkystr" cleanly in display text while consuming 2 Whisper words
+        clean_spoken = re.sub(r"\bAgent\s+Kystr\b", handle_fix, clean_spoken, flags=re.IGNORECASE)
+        tokens = [t.strip() for t in clean_spoken.split() if t.strip() and not re.fullmatch(r"[—–-]+", t.strip())]
+
+        aligned_beat_words: list[dict] = []
+        for tok in tokens:
+            # Expand hyphenated words or handle into expected whisper sub-parts for monotonic matching
+            if tok.lower().startswith("@agentkystr"):
+                sub_norms = ["agent", "kystr"]
+            else:
+                parts = [re.sub(r"[^a-z0-9]", "", p.lower()) for p in re.split(r"[-—–/]", tok)]
+                sub_norms = [p for p in parts if p]
+                if not sub_norms:
+                    sub_norms = [re.sub(r"[^a-z0-9]", "", tok.lower())]
+
+            matched_start = None
+            matched_end = None
+            for sn in sub_norms:
+                if not sn:
+                    continue
+                # Look ahead up to 6 whisper tokens for monotonic match
+                found_idx = None
+                for look in range(w_ptr, min(w_ptr + 6, len(w_stream))):
+                    wn = w_stream[look]["norm"]
+                    if not wn:
+                        continue
+                    if wn == sn or (len(sn) >= 4 and (wn.startswith(sn[:4]) or sn.startswith(wn[:4]))):
+                        found_idx = look
+                        break
+                if found_idx is not None:
+                    if matched_start is None:
+                        matched_start = w_stream[found_idx]["s"]
+                    matched_end = w_stream[found_idx]["e"]
+                    w_ptr = found_idx + 1
+
+            if matched_start is None:
+                # Graceful fallback: consume next whisper token if available or interpolate
+                if w_ptr < len(w_stream):
+                    matched_start = w_stream[w_ptr]["s"]
+                    matched_end = w_stream[w_ptr]["e"]
+                    w_ptr += 1
+                else:
+                    matched_start = last_e + 0.04
+                    matched_end = matched_start + 0.22
+
+            matched_start = max(last_e, matched_start)
+            matched_end = max(matched_start + 0.08, matched_end)
+            last_e = matched_end
+
+            aligned_beat_words.append({
+                "w": tok,
+                "s": round(matched_start, 2),
+                "e": round(matched_end, 2),
+                "kw": is_keyword_token(tok),
+            })
+
+        beat_word_lists.append(aligned_beat_words)
+
+    # Compute exact sentence-locked beat start times
+    beat_starts: list[float] = []
+    for b_idx, b_words in enumerate(beat_word_lists):
+        if b_idx == 0:
+            beat_starts.append(0.0)
+        elif b_words:
+            prev_t = beat_starts[-1]
+            beat_starts.append(round(max(prev_t + 0.8, b_words[0]["s"]), 2))
+        else:
+            beat_starts.append(round(beat_starts[-1] + 2.5, 2))
+
+    # Guarantee final CTA beat holds at least 2.3s + clean 0.8s tail after last word
+    final_word_end = max([w["e"] for bw in beat_word_lists for w in bw] or [audio_dur])
+    total_duration = round(max(audio_dur + 0.85, final_word_end + 0.85, beat_starts[-1] + 2.4), 2)
+
+    # Build Beat-Contained Caption Chunks so captions NEVER bleed across a beat cut!
+    all_chunks: list[dict] = []
+    for b_idx, b_words in enumerate(beat_word_lists):
+        if not b_words:
+            continue
+        beat_end = beat_starts[b_idx + 1] if b_idx + 1 < len(beat_starts) else total_duration
+        sub_chunks = build_caption_chunks(b_words, max_words=4, max_chars=28)
+        for ci, ch in enumerate(sub_chunks):
+            ch["beat"] = b_idx
+            if ci == len(sub_chunks) - 1:
+                ch["e"] = round(min(beat_end, max(ch["words"][-1]["e"] + 0.25, ch["e"])), 2)
+            all_chunks.append(ch)
+
+    return {
+        "beat_starts": beat_starts,
+        "transition_times": beat_starts[1:],
+        "caption_chunks": all_chunks,
+        "duration": total_duration,
+        "beat_words": beat_word_lists,
+    }
 

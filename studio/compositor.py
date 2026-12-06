@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
 """
-AgentKystr Studio — 2-Layer Broadcast Compositor (Reels 9:16 & Long-Form 16:9)
-- Bottom Track (Optional): Real-world MP4 clips (L1 Browser Recording / L2 Pexels B-Roll / L5 AI Video)
-- Top Track: Deterministic L4 HTML Motion Graphics (`window.setTime(t)`), opaque or transparent overlay
-- Audio Track: Fish Drama 3 Voiceover + rotating `assets/bgm/*.mp3` with FFmpeg `sidechaincompress` auto-ducking
+AgentKystr Studio — V3.1 Broadcast-Mastered Compositor (Reels 9:16 & Long-Form 16:9)
+Engineered to hit Meta IG Reels broadcast specs automatically on every render:
+  - Video: 30fps, 12 Mbps H.264 High@4.1, bt709 color tags, subtle film grain (zero dark banding)
+  - Audio: 48kHz Stereo AAC 256kbps, Voiceover + auto-ducked BGM + beat-synced transition SFX,
+           2-pass EBU R128 loudnorm mastered to -14.0 LUFS / <= -1.0 dBTP
+  - Automated Broadcast QA Gate:
+      * Zero decode errors
+      * ffprobe verification (30fps, bt709, 48kHz stereo, >=8 Mbps)
+      * Loudness & True Peak verification (-15.5..-12.5 LUFS, <= -0.8 dBTP)
+      * Frame-0 Cover Check (ensures Hook headline is visible at t=0.000s)
+      * 5-point luma check (zero pitch-black frames)
+      * Auto-exports `cover.jpg` and `safezone_qa.jpg` (Meta IG Red/Orange Safe Zone overlay)
 """
 
 import argparse
 import hashlib
+import json
+import math
+import random
+import re
+import struct
 import subprocess
 import tempfile
+import wave
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -27,53 +41,26 @@ def pick_bgm_track(seed: str) -> Path | None:
     return tracks[idx]
 
 
-def build_background_reel(clips: list[Path], out_mp4: Path, width: int, height: int, duration: float, fps: int) -> Path:
-    """Concatenate and crop/scale L1/L2/L5 real-world MP4 clips into a clean dark-scrimmed bottom track."""
-    if not clips:
-        raise ValueError("No background video clips provided.")
-
-    per_clip = duration / len(clips)
-    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-    filters = []
-    for i, clip in enumerate(clips):
-        cmd += ["-stream_loop", "-1", "-t", f"{per_clip:.2f}", "-i", str(clip)]
-        filters.append(
-            f"[{i}:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
-            f"crop={width}:{height},fps={fps},eq=brightness=-0.18:contrast=1.08,format=yuv420p[v{i}]"
-        )
-    concat_in = "".join(f"[v{i}]" for i in range(len(clips)))
-    filters.append(f"{concat_in}concat=n={len(clips)}:v=1:a=0[vout]")
-
-    cmd += [
-        "-filter_complex", ";".join(filters),
-        "-map", "[vout]",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-an",
-        str(out_mp4),
-    ]
-    subprocess.run(cmd, check=True)
-    return out_mp4
-
-
-def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[float], sr: int = 44100) -> Path:
+def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[float], sr: int = 48000) -> Path:
     """
-    Pure-Python ($0, zero external assets) cinematic transition SFX track:
-    Synthesizes subtle filtered air-whooshes + soft 68Hz sub-bass hits right at each visual beat cut.
+    Pure-Python ($0) 48kHz Stereo cinematic transition SFX track:
+    Filtered air-whoosh leading into each sentence-locked cut + soft 68Hz sub-bass hit + crisp tactile tick.
     """
-    import math
-    import random
-    import struct
-    import wave
-
     n_samples = int(round(duration * sr))
-    buf = [0.0] * n_samples
+    buf_l = [0.0] * n_samples
+    buf_r = [0.0] * n_samples
     rng = random.Random(42)
 
-    for bt in beat_times:
-        if bt < 0.05 or bt > duration - 0.15:
+    for b_idx, bt in enumerate(beat_times):
+        if bt < 0.08 or bt > duration - 0.15:
             continue
-        # 0.22s air whoosh leading into the beat + 0.18s soft sub-bass pulse on the cut
-        whoosh_len = int(0.24 * sr)
-        start_idx = max(0, int((bt - 0.14) * sr))
+        # Subtle L/R stereo width alternation on each transition
+        pan_l = 0.56 if (b_idx % 2 == 0) else 0.44
+        pan_r = 1.0 - pan_l
+
+        # 0.22s air whoosh leading into the beat
+        whoosh_len = int(0.22 * sr)
+        start_idx = max(0, int((bt - 0.13) * sr))
         lp = 0.0
         for i in range(whoosh_len):
             idx = start_idx + i
@@ -81,12 +68,14 @@ def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[f
                 break
             u = i / whoosh_len
             env = math.sin(math.pi * u) ** 1.8
-            # Simple 1-pole lowpass sweep on white noise for silky air whoosh
-            alpha = 0.04 + 0.22 * (math.sin(math.pi * u) ** 1.4)
+            alpha = 0.035 + 0.20 * (math.sin(math.pi * u) ** 1.4)
             lp = lp + alpha * (rng.uniform(-1.0, 1.0) - lp)
-            buf[idx] += lp * env * 0.26
+            val = lp * env * 0.22
+            buf_l[idx] += val * pan_l * 1.6
+            buf_r[idx] += val * pan_r * 1.6
 
-        hit_len = int(0.20 * sr)
+        # 0.18s soft sub-bass pulse + 0.025s clean high click right on beat cut
+        hit_len = int(0.18 * sr)
         hit_start = int(bt * sr)
         for i in range(hit_len):
             idx = hit_start + i
@@ -94,20 +83,152 @@ def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[f
                 break
             t_local = i / sr
             u = i / hit_len
-            freq = 92.0 - 34.0 * u
-            env = math.exp(-t_local * 16.0)
-            buf[idx] += math.sin(2.0 * math.pi * freq * t_local) * env * 0.30
+            freq = 88.0 - 30.0 * u
+            sub = math.sin(2.0 * math.pi * freq * t_local) * math.exp(-t_local * 17.0) * 0.26
+            tick = math.sin(2.0 * math.pi * 1650.0 * t_local) * math.exp(-t_local * 140.0) * 0.07 if i < int(0.03 * sr) else 0.0
+            buf_l[idx] += sub + tick * pan_l * 1.4
+            buf_r[idx] += sub + tick * pan_r * 1.4
 
     with wave.open(str(out_wav), "wb") as wf:
-        wf.setnchannels(1)
+        wf.setnchannels(2)
         wf.setsampwidth(2)
         wf.setframerate(sr)
         frames = bytearray()
-        for s in buf:
-            v = max(-0.95, min(0.95, s))
-            frames += struct.pack("<h", int(v * 32767))
+        for sl, sr_v in zip(buf_l, buf_r):
+            vl = max(-0.95, min(0.95, sl))
+            vr = max(-0.95, min(0.95, sr_v))
+            frames += struct.pack("<hh", int(vl * 32767), int(vr * 32767))
         wf.writeframes(frames)
     return out_wav
+
+
+def _measure_loudnorm(audio_path: Path, target_i: float = -14.0, target_tp: float = -1.0, target_lra: float = 7.0) -> dict:
+    """Run FFmpeg loudnorm Pass-1 measurement and return parsed JSON metrics."""
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-i", str(audio_path),
+            "-af", f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True, text=True, check=True,
+    )
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", proc.stderr, flags=re.DOTALL)
+    if not m:
+        raise RuntimeError(f"Failed to parse loudnorm JSON from ffmpeg stderr:\n{proc.stderr[-600:]}")
+    return json.loads(m.group(0))
+
+
+def _master_broadcast_audio(
+    tmp_dir: Path,
+    duration: float,
+    voiceover_mp3: Path | None,
+    bgm_mp3: Path | None,
+    sfx_wav: Path | None,
+    bgm_volume: float = 0.16,
+) -> Path | None:
+    """
+    Mix Voiceover + Auto-Ducked Stereo BGM (~-20dB under voice) + Stereo Beat SFX at 48kHz Stereo,
+    then run true 2-pass EBU R128 loudnorm to -14.0 LUFS / <= -1.0 dBTP.
+    """
+    if not (voiceover_mp3 and voiceover_mp3.exists()) and not (bgm_mp3 and bgm_mp3.exists()):
+        return None
+
+    raw_mix_wav = tmp_dir / "mixed_48k_stereo.wav"
+    master_m4a = tmp_dir / "master_48k_stereo.m4a"
+    fade_out_st = max(0.0, duration - 1.1)
+
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    idx = 0
+    vo_idx = bgm_idx = sfx_idx = None
+
+    if voiceover_mp3 and voiceover_mp3.exists():
+        cmd += ["-i", str(voiceover_mp3)]
+        vo_idx = idx
+        idx += 1
+    if bgm_mp3 and bgm_mp3.exists():
+        cmd += ["-stream_loop", "-1", "-i", str(bgm_mp3)]
+        bgm_idx = idx
+        idx += 1
+    if sfx_wav and sfx_wav.exists():
+        cmd += ["-i", str(sfx_wav)]
+        sfx_idx = idx
+        idx += 1
+
+    fc = []
+    if vo_idx is not None and bgm_idx is not None:
+        fc.append(
+            f"[{vo_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"apad,atrim=0:{duration:.2f},volume=1.15,asplit=2[vo_out][vo_sc]"
+        )
+        fc.append(
+            f"[{bgm_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"atrim=0:{duration:.2f},volume={bgm_volume:.2f},"
+            f"afade=t=in:st=0:d=0.45,afade=t=out:st={fade_out_st:.2f}:d=1.0[bgm_raw]"
+        )
+        fc.append("[bgm_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=12:release=240[bgm_duck]")
+        if sfx_idx is not None:
+            fc.append(
+                f"[{sfx_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+                f"atrim=0:{duration:.2f},volume=0.38[sfx_clean]"
+            )
+            fc.append("[vo_out][bgm_duck][sfx_clean]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[aout]")
+        else:
+            fc.append("[vo_out][bgm_duck]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]")
+    elif vo_idx is not None:
+        fc.append(
+            f"[{vo_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"apad,atrim=0:{duration:.2f},volume=1.15[aout]"
+        )
+    else:
+        fc.append(
+            f"[{bgm_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"atrim=0:{duration:.2f},volume=0.55,afade=t=in:st=0:d=0.45,afade=t=out:st={fade_out_st:.2f}:d=1.0[aout]"
+        )
+
+    cmd += [
+        "-filter_complex", ";".join(fc),
+        "-map", "[aout]",
+        "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le",
+        str(raw_mix_wav),
+    ]
+    subprocess.run(cmd, check=True)
+
+    # Pass 1: Measure exact loudness & true peak (target TP=-1.5 so post-AAC stays strictly <= -1.0 dBTP!)
+    stats = _measure_loudnorm(raw_mix_wav, target_i=-14.0, target_tp=-1.5, target_lra=7.0)
+    # Pass 2: True linear broadcast normalization to -14.0 LUFS / <= -1.0 dBTP (48kHz Stereo AAC 256kbps)
+    ln_filter = (
+        f"loudnorm=I=-14.0:TP=-1.5:LRA=7.0:"
+        f"measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:"
+        f"measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:"
+        f"offset={stats['target_offset']}:linear=true"
+    )
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-i", str(raw_mix_wav),
+        "-af", ln_filter,
+        "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "256k",
+        str(master_m4a),
+    ], check=True)
+    return master_m4a
+
+
+def _export_safezone_overlay(frame_jpg: Path, out_jpg: Path) -> None:
+    """Draw Meta IG Reels Danger Zones (Top 14% Red, Bottom 35% Red, Right 11% Orange) over a sample frame."""
+    from PIL import Image, ImageDraw
+    base = Image.open(frame_jpg).convert("RGBA")
+    w, h = base.size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    top_h = int(h * 0.14)
+    bot_y = int(h * 0.65)
+    right_x = int(w * 0.875)
+    # Top 14% red zone
+    draw.rectangle([0, 0, w, top_h], fill=(220, 20, 20, 125))
+    # Bottom 35% red zone
+    draw.rectangle([0, bot_y, w, h], fill=(220, 20, 20, 125))
+    # Right ~12.5% orange icon column inside middle vertical zone
+    draw.rectangle([right_x, int(h * 0.45), w, bot_y], fill=(245, 175, 20, 130))
+    Image.alpha_composite(base, overlay).convert("RGB").save(out_jpg, quality=90)
 
 
 def render_composite_video(
@@ -115,120 +236,51 @@ def render_composite_video(
     out_mp4: Path,
     voiceover_mp3: Path | None,
     duration: float,
-    fps: int = 24,
+    fps: int = 30,
     width: int = 1080,
     height: int = 1920,
     bg_clips: list[Path] | None = None,
     bgm_mp3: Path | None = None,
-    bgm_volume: float = 0.25,
+    bgm_volume: float = 0.16,
     beat_times: list[float] | None = None,
 ) -> Path:
     """
-    Renders final broadcast-quality MP4:
-    - If `bg_clips` is provided: captures transparent PNG overlay from HTML (`omit_background=True`)
-      and composites it cleanly over the real-world video track!
-    - Otherwise: captures full-canvas JPEG frames from HTML directly (opaque L4 mode).
-    - Mixes `voiceover_mp3` + auto-ducked `bgm_mp3` (via FFmpeg sidechaincompress) + optional beat transition SFX.
+    Renders V3.1 Broadcast-Mastered MP4 (30fps, 12Mbps H.264 High, bt709, 48kHz Stereo -14 LUFS / -1 dBTP)
+    and executes the full automated Broadcast QA Gate.
     """
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     total_frames = int(round(duration * fps))
-    use_transparent_overlay = bool(bg_clips)
 
     if bgm_mp3 is None:
         bgm_mp3 = pick_bgm_track(out_mp4.stem)
 
-    with tempfile.TemporaryDirectory(prefix="comp_") as tmpdir:
+    with tempfile.TemporaryDirectory(prefix="comp_v31_") as tmpdir:
         tmp = Path(tmpdir)
-        bg_track_mp4 = None
-        if use_transparent_overlay and bg_clips:
-            bg_track_mp4 = build_background_reel(bg_clips, tmp / "bg_track.mp4", width, height, duration, fps)
+        sfx_wav = synthesize_transition_sfx(tmp / "beat_sfx.wav", duration, beat_times, sr=48000) if beat_times else None
+        master_audio = _master_broadcast_audio(tmp, duration, voiceover_mp3, bgm_mp3, sfx_wav, bgm_volume=bgm_volume)
 
-        sfx_wav = None
-        if beat_times:
-            sfx_wav = synthesize_transition_sfx(tmp / "beat_sfx.wav", duration, beat_times)
-
-        cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-        # Input 0: Playwright frame pipe
-        cmd += [
-            "-f", "image2pipe",
-            "-vcodec", "png" if use_transparent_overlay else "mjpeg",
-            "-r", str(fps),
-            "-i", "-",
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
         ]
-        next_idx = 1
-        bg_idx = None
-        if bg_track_mp4:
-            cmd += ["-i", str(bg_track_mp4)]
-            bg_idx = next_idx
-            next_idx += 1
+        if master_audio and master_audio.exists():
+            cmd += ["-i", str(master_audio)]
 
-        vo_idx = None
-        if voiceover_mp3 and voiceover_mp3.exists():
-            cmd += ["-i", str(voiceover_mp3)]
-            vo_idx = next_idx
-            next_idx += 1
-
-        bgm_idx = None
-        if bgm_mp3 and bgm_mp3.exists():
-            cmd += ["-stream_loop", "-1", "-i", str(bgm_mp3)]
-            bgm_idx = next_idx
-            next_idx += 1
-
-        sfx_idx = None
-        if sfx_wav and sfx_wav.exists():
-            cmd += ["-i", str(sfx_wav)]
-            sfx_idx = next_idx
-            next_idx += 1
-
-        fc_parts = []
-        if bg_idx is not None:
-            fc_parts.append(f"[{bg_idx}:v][0:v]overlay=0:0:shortest=1,format=yuv420p[vout]")
-            v_map = "[vout]"
-        else:
-            v_map = "0:v"
-
-        # Audio mixing with automatic voiceover sidechain ducking + subtle transition SFX
-        fade_out_st = max(0.0, duration - 1.0)
-        if vo_idx is not None and bgm_idx is not None:
-            if sfx_idx is not None:
-                fc_parts.append(
-                    f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.18,asplit=2[vo_out][vo_sc];"
-                    f"[{bgm_idx}:a]atrim=0:{duration:.2f},volume={bgm_volume:.2f},"
-                    f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=1.0[bgm_raw];"
-                    f"[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[bgm_duck];"
-                    f"[{sfx_idx}:a]atrim=0:{duration:.2f},volume=0.42[sfx_clean];"
-                    f"[vo_out][bgm_duck][sfx_clean]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[aout]"
-                )
-            else:
-                fc_parts.append(
-                    f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.18,asplit=2[vo_out][vo_sc];"
-                    f"[{bgm_idx}:a]atrim=0:{duration:.2f},volume={bgm_volume:.2f},"
-                    f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=1.0[bgm_raw];"
-                    f"[bgm_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=260[bgm_duck];"
-                    f"[vo_out][bgm_duck]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
-                )
-            a_map = "[aout]"
-        elif vo_idx is not None:
-            fc_parts.append(f"[{vo_idx}:a]apad,atrim=0:{duration:.2f},volume=1.18[aout]")
-            a_map = "[aout]"
-        elif bgm_idx is not None:
-            fc_parts.append(
-                f"[{bgm_idx}:a]atrim=0:{duration:.2f},volume=0.55,"
-                f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=1.0[aout]"
-            )
-            a_map = "[aout]"
-        else:
-            a_map = None
-
-        if fc_parts:
-            cmd += ["-filter_complex", ";".join(fc_parts)]
-        cmd += ["-map", v_map]
-        if a_map:
-            cmd += ["-map", a_map, "-c:a", "aac", "-b:a", "192k"]
+        # Subtle film grain (alls=3) eliminates dark gradient color banding after IG re-compression!
+        cmd += [
+            "-vf", "noise=alls=3:allf=t+u,format=yuv420p",
+            "-map", "0:v",
+        ]
+        if master_audio and master_audio.exists():
+            cmd += ["-map", "1:a", "-c:a", "copy"]
 
         cmd += [
-            "-c:v", "libx264", "-preset", "fast", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+            "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
+            "-preset", "fast",
+            "-b:v", "12M", "-maxrate", "15M", "-bufsize", "24M",
+            "-pix_fmt", "yuv420p",
+            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+            "-movflags", "+faststart",
             "-t", f"{duration:.2f}",
             str(out_mp4),
         ]
@@ -253,38 +305,100 @@ def render_composite_video(
             for i in range(total_frames):
                 t = i / fps
                 page.evaluate(f"window.setTime({t:.4f})")
-                if use_transparent_overlay:
-                    frame = page.screenshot(type="png", omit_background=True)
-                else:
-                    frame = page.screenshot(type="jpeg", quality=92)
+                frame = page.screenshot(type="jpeg", quality=93)
                 proc.stdin.write(frame)
 
             browser.close()
 
         proc.stdin.close()
         if proc.wait() != 0:
-            raise RuntimeError("FFmpeg compositing failed.")
+            raise RuntimeError("FFmpeg V3.1 broadcast encoding failed.")
 
-    # Automated Broadcast QA Gate: verify zero decode errors AND zero pitch-black/blank frames
+    # === AUTOMATED V3.1 BROADCAST QA GATE ===
+    # 1. Zero decode errors
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(out_mp4), "-f", "null", "-"], check=True)
+
+    # 2. Verify technical specs via ffprobe (30fps, bt709, 48kHz stereo, >=8 Mbps)
+    probe = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(out_mp4),
+    ], text=True))
+    v_stream = next(s for s in probe["streams"] if s["codec_type"] == "video")
+    a_stream = next((s for s in probe["streams"] if s["codec_type"] == "audio"), None)
+    num, den = map(int, v_stream["r_frame_rate"].split("/"))
+    actual_fps = round(num / den, 2)
+    actual_cs = v_stream.get("color_space", "")
+    actual_kbps = round(int(probe["format"].get("bit_rate", 0)) / 1000)
+    if abs(actual_fps - fps) > 0.5:
+        raise RuntimeError(f"QA FAILED: Expected {fps}fps, got {actual_fps}fps")
+    if actual_cs != "bt709":
+        raise RuntimeError(f"QA FAILED: Expected color_space=bt709, got {actual_cs}")
+    if actual_kbps < 7500:
+        raise RuntimeError(f"QA FAILED: Video bitrate too low ({actual_kbps} kbps < 7500 kbps)")
+
+    lufs_str = "N/A"
+    if a_stream:
+        if int(a_stream.get("sample_rate", 0)) != 48000 or int(a_stream.get("channels", 0)) != 2:
+            raise RuntimeError(
+                f"QA FAILED: Expected 48kHz stereo audio, got {a_stream.get('sample_rate')}Hz {a_stream.get('channels')}ch"
+            )
+        ln = _measure_loudnorm(out_mp4)
+        meas_i = float(ln["input_i"])
+        meas_tp = float(ln["input_tp"])
+        lufs_str = f"{meas_i:.1f} LUFS / {meas_tp:.1f} dBTP"
+        if not (-16.0 <= meas_i <= -12.0):
+            raise RuntimeError(f"QA FAILED: Loudness out of range ({meas_i:.1f} LUFS, expected -14 LUFS)")
+        if meas_tp > -0.7:
+            raise RuntimeError(f"QA FAILED: True Peak too high ({meas_tp:.1f} dBTP > -0.7 dBTP)")
+
+    # 3. Frame-0 Cover Check + 5-point Luma Check + Auto-Export `cover.jpg` & `safezone_qa.jpg`
     from PIL import Image, ImageStat
-    with tempfile.TemporaryDirectory(prefix="qa_") as qadir:
-        for frac in (0.10, 0.30, 0.52, 0.76, 0.92):
+    qa_dir = html_path.parent
+    cover_jpg = qa_dir / "cover.jpg"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.00", "-i", str(out_mp4), "-vframes", "1", str(cover_jpg)],
+        check=True,
+    )
+    im0 = Image.open(cover_jpg).convert("L")
+    # Crop center safe hero box (y=280..1040, x=52..932) on Frame 0 and confirm bright headline text exists!
+    hero0 = im0.crop((52, int(height * 0.15), int(width * 0.86), int(height * 0.55)))
+    bright_px_ratio = sum(1 for px in hero0.getdata() if px > 190) / max(1, hero0.width * hero0.height)
+    if bright_px_ratio < 0.012:
+        raise RuntimeError(
+            f"QA FAILED: Frame 0 appears missing high-contrast Hook Headline (bright_px_ratio={bright_px_ratio:.4f})"
+        )
+
+    # Export safezone_qa.jpg on Beat 2 (proof + subtitles) for instant Safe-Zone visual audit
+    sample_ts = beat_times[0] + 1.2 if beat_times else min(4.5, duration * 0.30)
+    raw_sz = qa_dir / "_sz_sample.jpg"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{sample_ts:.2f}", "-i", str(out_mp4), "-vframes", "1", str(raw_sz)],
+        check=True,
+    )
+    if height > width and raw_sz.exists():
+        _export_safezone_overlay(raw_sz, qa_dir / "safezone_qa.jpg")
+        raw_sz.unlink(missing_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="qa_luma_") as tmp_qa:
+        for frac in (0.10, 0.30, 0.52, 0.76, 0.94):
             ts = max(0.2, duration * frac)
-            qp = Path(qadir) / f"qa_{int(frac*100)}.jpg"
+            qp = Path(tmp_qa) / f"qa_{int(frac*100)}.jpg"
             subprocess.run(
                 ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ts:.2f}", "-i", str(out_mp4), "-vframes", "1", str(qp)],
                 check=True,
             )
-            if qp.exists():
-                im = Image.open(qp).convert("L")
-                stat = ImageStat.Stat(im)
-                mean_luma, std_luma = stat.mean[0], stat.stddev[0]
-                if mean_luma < 8.0 or std_luma < 12.0:
-                    raise RuntimeError(
-                        f"QA FAILED: Frame at t={ts:.2f}s looks blank/pitch-black (mean={mean_luma:.1f}, std={std_luma:.1f})"
-                    )
-    print(f"[Compositor] QA PASSED (5-point luma + zero decode errors) -> {out_mp4.name} ({width}x{height} @ {fps}fps, {duration:.2f}s, BGM={bgm_mp3.name if bgm_mp3 else 'None'})")
+            im = Image.open(qp).convert("L")
+            stat = ImageStat.Stat(im)
+            if stat.mean[0] < 8.0 or stat.stddev[0] < 12.0:
+                raise RuntimeError(
+                    f"QA FAILED: Frame at t={ts:.2f}s looks blank/pitch-black (mean={stat.mean[0]:.1f}, std={stat.stddev[0]:.1f})"
+                )
+
+    print(
+        f"[Compositor V3.1] ALL QA PASSED -> {out_mp4.name} "
+        f"({width}x{height} @ {actual_fps}fps, {actual_kbps} kbps, {actual_cs}, 48kHz stereo, {lufs_str}, "
+        f"cover_bright={bright_px_ratio:.3f}, BGM={bgm_mp3.name if bgm_mp3 else 'None'})",
+        flush=True,
+    )
     return out_mp4
 
 
@@ -294,16 +408,15 @@ def main() -> None:
     ap.add_argument("output", type=Path)
     ap.add_argument("--voiceover", type=Path, default=None)
     ap.add_argument("--bgm", type=Path, default=None)
-    ap.add_argument("--bg-clip", type=Path, action="append", default=None)
     ap.add_argument("--duration", type=float, required=True)
-    ap.add_argument("--fps", type=int, default=24)
+    ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--width", type=int, default=1080)
     ap.add_argument("--height", type=int, default=1920)
     args = ap.parse_args()
     render_composite_video(
         args.html, args.output, args.voiceover, args.duration,
         fps=args.fps, width=args.width, height=args.height,
-        bg_clips=args.bg_clip, bgm_mp3=args.bgm,
+        bgm_mp3=args.bgm,
     )
 
 

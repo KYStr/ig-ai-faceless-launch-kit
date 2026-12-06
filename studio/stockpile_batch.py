@@ -128,9 +128,9 @@ def main() -> None:
                 "badge": item["badge"],
             })
 
-    est_low = len(jobs) * 0.21
-    est_high = len(jobs) * 0.24
-    print(f"=== Evergreen Stockpile Plan: {len(jobs)} V3.0 High-Motion Reels (Est. ${est_low:.2f}-${est_high:.2f} USD) ===")
+    est_low = len(jobs) * 0.12
+    est_high = len(jobs) * 0.16
+    print(f"=== Evergreen Stockpile Plan: {len(jobs)} V3.1 Broadcast Reels (Est. ${est_low:.2f}-${est_high:.2f} USD) ===")
     for idx, j in enumerate(jobs, 1):
         slot = "12:30 EST" if j["mode"] == "glossquote-bonus" else "09:00 EST"
         print(f"  {idx:02d}. [{j['date']} {slot}] ({j['mode']}) {j['title']} -> {j['url']}")

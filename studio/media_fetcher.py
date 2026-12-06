@@ -205,6 +205,237 @@ def capture_l1_browser_media(
     }
 
 
+def extract_numbered_paragraphs(url: str) -> dict:
+    """
+    V3.1 L1 Discovery:
+    Extracts clean, numbered substantive paragraphs `[P0], [P1], ...` from a live URL
+    so `gpt-6.2-sol` can target TWO DISTINCT exact paragraphs + verbatim phrases for Beat 2 & Beat 4.
+    """
+    paragraphs: list[dict] = []
+    extracted_text = ""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome",
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+        ctx = browser.new_context(viewport={"width": 540, "height": 900}, device_scale_factor=1)
+        page = ctx.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(1800)
+
+        res = page.evaluate("""() => {
+            const root = document.querySelector('article.markdown-body, main article, article, main') || document.body;
+            const els = Array.from(root.querySelectorAll('p, li, blockquote, h2, h3'));
+            const out = [];
+            const seen = new Set();
+            for (const el of els) {
+                if (el.closest('nav, header, footer, aside')) continue;
+                const txt = (el.innerText || '').replace(/\\s+/g, ' ').trim();
+                if (txt.length < 45 || txt.length > 900 || seen.has(txt)) continue;
+                seen.add(txt);
+                out.push({ index: out.length, tag: el.tagName.toLowerCase(), text: txt });
+                if (out.length >= 24) break;
+            }
+            return {
+                paragraphs: out,
+                extracted_text: (root.innerText || '').slice(0, 4500),
+            };
+        }""")
+        paragraphs = res.get("paragraphs", [])
+        extracted_text = res.get("extracted_text", "")
+        ctx.close()
+        browser.close()
+
+    return {"url": url, "paragraphs": paragraphs, "extracted_text": extracted_text}
+
+
+def capture_targeted_proof_pairs(
+    url: str,
+    out_dir: Path,
+    targets: list[dict],
+    viewport: tuple[int, int] = (540, 320),
+) -> list[dict]:
+    """
+    V3.1 Retina Mobile DOM Proof Capturer:
+    Captures pixel-locked (raw, highlighted) screenshot pairs at mobile retina width (`540x320 @ 2x` -> 1080x640,
+    matching the 860x500 browser card aspect ratio 1:1!) so webpage text is 2x larger, zero top/bottom highlight
+    is ever cropped off (even for Paragraph 0!), and our stage engine sweeps a real fluorescent marker pen across
+    the EXACT verbatim sentence!
+    Each target dict: {"prefix": "l1_proof_1", "paragraph_index": int, "highlight_phrase": str}
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    results: list[dict] = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome",
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+        ctx = browser.new_context(
+            viewport={"width": viewport[0], "height": viewport[1]},
+            device_scale_factor=2,
+            color_scheme="light",
+        )
+        page = ctx.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(2000)
+
+        # Hide sticky headers/banners and add vertical scroll slack so even Paragraph 0 centers dead-center!
+        page.evaluate("""() => {
+            const style = document.createElement('style');
+            style.textContent = `
+                header, nav, [role="banner"], [class*="cookie"], [id*="cookie"],
+                [class*="banner"], [class*="sticky"], [class*="floating"] {
+                    display: none !important;
+                }
+                body { padding-top: 320px !important; padding-bottom: 320px !important; }
+                mark.kystr-hl {
+                    background: rgba(0, 240, 181, 0.42) !important;
+                    color: #04130f !important;
+                    border-radius: 5px !important;
+                    padding: 1px 4px !important;
+                    box-shadow: 0 2px 0 rgba(0, 185, 138, 0.70) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }""")
+        page.wait_for_timeout(300)
+
+        for tgt in targets:
+            prefix = tgt["prefix"]
+            p_idx = int(tgt.get("paragraph_index", 0))
+            phrase = (tgt.get("highlight_phrase") or "").strip()
+            raw_path = out_dir / f"{prefix}_raw.jpg"
+            hl_path = out_dir / f"{prefix}_hl.jpg"
+
+            # 1. Scroll exact target element dead-center & capture RAW (clean DOM)
+            found_info = page.evaluate("""({pIdx, phrase}) => {
+                const root = document.querySelector('article.markdown-body, main article, article, main') || document.body;
+                const els = Array.from(root.querySelectorAll('p, li, blockquote, h2, h3'))
+                    .filter(el => {
+                        if (el.closest('nav, header, footer, aside')) return false;
+                        const txt = (el.innerText || '').replace(/\\s+/g, ' ').trim();
+                        return txt.length >= 45 && txt.length <= 900;
+                    });
+                if (!els.length) return { found: false, text: '' };
+
+                const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+                const nPhrase = norm(phrase);
+                let chosen = null;
+
+                // Prefer exact/fuzzy phrase match first so we NEVER highlight the wrong paragraph!
+                if (nPhrase.length >= 12) {
+                    const tokens = nPhrase.split(' ').filter(w => w.length >= 4);
+                    let bestScore = 0;
+                    for (const el of els) {
+                        const nt = norm(el.innerText);
+                        if (nt.includes(nPhrase)) {
+                            chosen = el;
+                            break;
+                        }
+                        if (tokens.length >= 3) {
+                            const hits = tokens.filter(tk => nt.includes(tk)).length / tokens.length;
+                            if (hits > bestScore && hits >= 0.65) {
+                                bestScore = hits;
+                                chosen = el;
+                            }
+                        }
+                    }
+                }
+                if (!chosen) {
+                    chosen = els[Math.max(0, Math.min(pIdx, els.length - 1))];
+                }
+                window.__kystrTarget = chosen;
+                window.__kystrOrigHTML = chosen.innerHTML;
+                window.__kystrOrigStyle = chosen.getAttribute('style') || '';
+                chosen.scrollIntoView({ behavior: 'instant', block: 'center' });
+                return { found: true, text: (chosen.innerText || '').trim().slice(0, 320) };
+            }""", {"pIdx": p_idx, "phrase": phrase})
+            page.wait_for_timeout(450)
+            page.screenshot(path=str(raw_path), type="jpeg", quality=92)
+
+            # 2. Apply exact-sentence fluorescent <mark> highlight in DOM at IDENTICAL scroll pixel
+            page.evaluate("""(phrase) => {
+                const el = window.__kystrTarget;
+                if (!el) return;
+                let marked = false;
+                const cleanPhrase = (phrase || '').trim();
+                if (cleanPhrase.length >= 8) {
+                    // Build flexible whitespace/punctuation regex for the exact phrase inside innerHTML text nodes
+                    const escaped = cleanPhrase
+                        .replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')
+                        .replace(/\\s+/g, '\\\\s+')
+                        .replace(/['’]/g, "['’]")
+                        .replace(/[-—–]/g, '[-—–]');
+                    const re = new RegExp('(' + escaped + ')', 'i');
+                    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                    const textNodes = [];
+                    let n;
+                    while ((n = walker.nextNode())) textNodes.push(n);
+                    for (const tn of textNodes) {
+                        if (re.test(tn.nodeValue)) {
+                            const span = document.createElement('span');
+                            span.innerHTML = tn.nodeValue.replace(re, '<mark class="kystr-hl">$1</mark>');
+                            tn.parentNode.replaceChild(span, tn);
+                            marked = true;
+                            break;
+                        }
+                    }
+                }
+                // Fallback if phrase spanned multiple inline <a> tags: highlight matching sentence cleanly inside element
+                if (!marked && cleanPhrase.length >= 8) {
+                    const words = cleanPhrase.split(/\\s+/).filter(w => w.length >= 5).slice(0, 4);
+                    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                    const textNodes = [];
+                    let n;
+                    while ((n = walker.nextNode())) textNodes.push(n);
+                    for (const tn of textNodes) {
+                        const low = tn.nodeValue.toLowerCase();
+                        if (words.some(w => low.includes(w.toLowerCase().replace(/[^a-z0-9]/g, '')))) {
+                            const mk = document.createElement('mark');
+                            mk.className = 'kystr-hl';
+                            mk.textContent = tn.nodeValue;
+                            tn.parentNode.replaceChild(mk, tn);
+                            marked = true;
+                        }
+                    }
+                }
+                if (!marked) {
+                    el.style.backgroundColor = 'rgba(0, 240, 181, 0.24)';
+                    el.style.borderRadius = '8px';
+                    el.style.padding = '8px 10px';
+                }
+                el.style.borderLeft = '4px solid #00C896';
+                el.style.paddingLeft = '12px';
+            }""", phrase)
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(hl_path), type="jpeg", quality=92)
+
+            # 3. Restore DOM cleanly before moving to the next target (ZERO cross-contamination!)
+            page.evaluate("""() => {
+                const el = window.__kystrTarget;
+                if (el) {
+                    el.innerHTML = window.__kystrOrigHTML;
+                    if (window.__kystrOrigStyle) el.setAttribute('style', window.__kystrOrigStyle);
+                    else el.removeAttribute('style');
+                }
+            }""")
+
+            results.append({
+                "prefix": prefix,
+                "raw_jpg": str(raw_path),
+                "hl_jpg": str(hl_path),
+                "matched_text": found_info.get("text", ""),
+            })
+
+        ctx.close()
+        browser.close()
+
+    return results
+
+
 def fetch_l2_pexels_broll(
     query: str,
     out_path: Path,
