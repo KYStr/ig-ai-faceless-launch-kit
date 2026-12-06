@@ -250,6 +250,68 @@ def extract_numbered_paragraphs(url: str) -> dict:
     return {"url": url, "paragraphs": paragraphs, "extracted_text": extracted_text}
 
 
+def capture_clean_page_asset(url: str, out_dir: Path, filename: str = "l1_app_ui.jpg") -> dict:
+    """
+    V4.0 Clean Live Page Asset Capturer:
+    Opens `url` at wide mobile/tablet card dimensions (880x560 @ 1.5x), strips ONLY computed
+    `position: fixed` and `position: sticky` overlays (kills Discord banners, floating chat bars,
+    cookie modals without ever hiding main Tailwind/Mintlify content!), captures `l1_app_ui.jpg`,
+    and returns grounded factual `extracted_text`.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_jpg = out_dir / filename
+    extracted_text = ""
+    title_text = ""
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome",
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
+        ctx = browser.new_context(
+            viewport={"width": 880, "height": 560},
+            device_scale_factor=1.5,
+            color_scheme="light",
+        )
+        page = ctx.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(1800)
+
+        info = page.evaluate("""() => {
+            const root = document.querySelector('article.markdown-body, main article, article, main') || document.body;
+            const txt = (root.innerText || '').replace(/\\n{3,}/g, '\\n\\n').trim().slice(0, 4500);
+            const t = document.title || '';
+            // Remove ONLY computed fixed/sticky floating banners, nav overlays, chat widgets & cookie modals
+            const all = Array.from(document.querySelectorAll('*'));
+            for (const el of all) {
+                if (el === document.body || el === document.documentElement) continue;
+                const cs = window.getComputedStyle(el);
+                if (cs.position === 'fixed' || cs.position === 'sticky') {
+                    const r = el.getBoundingClientRect();
+                    // Only remove overlay bars/banners/popups (not full-page wrappers!)
+                    if (r.height < 260 || r.width < 320) {
+                        el.style.setProperty('display', 'none', 'important');
+                    }
+                }
+            }
+            return { text: txt, title: t };
+        }""")
+        extracted_text = info.get("text", "")
+        title_text = info.get("title", "")
+        page.wait_for_timeout(300)
+        page.screenshot(path=str(out_jpg), type="jpeg", quality=92)
+        ctx.close()
+        browser.close()
+
+    return {
+        "url": url,
+        "title": title_text,
+        "screenshot": str(out_jpg),
+        "extracted_text": extracted_text,
+    }
+
+
 def capture_targeted_proof_pairs(
     url: str,
     out_dir: Path,

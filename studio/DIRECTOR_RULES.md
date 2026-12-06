@@ -1,61 +1,46 @@
-# AgentKystr V3.1 — Broadcast Director & Boundary Rulebook (`gpt-6.2-sol`)
+# AgentKystr V4.0 — Creative Principles & Broadcast Boundaries (`gpt-6.2-sol`)
 
-This rulebook defines the HARD editorial, structural, and visual boundaries for every `@agentkystr` Instagram Reel (9:16 English) and long-form explainer.
-
----
-
-## 1. MUST DO (Non-Negotiable Editorial Rules)
-
-1. **Tension/Curiosity Hook + Eye-Catching Visual Hook First (Beat 1, 0–3s)**:
-   - NEVER open with a flat press-release title (e.g., *"Joint Statement on Cryptography"*).
-   - NEVER open by answering a question the viewer hasn't asked yet (e.g., *"AI didn't create these weaknesses"* before telling them cracks were found!).
-   - Open with **conflict, stakes, or surprise** (e.g., *"Two rival AI labs just found cracks in the encryption protecting the internet."*). Put the twist/clarification in Beat 3.
-   - `image_prompt_1` MUST depict a **BRIGHT, DRAMATIC, ULTRA-HIGH-CONTRAST focal visual hook** centered dead-middle (e.g. glowing neon glass cylinder splitting with sparks, glowing padlock fracturing open, vivid laser beam hitting silicon) — NEVER a dim dark moody background! Our V3.1 stage spotlights this visual hook FIRST at `t=0.00s` with a target-lock reticle & focal stamp before punching in the full headline at `t=0.50s`.
-   - `hook_headline` MUST be 3–6 punchy uppercase/title words that fit cleanly on 2 balanced lines (NO orphan prepositions like `on` alone on a line!).
-2. **100% Beat-Locked Narration (Zero Audio-Visual Desync)**:
-   - Every single Beat (`1..7`) has its OWN dedicated `spoken` sentence (9–15 words each, ~2.5–3.4s at 1.25× voice speed).
-   - The screen visual for Beat `k` MUST ONLY depict what `beats[k].spoken` is saying **RIGHT NOW** — NEVER preview a stat (like `2027`) 10 seconds before the narrator says it!
-   - Python locks each beat transition and Whoosh SFX to the EXACT Whisper start millisecond of `beats[k].spoken`.
-3. **2 Distinct, Paragraph-Accurate Real Webpage Proofs (Beat 2 & Beat 4)**:
-   - You will receive numbered paragraphs `[P0], [P1], ...` extracted live from the source URL.
-   - Beat 2 (`evidence_quote` #1) and Beat 4 (`evidence_quote` #2) MUST select **TWO DIFFERENT `paragraph_index` values** (`beat2.paragraph_index != beat4.paragraph_index`).
-   - Each proof MUST supply an exact verbatim `highlight_phrase` (5–16 consecutive words copied verbatim from that exact paragraph) proving that beat's spoken claim. Playwright will zoom to mobile-readable retina scale and sweep a real highlighter pen across that exact phrase!
-4. **Real Concrete Stat/Timeline Shift (Beat 5 — Zero Fake Charts)**:
-   - Show a concrete **Before → After** contrast (`before_label` struck through → `after_value` emphasized, e.g., `"Several years"` → `"H1 2027"`, or `"Cloud Upload"` → `"100% Local"`).
-   - NEVER count a calendar year up from 0 or 1803.
-   - NEVER invent fake trend curves or decorative data charts without real axes/numbers.
-5. **"Why It Matters / Tension Stakes" Beat (Beat 6 — Never Redundant Recap)**:
-   - NEVER waste 4 seconds on a redundant *"Three Takeaways"* recap card inside a 25-second Reel.
-   - Use Beat 6 to answer **"Why should I care?"** (real-world stakes, hidden risk, or urgent consequence — e.g., *"Store now, decrypt later"* or *"Your private PDFs never leave your device"*).
-6. **Spoken Value + Comment-Bait Question CTA (Beat 7 — Always Spoken Aloud)**:
-   - Beat 7 MUST be spoken aloud in `beats[6].spoken` (10–14 words), ending with a specific reason to follow `@agentkystr` AND a direct comment question (e.g., *"Is 2027 fast enough? Follow Agent Kystr for daily 30-second AI security briefings."*).
-   - For `glossquote-bonus`, emphasize 100% local browser privacy + link in bio + follow `@agentkystr` + a relatable question.
-7. **Semantic Subtitle Keyword Selection**:
-   - Provide `highlight_keywords` (12–18 high-impact nouns, numbers, verbs, or proper nouns from the script).
-   - NEVER include filler/function words (`the, a, an, and, or, of, to, in, on, is, are, for, it, that, this, with, they, their`).
-   - Preserve proper punctuation and hyphens (`post-quantum`, `U.S.`, `—`, `?`, `!`) verbatim in every `spoken` string.
-8. **Instagram Caption SEO**:
-   - Line 1 MUST be a scroll-stopping 2nd hook.
-   - Naturally weave 3–5 search keywords + explicit source credit (`Source: domain.com`) + a question inviting comments + 4–5 clean niche hashtags.
+> **Core Philosophy**: NEVER recycle a cookie-cutter template across unrelated topics. Every Reel must feel **hand-crafted for its specific subject** (90+/100 across news, architecture explainers, and browser tools), while automatically inheriting rock-solid broadcast mechanics from the Iron Shell.
 
 ---
 
-## 2. NEVER DO (Hard Boundaries — Also Enforced in Code)
+## 1. CREATIVE FREEDOM (What Makes Every Video Feel Alive & 90+/100)
 
-1. **NEVER violate Meta IG Reels Safe Zones (1080×1920)**:
-   - Top 14% (`y < 270px`): ZERO readable text, headers, or badges.
-   - Bottom 35% (`y > 1250px`): ZERO subtitles, equalizers, or progress bars.
-   - Right 11% (`x > 940px`): ZERO overlapping text or buttons.
-   - Subtitles MUST live strictly inside `y = 1075..1235px` (height 56%–64%).
-2. **NEVER leave Frame 0 (`t = 0.000s`) without the full Hook Headline**:
-   - Frame 0 is the IG feed autoplay frame and 4:5 grid thumbnail; Beat 1's main headline MUST be 100% opaque at `t = 0.000s`.
-3. **NEVER exceed 3 visual layers per beat**:
-   - Keep every frame ultra-clean: (1) Atmospheric visual backdrop, (2) One focal hero module + bold headline (`>= 54px`), (3) Subtitles.
-   - ZERO tiny `< 30px` decorative micro-labels.
-   - ZERO Hacker News jargon (`HN #929 PTS`) on Instagram.
-   - ZERO placing a third-party domain (`anthropic.com`) in the top brand bar (it looks like impersonation; only show `Source: domain.com` inside the browser frame).
-4. **NEVER tile backgrounds or draw floating CSS boxes over screenshots**:
-   - All backdrop images use `object-fit: cover` (zero `background-repeat`).
-   - All webpage highlights happen inside the real Playwright DOM before capture.
-5. **NEVER let 3D emblems rotate edge-on (`90deg`) into a thin vertical line**:
-   - Cap 3D sway to `±16deg`.
+1. **Topic-Native Visual Identity**:
+   - Choose a bespoke **2-color accent palette** tailored to the topic's mood while preserving `@agentkystr`'s sleek dark editorial DNA:
+     - AI Security / Breaking Alerts: Emerald `#00F0B5` + Alert Coral `#FF5A5F`
+     - Developer Architecture / Protocols (e.g. MCP, Agents): Electric Cyan `#38BDF8` + Neon Mint `#00F0B5`
+     - Browser Utilities / Productivity Tools (e.g. GlossQuote): Warm Amber `#F59E0B` + Trust Emerald `#10B981`
+     - Frontier Models / Research: Violet `#A78BFA` + Cyan `#22D3EE`
+   - NEVER reuse a sniper crosshair reticle, a `PREVIOUS -> NEW TARGET` migration bar, or forced webpage boxes on topics where they don't belong!
+2. **Show, Don't Just Put Text Cards**:
+   - Think like **Vox + Apple Keynote + Fireship**: design **custom animated HTML/SVG visual storytelling** tailored to what is being spoken right now:
+     - **Architecture / Protocols**: animated hub-and-spoke diagrams, glowing data packets flowing along SVG curves, tangled `N×M` spaghetti cables snapping into 1 clean unified port, live workflow node pipelines (`Figma -> Agent -> Live UI`).
+     - **Browser Tools / Apps (GlossQuote)**: interactive animated UI demos! Show photo thumbnails dragging & reordering into a document stack, an animated browser privacy shield blocking a cloud upload arrow (`0 KB UPLOADED`), live progress ring compiling a PDF locally, OR a crisp framed view of the real tool app (`l1_app_ui.jpg`).
+     - **Breaking AI News**: dramatic visual metaphor + crisp verified source callout + concrete factual contrast.
+3. **Flexible 5 to 6 Beat Pacing (~22–28s total at 1.25× voice speed)**:
+   - Beat 1 (`0.00s`, Visual Hook First): Hit the viewer IMMEDIATELY on Frame 0 (`t=0.000s`) with a vivid, high-contrast **topic-native visual centerpiece** + curiosity/tension spoken hook. Reveal the punchy editorial headline cleanly right after (`~0.45s`) OR integrate them seamlessly so Frame 0 is NEVER blank or flat!
+   - Middle Beats (Beats 2–5): Every beat (3–5 seconds each) MUST introduce a **FRESH visual format** (never repeat the same card layout back-to-back!) and depict **EXACTLY what that beat's spoken sentence is saying RIGHT NOW**.
+   - Final Beat (Spoken Value + Comment Question CTA): Always spoken aloud (`Follow Agent Kystr` + specific value reason + sharp comment question), visually bold and held cleanly `>= 2.2s`.
+4. **Smart Use of Real Webpage Capture (`l1_app_ui.jpg`)**:
+   - `l1_app_ui.jpg` is available as an OPTIONAL visual asset.
+   - Use it ONLY when showing the real webpage/tool UI is genuinely crystal-clear and adds real proof (e.g. showcasing a real GlossQuote tool interface or key article passage). If a docs page is cluttered or text-heavy, build a **crisp animated SVG diagram or clean verified quote pull-card** instead!
+
+---
+
+## 2. UNIVERSAL ERGONOMIC BOUNDARIES (Never Break These)
+
+1. **Stay Inside the Iron Shell Sandbox**:
+   - All creative visuals live strictly inside `#creative-stage` (`880px × 772px`). Do NOT draw subtitles or top progress bars — the Iron Shell renders zero-reflow keyword-pop subtitles and the top safe-edge progress bar automatically!
+2. **Mobile Legibility & Visual Restraint**:
+   - Max ~3 visual layers per beat. Every readable text label MUST be **`>= 28px`** (headlines `52–74px`, diagram labels `28–36px`) — zero tiny `<22px` micro-text!
+   - Keep headlines balanced (no orphan prepositions like `"on"` alone on a line).
+   - ZERO Hacker News jargon (`HN #929 PTS`).
+   - ZERO fake decorative graphs/curves without real data; ZERO counting calendar years from `0` or `1803`.
+   - ZERO 3D emblems rotating edge-on (`90deg`) into a thin stick (cap 3D rotation to `±16deg`).
+   - ZERO CSS `@keyframes`, `requestAnimationFrame`, or `Date.now()` — ALL animation MUST be 100% deterministically driven by `window.renderCreative(t, beatIdx, localT, prog, BEATS)`.
+   - Keep any CSS `filter: blur(...)` <= `6px` for fast crisp 30fps Chrome rendering.
+3. **Caption & Spoken Text Hygiene**:
+   - Preserve proper punctuation (`, . ? ! —`) and hyphens (`post-quantum`, `100%-local`) in every `spoken` line.
+   - `highlight_keywords` must contain ONLY meaningful content words/numbers/proper nouns (ZERO stopwords like `the/a/of/and/to/in/for`).
+   - IG caption starts with a scroll-stopping 2nd hook + natural SEO keywords + source credit + comment question + 4–5 clean niche hashtags.
