@@ -302,11 +302,11 @@ CRAFT MANDATES (MAKE THIS FEEL LIKE A 95/100 HAND-CRAFTED STUDIO REEL!):
 1. **ZERO COOKIE-CUTTER CLONING**: Build real, custom inline `<svg>` diagrams (animated stroke-dashoffset paths, glowing data packets moving along curves, pulsing hub-and-spoke nodes, animated drag-and-drop file cards, local privacy shields, live wireframe UI assembly, before/after interactive UI cards — whatever genuinely visualizes THIS specific story!).
 2. **FRAME 0 VISUAL HOOK (`beatIdx === 0 && localT === 0`)**: Frame 0 MUST ALREADY show a bold, bright, high-contrast **topic-native visual centerpiece** (animated icon/diagram/metaphor/callout) at `opacity: 1` so the first frame immediately stops the scroll! Then punch/reveal the crisp editorial headline smoothly right after (`localT: 0.35..0.70s`) or animate it into place cleanly!
 3. **EVERY BEAT LOOKS DISTINCT**: Each beat `0..{len(beats_brief)-1}` has its own `<div class="scene" id="scene-0">` ... `<div class="scene" id="scene-{len(beats_brief)-1}">` (`position: absolute; inset: 0;`). Only the active beat is visible (`opacity: 1; visibility: visible;`), entering with crisp kinetic energy (`easeOutCubic`/`easeOutBack`, `0.25s`) and continuous smooth motion throughout the beat!
-4. **FINAL CTA BEAT (`beatIdx === {len(beats_brief)-1}`)**: Include `@AGENTKYSTR`, a sleek subtle geometric brand mark (NEVER rotate > `±16deg` edge-on!), the discussion question from the final beat's spoken text, and a clear glowing follow pill (`{"FREE TOOL IN BIO · FOLLOW @AGENTKYSTR" if mode == "glossquote-bonus" else "FOLLOW @AGENTKYSTR · DAILY AI BRIEFINGS"}`).
+4. **FINAL CTA BEAT (`beatIdx === {len(beats_brief)-1}`)**: Include `@AGENTKYSTR`, a sleek subtle geometric brand mark (NEVER rotate > `±16deg` edge-on!), the discussion question from the final beat's spoken text, and a compact glowing HTML Flexbox follow pill (`max-width: 760px; font-size: 28px; padding: 14px 28px;`, concise label: `{"FREE TOOL IN BIO · @AGENTKYSTR" if mode == "glossquote-bonus" else "FOLLOW @AGENTKYSTR"}` — NEVER cram a 40+ char line that hits the 880px stage border!).
 5. **PHONE READABILITY, ZERO OVERLAP & CLEANLINESS**:
-   - **CRITICAL**: Build ALL buttons, pills, badges, UI rows, and CTA bars using **HTML/CSS Flexbox** (`display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; max-width: 100%;`) — NEVER fixed-width SVG `<rect>` + `<text>` for buttons/pills (which causes icon-text collision and right-edge overflow!).
+   - **CRITICAL**: Build ALL buttons, pills, badges, UI rows, and CTA bars using **HTML/CSS Flexbox** (`display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; max-width: 780px;`) — NEVER fixed-width SVG `<rect>` + `<text>` for buttons/pills (which causes icon-text collision and right-edge overflow!).
    - Every visible text label `>= 28px` (headlines `54–70px`, diagram labels `28–34px`). Zero microscopic `<22px` clutter!
-   - Keep everything comfortably centered/fitted inside `{stage_w}x{stage_h}px` with at least `16px` breathing room so nothing clips off edges.
+   - Keep EVERY element (including bordered pills and cards!) at least **`20px` inside** `{stage_w}x{stage_h}px` on all 4 sides so nothing ever crowds or clips `#creative-stage` edges.
    - ZERO CSS `@keyframes`, ZERO `requestAnimationFrame`, ZERO `Date.now()`.
    - Define `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` cleanly with ZERO runtime exceptions!
 
@@ -329,7 +329,7 @@ def smoke_test_v40_stage(html_path: Path, beat_starts: list[float], duration: fl
     """
     Automated Playwright Self-Check QA (runs BEFORE rendering a single video frame):
     Verifies zero JS errors, visible content on every beat, AND zero geometry defects:
-      1. Zero text/button clipping outside `#creative-stage`
+      1. Zero text/button/pill crowding or clipping within 14px of `#creative-stage` edges
       2. Zero SVG `<text>` overflowing its enclosing `<rect>` pill/box
       3. Zero SVG icon `<path>`/`<polyline>` colliding with sibling `<text>`
       4. Zero HTML button/pill horizontal overflow (`scrollWidth > clientWidth`)
@@ -367,6 +367,7 @@ def smoke_test_v40_stage(html_path: Path, beat_starts: list[float], duration: fl
                 const st = document.getElementById('creative-stage');
                 if (!st) return { vis: 0, issues: ['Missing #creative-stage'] };
                 const stR = st.getBoundingClientRect();
+                const PAD = 14;
                 const visScenes = Array.from(st.children).filter(el => {
                     const cs = getComputedStyle(el);
                     return cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.2;
@@ -385,30 +386,27 @@ def smoke_test_v40_stage(html_path: Path, beat_starts: list[float], duration: fl
                 };
 
                 for (const sc of visScenes) {
-                    // 1. Check SVG <text> clipping outside stage, overflowing its <rect>, or colliding with sibling icon <path>
+                    // 1. Check SVG <text> clipping/crowding stage edge, overflowing its <rect>, or colliding with sibling icon <path>
                     for (const tEl of sc.querySelectorAll('svg text')) {
                         if (!isVis(tEl)) continue;
                         const txt = (tEl.textContent || '').trim();
                         if (!txt) continue;
                         const tr = tEl.getBoundingClientRect();
                         if (tr.width < 2 || tr.height < 2) continue;
-                        if (tr.right > stR.right + 2 || tr.left < stR.left - 2 || tr.bottom > stR.bottom + 2 || tr.top < stR.top - 2) {
-                            issues.push(`Beat ${beatIdx}: SVG text "${txt.slice(0,36)}" clips outside #creative-stage!`);
+                        if (tr.right > stR.right - PAD || tr.left < stR.left + PAD || tr.bottom > stR.bottom - 8 || tr.top < stR.top + 8) {
+                            issues.push(`Beat ${beatIdx}: SVG text "${txt.slice(0,36)}" crowds/clips #creative-stage edge (keep >=16px margin)!`);
                         }
                         const parentG = tEl.parentElement;
                         if (parentG && parentG.tagName.toLowerCase() === 'g') {
-                            // Check against direct child <rect> pill container
                             const rects = Array.from(parentG.children).filter(c => c.tagName.toLowerCase() === 'rect' && isVis(c));
                             for (const rc of rects) {
                                 const rr = rc.getBoundingClientRect();
-                                // Only treat rect as pill/box if it vertically encloses this text
                                 if (rr.top <= tr.top + 8 && rr.bottom >= tr.bottom - 8 && rr.width > 40) {
-                                    if (tr.right > rr.right - 2 || tr.left < rr.left + 2) {
+                                    if (tr.right > rr.right - 6 || tr.left < rr.left + 6) {
                                         issues.push(`Beat ${beatIdx}: SVG text "${txt.slice(0,36)}" overflows its <rect> border (use HTML Flexbox pill instead)!`);
                                     }
                                 }
                             }
-                            // Check against sibling icon paths/polylines (arrows, checkmarks)
                             const icons = Array.from(parentG.children).filter(c =>
                                 ['path', 'polyline', 'polygon'].includes(c.tagName.toLowerCase()) && isVis(c)
                             );
@@ -424,20 +422,21 @@ def smoke_test_v40_stage(html_path: Path, beat_starts: list[float], duration: fl
                         }
                     }
 
-                    // 2. Check HTML text/pill elements for stage clipping or horizontal box overflow
+                    // 2. Check HTML text & bordered pill/button boxes for horizontal overflow or crowding stage edges
                     for (const hEl of sc.querySelectorAll('h1, h2, h3, button, a, div, span, p')) {
                         if (!isVis(hEl) || hEl.closest('svg')) continue;
                         const cs = getComputedStyle(hEl);
+                        const hr = hEl.getBoundingClientRect();
+                        if (hr.width < 4 || hr.height < 4) continue;
                         if (hEl.scrollWidth > hEl.clientWidth + 4 && cs.overflowX !== 'visible') {
                             const txt = (hEl.innerText || '').trim().replace(/\\s+/g, ' ');
                             if (txt) issues.push(`Beat ${beatIdx}: HTML element "${txt.slice(0,36)}" overflows its box horizontally!`);
                         }
-                        if (hEl.children.length === 0) {
-                            const txt = (hEl.innerText || '').trim();
-                            if (!txt) continue;
-                            const hr = hEl.getBoundingClientRect();
-                            if (hr.right > stR.right + 2 || hr.left < stR.left - 2 || hr.bottom > stR.bottom + 2 || hr.top < stR.top - 2) {
-                                issues.push(`Beat ${beatIdx}: HTML text "${txt.slice(0,36)}" clips outside #creative-stage!`);
+                        const hasBorder = parseFloat(cs.borderLeftWidth) >= 1 && parseFloat(cs.borderRightWidth) >= 1 && hr.height <= 120;
+                        if ((hEl.children.length === 0 || hasBorder) && (hEl.innerText || '').trim()) {
+                            const txt = (hEl.innerText || '').trim().replace(/\\s+/g, ' ');
+                            if (hr.right > stR.right - PAD || hr.left < stR.left + PAD || hr.bottom > stR.bottom - 8 || hr.top < stR.top + 8) {
+                                issues.push(`Beat ${beatIdx}: HTML pill/text "${txt.slice(0,36)}" crowds/clips #creative-stage edge (shrink font or shorten label)!`);
                             }
                         }
                     }
