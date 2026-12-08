@@ -189,7 +189,11 @@ Return STRICT JSON ONLY:
   "caption": "COMPLEMENTARY Instagram caption (120-180 words) that adds EXTRA analysis, builder action steps, and source link ({assets['url']}) NOT verbatim repeated from the slides. End with Save/Follow CTA + 5 niche hashtags."
 }}"""
 
-    raw = call_gpt62(prompt, max_tokens=2200)
+    raw = call_gpt62(
+        "You are the Lead Editorial Designer for @agentkystr. Return ONLY valid JSON.",
+        prompt,
+        expect_json=True,
+    )
     m = re.search(r"\{.*\}", raw, re.DOTALL)
     data = json.loads(m.group(0) if m else raw)
 
