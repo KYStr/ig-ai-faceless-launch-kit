@@ -53,64 +53,7 @@
       "caption": "The model is one node. The workflow is the app.\n\nDify gives you a visual canvas for building AI agent apps that can call tools and RAG pipelines that feed retrieved document passages to a model. The public repository includes a Docker quickstart and a LICENSE file to review before deployment. Source: github.com/langgenius/dify\n\nWhat would you build first: an agent that takes action or an assistant that answers from your docs?\n\n#Dify #AIAgents #RAG #LLMApps #VisualWorkflows"
     }
   },
-  "failed": {
-    "AI_030": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:21:03.441708Z"
-    },
-    "GQ_032": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:26:18.073230Z"
-    },
-    "GQ_036": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:35:12.391664Z"
-    },
-    "AI_036": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:35:43.510114Z"
-    },
-    "GQ_035": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:36:29.991506Z"
-    },
-    "AI_037": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:40:21.095940Z"
-    },
-    "AI_040": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:46:44.833080Z"
-    },
-    "GQ_043": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:53:51.539079Z"
-    },
-    "AI_043": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:54:54.196660Z"
-    },
-    "GQ_045": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T09:59:05.819122Z"
-    },
-    "AI_045": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T10:00:14.406991Z"
-    },
-    "AI_046": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T10:01:24.147089Z"
-    },
-    "GQ_048": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T10:05:57.781546Z"
-    },
-    "AI_049": {
-      "error": "Layout self-check failed:\n- Beat 0: HTML pill/text \"Latest result\" crowds/clips #creative-stage edge (shrink font or shorten label)!\n- Beat 1: HTML element \"Instructions Explain the result Comp\" overflows its box horizontally!\n- Beat 5: HTML element \"History\" overflows its box horizontally!\n- Beat 5: HTML element \"Tool output\" overflows its box horizontally!",
-      "at": "2026-12-08T10:12:27.553500Z"
-    }
-  },
+  "failed": {},
   "manifest_drive_id": "1TJYrnEhMuwCCSz9oY538q8EHoTenf46Q",
   "prepped": {
     "GQ_003": {
@@ -1178,6 +1121,188 @@
       "duration_s": 35.84,
       "prepped_at": "2026-12-08T10:11:47.416167Z",
       "caption": "Bookmark this before you write your first Structured Outputs schema 👇\n\n• Using raw JSON Schema? Set `additionalProperties: false` on every object, including nested objects.\n• Every field must be listed in `required`. If a value can be absent, allow `null` in its type instead of omitting the key.\n• Need the model to request an app action? Use function calling. Need structured data in the reply itself? Use a JSON Schema response format (`text.format` in the Responses API).\n\nSource: platform.openai.com\n\nIn your API, should `null` mean “unknown” or “not applicable”—or do you need to distinguish them?\n\n#StructuredOutputs #JSONSchema #OpenAIAPI #LLMEngineering #DevTools"
+    },
+    "GQ_035": {
+      "item_id": "GQ_035",
+      "line": "glossquote",
+      "slug": "rota",
+      "title": "Fair Shift & On-Call Rota Builder — Balance Team Schedules Locally",
+      "source_url": "https://rota.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_035_rota.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_035_rota.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.57,
+      "prepped_at": "2026-12-08T10:45:41.464982Z",
+      "caption": "Save this before setting up your next on-call cycle 👇\n\n• Pick your language before entering names or dates. Switching languages clears unsaved inputs.\n• Duplicate names are allowed and numbered. Agree on display names first so the team knows who’s who.\n• Clearing every weekday for a member means they’re unavailable all week, not available by default.\n• Keep each date range to 366 days or fewer. For a live rota, copy the finished assignments into your team’s handoff doc before leaving the page.\n\nSource: rota.glossquote.com\n\nWhat causes more handoff confusion on your team: swapped days or duplicate names?\n\n#OnCallScheduling #ShiftPlanning #RotaBuilder #TeamOperations #BrowserTools"
+    },
+    "GQ_032": {
+      "item_id": "GQ_032",
+      "line": "glossquote",
+      "slug": "recipe",
+      "title": "Recipe Scaler & Unit Converter — Scale Servings Without Math Errors",
+      "source_url": "https://recipe.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_032_recipe.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_032_recipe.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.83,
+      "prepped_at": "2026-12-08T10:46:13.167997Z",
+      "caption": "Bookmark these three checks for your next batch cook 👇\n\n• If a scaled baking recipe calls for part of an egg, beat a whole egg, weigh it without the shell, then portion out the fraction by weight.\n• For a bigger baked batch, consider two pans instead of one deeper pan. Keeping the batter depth similar makes the original bake time a better starting point.\n• Before shopping, tally ingredients across your dishes. Keep the recipe quantities exact, then round up only when buying whole packages.\n\nSource: recipe.glossquote.com\n\nWhich recipe never turns out quite right when you double it?\n\n#RecipeScaling #BatchCooking #MealPrepTips #BakingTips #KitchenMath"
+    },
+    "GQ_036": {
+      "item_id": "GQ_036",
+      "line": "glossquote",
+      "slug": "shopping-list",
+      "title": "Categorized Grocery List Builder — Fast Offline-Ready Shopping",
+      "source_url": "https://shopping-list.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_036_shopping-list.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_036_shopping-list.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.81,
+      "prepped_at": "2026-12-08T10:46:40.055206Z",
+      "caption": "Save this for the next time you shop for three recipes at once 👇\n\n• Standardize names first: “Red onion” and “red onion” stay separate. So do “scallion” and “green onion.”\n• Use g or kg for weight and ml or L for volume. Grams never convert to millilitres; “piece” and custom count labels stay separate.\n• Use “Save or load a project” to export before refreshing or switching languages if you want to edit the same plan later.\n• Want a test run before entering dinner? Start with “Load fictional example.”\n\nSource: shopping-list.glossquote.com\n\nWhich ingredient name would you standardize first: scallions or green onions?\n\n#GroceryPlanning #PantryInventory #MealPlanning #ShoppingList #BrowserTools"
+    },
+    "AI_030": {
+      "item_id": "AI_030",
+      "line": "ai-tools",
+      "slug": "mcp-servers",
+      "title": "Official MCP Servers: Plug GitHub, Postgres & Files Into Agents",
+      "source_url": "https://github.com/modelcontextprotocol/servers",
+      "mp4_filename": "AI_030_mcp-servers.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_030_mcp-servers.zip",
+      "drive_caption_id": "",
+      "duration_s": 33.74,
+      "prepped_at": "2026-12-08T10:48:52.724730Z",
+      "caption": "Save this before giving an MCP server access to real data 👇\n\n• Start with a sandbox account and the narrowest scope your provider supports: one repo, a read-only database role, or one test folder.\n• Run one allowed request and one deliberately out-of-scope request. Confirm the second is blocked by permissions, not just by the agent’s instructions.\n• Require approval before actions that change external state, like posting a comment or editing a record.\n• Record the server version and granted scopes so you can review what changed after an update.\n\nSource: github.com/modelcontextprotocol/servers\n\nWhich action would you never let an agent take without approval?\n\n#ModelContextProtocol #MCPServers #AIAgents #AgentEngineering #LeastPrivilege"
+    },
+    "AI_036": {
+      "item_id": "AI_036",
+      "line": "ai-tools",
+      "slug": "comfyui",
+      "title": "ComfyUI: Node-Based Visual Workflows for Local AI Image & Video",
+      "source_url": "https://github.com/comfyanonymous/ComfyUI",
+      "mp4_filename": "AI_036_comfyui.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_036_comfyui.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.54,
+      "prepped_at": "2026-12-08T10:49:56.402577Z",
+      "caption": "Save this before you download your first ComfyUI workflow 👇\n\n• Start with the official installation guide and pick the route for your OS and GPU.\n• Get one built-in example working before adding custom nodes. That gives you a baseline if an imported workflow breaks.\n• Treat custom nodes like code: check the repo and its dependencies before installing them.\n• Archive the workflow JSON with the exact model filenames so you can rebuild it after a move or reinstall.\n\nSource: github.com\n\nWhat trips you up more with shared workflows: missing models or missing nodes?\n\n#ComfyUI #LocalAI #AIVideo #NodeWorkflows #GenerativeAI"
+    },
+    "AI_037": {
+      "item_id": "AI_037",
+      "line": "ai-tools",
+      "slug": "transformers",
+      "title": "Hugging Face Transformers: One Library for 1M+ Open AI Models",
+      "source_url": "https://github.com/huggingface/transformers",
+      "mp4_filename": "AI_037_transformers.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_037_transformers.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.85,
+      "prepped_at": "2026-12-08T10:50:05.305386Z",
+      "caption": "Save this before you download your first checkpoint 👇\n\n• Start in a fresh virtual environment: `python -m pip install torch transformers`.\n• Read the model card first. Check the license, access requirements, and expected input format.\n• Pin both the package versions and the model’s commit SHA so you can reproduce the run later.\n• Keep three test inputs handy: one typical example, one messy real-world input, and one near your size limit.\nSource: github.com/huggingface/transformers\n\nWhat’s the one test input you’d use to rule out a checkpoint?\n\n#HuggingFace #Transformers #PyTorch #MLEngineering #AIPrototyping"
+    },
+    "AI_040": {
+      "item_id": "AI_040",
+      "line": "ai-tools",
+      "slug": "ffmpeg-automation",
+      "title": "FFmpeg: Automate Video Editing, Loudness & Subtitles at $0 Cost",
+      "source_url": "https://github.com/FFmpeg/FFmpeg",
+      "mp4_filename": "AI_040_ffmpeg-automation.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_040_ffmpeg-automation.zip",
+      "drive_caption_id": "",
+      "duration_s": 29.72,
+      "prepped_at": "2026-12-08T10:50:32.991330Z",
+      "caption": "Save this FFmpeg preflight checklist before your first batch run 👇\n\n• Run `ffmpeg -version` to confirm your shell can find FFmpeg.\n• Inspect an input with `ffprobe -v error -show_streams input.mp4` to spot extra audio tracks before export.\n• Add `-n` to refuse overwrites, and put test renders in a separate folder.\n• Check one export on your phone before queuing the rest: orientation, audio track, and text near the screen edges.\n\nSource: github.com/FFmpeg/FFmpeg\n\nWhat’s the one export check you refuse to skip?\n\n#FFmpeg #VideoEditing #PostProduction #CreatorTools #WorkflowAutomation"
+    },
+    "GQ_043": {
+      "item_id": "GQ_043",
+      "line": "glossquote",
+      "slug": "units",
+      "title": "Instant Engineering & Everyday Unit Converter — Zero Ads Local",
+      "source_url": "https://units.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_043_units.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_043_units.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.03,
+      "prepped_at": "2026-12-08T10:52:45.582848Z",
+      "caption": "Save this before you paste a number into a converter. 👇\n\n• Strip thousands separators: paste `1250.5`, not `1,250.5`. Scientific notation like `1.25e2` works, but expressions like `12/3` don’t.\n• Enter `0` when you mean zero. An empty field stays empty.\n• For a temperature change, use Δ°F = Δ°C × 9/5. Don’t add 32: that offset applies to a temperature reading, not a difference.\n• Round to the precision of your original measurement. Extra digits on screen don’t make the measurement more precise.\n\nSource: units.glossquote.com\n\nWhat’s the one unit conversion you still keep on a sticky note?\n\n#UnitConverter #EngineeringTools #MeasurementTips #BrowserTools #PracticalMath"
+    },
+    "AI_043": {
+      "item_id": "AI_043",
+      "line": "ai-tools",
+      "slug": "kokoro-tts",
+      "title": "Kokoro-82M: Ultra-Fast Natural Open-Weight Text-to-Speech Locally",
+      "source_url": "https://github.com/hexgrad/kokoro",
+      "mp4_filename": "AI_043_kokoro-tts.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_043_kokoro-tts.zip",
+      "drive_caption_id": "",
+      "duration_s": 29.35,
+      "prepped_at": "2026-12-08T10:53:58.074652Z",
+      "caption": "Save this for your first Kokoro WAV 👇\n\n• In a Python environment, run `pip install 'kokoro>=0.9.4' soundfile`. Keep the version spec quoted so your shell doesn’t treat `>` as redirection.\n• On Debian or Ubuntu, install the speech dependency with `sudo apt-get install espeak-ng`.\n• For the README’s American English example, use `KPipeline(lang_code='a')` with `voice='af_heart'`. Match the voice to the pipeline language when you switch.\n• The pipeline can yield multiple chunks. Loop over `(gs, ps, audio)` and save each one with `sf.write(f'{i}.wav', audio, 24000)`.\n\nSource: github.com/hexgrad/kokoro\n\nWhat would you put in a TTS stress test: names, acronyms, or dialogue?\n\n#KokoroTTS #TextToSpeech #LocalAI #PythonTools #OpenWeights"
+    },
+    "GQ_045": {
+      "item_id": "GQ_045",
+      "line": "glossquote",
+      "slug": "image-pdf-receipts",
+      "title": "Tax Season Receipt Bundler — Merge 20 Receipts Into 1 Local PDF",
+      "source_url": "https://image-pdf.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_045_image-pdf-receipts.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_045_image-pdf-receipts.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.63,
+      "prepped_at": "2026-12-08T10:54:05.477489Z",
+      "caption": "Save this for your pre-filing receipt check 👇\n\n• Check file sizes before selecting: 8 MiB max per image and 64 MiB total. The tool checks the whole selection before decoding.\n• Preview your longest receipt first. If the total or date looks tiny, retake the photo closer while keeping all four corners visible.\n• Download before closing the page or switching languages. Either action clears the page’s data.\n• Rename the downloaded file by year and category, then reopen it and spot-check the first and last pages before filing it away.\n\nSource: image-pdf.glossquote.com\n\nWhat’s the one kind of receipt you always end up hunting for at tax time?\n\n#TaxPrep #ReceiptOrganization #SmallBusinessBookkeeping #PaperlessWorkflow #BrowserTools"
+    },
+    "AI_045": {
+      "item_id": "AI_045",
+      "line": "ai-tools",
+      "slug": "flowise",
+      "title": "Flowise: Drag-and-Drop Visual Builder for Custom AI Chatflows",
+      "source_url": "https://github.com/FlowiseAI/Flowise",
+      "mp4_filename": "AI_045_flowise.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_045_flowise.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.5,
+      "prepped_at": "2026-12-08T10:54:24.788290Z",
+      "caption": "Save this five-input smoke test for your next visual AI prototype 👇\n\n• Write five test inputs before wiring anything: two routine requests, one vague request, one out-of-scope request, and one with a missing detail.\n• Define a pass for each input. For the missing-detail case, require a clarifying question instead of a guess.\n• Use dummy data, change one node at a time, and rerun the same five inputs so you can see which edit changed the result.\n• Evaluating Flowise for a new project? Read the README’s “Future of Flowise” link (#6727) before committing to a deployment.\n\nSource: github.com/FlowiseAI/Flowise\n\nWhat’s the one test you’d make a chatflow pass before anyone else uses it?\n\n#Flowise #Chatflow #VisualAI #LLMEvaluation #AIDevelopment"
+    },
+    "AI_046": {
+      "item_id": "AI_046",
+      "line": "ai-tools",
+      "slug": "activepieces",
+      "title": "Activepieces: Open-Source Zapier Alternative With AI-First Steps",
+      "source_url": "https://github.com/activepieces/activepieces",
+      "mp4_filename": "AI_046_activepieces.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_046_activepieces.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.4,
+      "prepped_at": "2026-12-08T10:56:28.593278Z",
+      "caption": "Save this pre-launch test checklist 👇\n\n• Build a test set with three cases: a clear request, a vague request, and two requests in one message.\n• Write the expected category for each case before you run the workflow. Add an ‘unclear’ category so ambiguity has somewhere to go.\n• Use synthetic messages for testing. Before going live, strip fields the model doesn’t need, such as phone numbers and order IDs.\n• Rerun the same cases after every prompt or model change and compare the results against your expected labels.\n\nSource: github.com/activepieces/activepieces\n\nWhat edge case would earn a permanent spot in your test set?\n\n#Activepieces #OpenSourceAutomation #WorkflowTesting #AIWorkflows #NoCodeAutomation"
+    },
+    "AI_049": {
+      "item_id": "AI_049",
+      "line": "ai-tools",
+      "slug": "context-engineering",
+      "title": "Context Engineering: Why System Architecture Beats Prompt Hacks",
+      "source_url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "mp4_filename": "AI_049_context-engineering.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_049_context-engineering.zip",
+      "drive_caption_id": "",
+      "duration_s": 32.07,
+      "prepped_at": "2026-12-08T10:57:26.911081Z",
+      "caption": "Save this for your next agent regression test 👇\n\n• Pick one recurring failure and record the expected outcome before changing anything.\n• Capture the exact input at the failing turn, with secrets redacted. The chat transcript alone won’t show you what the model received.\n• Replay with the same model, settings, and recorded tool outputs. Change one input-selection rule at a time.\n• Track task success and input tokens per turn. Keep the cheaper version only if it still passes your cases.\n\nSource: anthropic.com\n\nWhat failure would you turn into a permanent regression test?\n\n#ContextEngineering #AIAgents #LLMEvals #AIEngineering #AgentArchitecture"
+    },
+    "GQ_048": {
+      "item_id": "GQ_048",
+      "line": "glossquote",
+      "slug": "bilingual-subs-study",
+      "title": "Language Learning Dual Subtitles — Merge Two SRTs in 10 Seconds",
+      "source_url": "https://bilingual-subs.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_048_bilingual-subs-study.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_048_bilingual-subs-study.zip",
+      "drive_caption_id": "",
+      "duration_s": 31.08,
+      "prepped_at": "2026-12-08T10:58:34.253326Z",
+      "caption": "Save this before you prep subtitles for your next episode 👇\n\n• Match the episode cut first. A recap or longer intro can throw cue timing off even when both files name the same episode.\n• Open each SRT and check accented letters before importing. The tool accepts UTF-8 SRT only, up to 1,048,576 bytes and 3,000 cues per file.\n• Download before changing the site language. That switch leaves the page and discards unexported work.\n• If you’re studying one scene, trim copies of both SRTs to that scene without resetting their timestamps.\n\nSource: bilingual-subs.glossquote.com\n\nWhen you get stuck, do you replay the line or read ahead?\n\n#LanguageLearning #DualSubtitles #SRTSubtitles #ComprehensibleInput #StudyTools"
     }
   }
 }
