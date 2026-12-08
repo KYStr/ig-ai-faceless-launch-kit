@@ -54,49 +54,61 @@
     }
   },
   "failed": {
-    "AI_010": {
-      "error": "Layout self-check failed:\n- Beat 2: HTML element \"Playwright Get started\" overflows its box horizontally!",
-      "at": "2026-12-08T03:39:14.136574Z"
-    },
-    "GQ_014": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:10:39.175757Z"
-    },
-    "GQ_012": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:11:54.078020Z"
-    },
-    "GQ_013": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:12:00.320470Z"
-    },
-    "AI_013": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:12:27.869283Z"
-    },
-    "GQ_025": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:40:27.257023Z"
-    },
-    "GQ_027": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:57:13.194235Z"
-    },
-    "AI_027": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:57:33.319734Z"
-    },
-    "GQ_028": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:58:24.209640Z"
-    },
-    "AI_028": {
-      "error": "The read operation timed out",
-      "at": "2026-12-08T08:58:46.167086Z"
-    },
     "AI_030": {
-      "error": "HTTP Error 520: status code 520",
-      "at": "2026-12-08T09:01:52.039954Z"
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:21:03.441708Z"
+    },
+    "GQ_032": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:26:18.073230Z"
+    },
+    "GQ_036": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:35:12.391664Z"
+    },
+    "AI_036": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:35:43.510114Z"
+    },
+    "GQ_035": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:36:29.991506Z"
+    },
+    "AI_037": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:40:21.095940Z"
+    },
+    "AI_040": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:46:44.833080Z"
+    },
+    "GQ_043": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:53:51.539079Z"
+    },
+    "AI_043": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:54:54.196660Z"
+    },
+    "GQ_045": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T09:59:05.819122Z"
+    },
+    "AI_045": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T10:00:14.406991Z"
+    },
+    "AI_046": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T10:01:24.147089Z"
+    },
+    "GQ_048": {
+      "error": "The read operation timed out",
+      "at": "2026-12-08T10:05:57.781546Z"
+    },
+    "AI_049": {
+      "error": "Layout self-check failed:\n- Beat 0: HTML pill/text \"Latest result\" crowds/clips #creative-stage edge (shrink font or shorten label)!\n- Beat 1: HTML element \"Instructions Explain the result Comp\" overflows its box horizontally!\n- Beat 5: HTML element \"History\" overflows its box horizontally!\n- Beat 5: HTML element \"Tool output\" overflows its box horizontally!",
+      "at": "2026-12-08T10:12:27.553500Z"
     }
   },
   "manifest_drive_id": "1TJYrnEhMuwCCSz9oY538q8EHoTenf46Q",
@@ -685,6 +697,487 @@
       "duration_s": 32.81,
       "prepped_at": "2026-12-08T09:03:26.126871Z",
       "caption": "Save this before you send a poster to the print shop 👇\n\n• Use the original export, not a screenshot or a copy saved from a messaging app.\n• Ask for the finished trim size and bleed specs separately. Extend backgrounds into the bleed and keep key details inside the shop’s safe area.\n• Check cropping after you pick a frame size: a 3:2 image won’t fill an 18×24-inch frame without cropping or adding borders.\n• Before paying for a large run, print one detail crop at final scale on the intended stock and check it from the intended viewing distance.\n\nSource: printsize.glossquote.com\n\nWhen the frame and artwork don’t match, do you crop or add a border?\n\n#PosterPrinting #PrintDesign #Prepress #PrintProduction #LargeFormatPrinting"
+    },
+    "AI_010": {
+      "item_id": "AI_010",
+      "line": "ai-tools",
+      "slug": "playwright",
+      "title": "Playwright: Automate Any Browser Workflow With 20 Lines of Code",
+      "source_url": "https://playwright.dev/python/docs/intro",
+      "mp4_filename": "AI_010_playwright.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_010_playwright.zip",
+      "drive_caption_id": "",
+      "duration_s": 26.12,
+      "prepped_at": "2026-12-08T09:10:36.341385Z",
+      "caption": "Save this for your first Playwright test 👇\n\n• Install the Pytest plugin: `pip install pytest-playwright`\n• Download the browsers: `playwright install`\n• Put your test in `test_example.py` and give the function a `test_` prefix so Pytest can discover it.\n• Want to watch it run? Use `pytest test_example.py --headed`.\n\nSource: playwright.dev\n\nWhen a browser test fails, would you rather start with a screenshot or a trace?\n\n#Playwright #PythonTesting #Pytest #BrowserAutomation #EndToEndTesting"
+    },
+    "AI_013": {
+      "item_id": "AI_013",
+      "line": "ai-tools",
+      "slug": "autogen",
+      "title": "Microsoft AutoGen: Event-Driven Multi-Agent AI Framework",
+      "source_url": "https://github.com/microsoft/autogen",
+      "mp4_filename": "AI_013_autogen.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_013_autogen.zip",
+      "drive_caption_id": "",
+      "duration_s": 34.59,
+      "prepped_at": "2026-12-08T09:11:23.729753Z",
+      "caption": "Save this before you write your first agent event schema 👇\n\n• Give each event a stable ID, a schema version, and a correlation ID so you can trace one job across multiple handlers.\n• Replay the same event twice in tests. Confirm it can’t create two tickets or send two notifications.\n• Test what happens when a handler finishes its work but crashes before acknowledging the message.\n• Use synthetic payloads in trace fixtures, and keep secrets out of event bodies and logs.\n\nSource: github.com/microsoft/autogen\n\nWhat’s the first side effect you’d test for duplicate delivery?\n\n#MultiAgentSystems #EventDrivenArchitecture #MicrosoftAutoGen #AgentEngineering #SoftwareArchitecture"
+    },
+    "GQ_012": {
+      "item_id": "GQ_012",
+      "line": "glossquote",
+      "slug": "decide",
+      "title": "Weighted Decision Matrix — Rank Tough Choices Objectively",
+      "source_url": "https://decide.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_012_decide.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_012_decide.zip",
+      "drive_caption_id": "",
+      "duration_s": 31.2,
+      "prepped_at": "2026-12-08T09:11:27.636333Z",
+      "caption": "Save this before you compare your next two job offers 👇\n\n• Set your deal-breakers first. If an offer misses your salary floor, drop it before scoring so a perk can’t cancel it out.\n• Define the endpoints before filling a row: for schedule flexibility, 1 could mean fixed hours and 5 could mean you set your own start time.\n• For a close call, expand each weighted breakdown. Find the biggest difference between the leaders and verify the assumption behind it.\n• If a detail is unknown, ask the recruiter. Don’t hide missing evidence behind a default 3.\n\nSource: decide.glossquote.com\n\nWhat’s one deal-breaker no amount of upside could cancel out for you?\n\n#DecisionMatrix #JobOfferDecision #CareerPlanning #DecisionMaking"
+    },
+    "GQ_013": {
+      "item_id": "GQ_013",
+      "line": "glossquote",
+      "slug": "diff",
+      "title": "Private Text Diff Checker — Compare Two Drafts Without Cloud Leaks",
+      "source_url": "https://diff.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_013_diff.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_013_diff.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.98,
+      "prepped_at": "2026-12-08T09:14:03.896413Z",
+      "caption": "Save this checklist for the next diff that looks wrong 👇\n\n• Seeing a mystery blank line at the end? Check for a trailing newline. CRLF and CR are normalized to LF, but a final newline can still create an empty line.\n• Two lines look identical? Turn on visible whitespace in your editor. Spaces, tabs, and letter case all count.\n• A long draft won’t compare? Split both versions at the same section headings. Each version is capped at 128 KiB and 1,000 lines; oversized input isn’t silently truncated.\n• Sending the results for review? Use Download report. It includes every results page, but it’s a plain-text reading report, not a Git patch.\n\nSource: diff.glossquote.com\n\nWhich trips you up more: invisible tabs or an extra blank line?\n\n#TextDiff #BrowserTools #EditingWorkflow #WritingTools #PrivacyTools"
+    },
+    "GQ_014": {
+      "item_id": "GQ_014",
+      "line": "glossquote",
+      "slug": "duplicates",
+      "title": "Instant Duplicate Line Remover — Clean Lists Locally in 1 Click",
+      "source_url": "https://duplicates.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_014_duplicates.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_014_duplicates.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.68,
+      "prepped_at": "2026-12-08T09:14:42.715769Z",
+      "caption": "Save this before you audit a messy folder 👇\n\n• Split big folders into batches: up to 200 files per scan, 32 MiB per file, and 128 MiB total.\n• Include zero-byte files if you’re auditing empty placeholders. The scan doesn’t skip them.\n• When names repeat, use the report’s source indexes to tell entries apart. Indexes start at 0.\n• Finish picking your batch before scanning. Adding more files clears the previous analysis.\n\nSource: duplicates.glossquote.com\n\nFor identical copies, what makes one your keeper: its name or where it lives?\n\n#DuplicateFiles #FileOrganization #BrowserTools #DigitalDeclutter #LocalFirst"
+    },
+    "GQ_027": {
+      "item_id": "GQ_027",
+      "line": "glossquote",
+      "slug": "packing",
+      "title": "Smart Travel Packing List — Reusable Checklists Stored Locally",
+      "source_url": "https://packing.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_027_packing.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_027_packing.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.54,
+      "prepped_at": "2026-12-08T09:15:52.899732Z",
+      "caption": "Save this for your last sweep before checkout 👇\n\n• Start with “Load weekend example” and swap in the things you actually use. Add a “check the wall outlets” row if you’re always leaving a charger behind.\n• Switch to “Unpacked” for the final room sweep, then back to “All” if you need to check what you already ticked off.\n• Before importing an edited backup, check its size: the tool accepts JSON files up to 128 KiB.\n\nSource: packing.glossquote.com\n\nWhat belongs on a hotel checkout checklist that most people miss?\n\n#PackingList #CarryOnTravel #TravelChecklist #WeekendTravel #GlossQuote"
+    },
+    "GQ_025": {
+      "item_id": "GQ_025",
+      "line": "glossquote",
+      "slug": "media",
+      "title": "Local Media Metadata Inspector — Check Video & Image Specs Privately",
+      "source_url": "https://media.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_025_media.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_025_media.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.42,
+      "prepped_at": "2026-12-08T09:16:05.120706Z",
+      "caption": "Bookmark this for the next time a media file won’t open 👇\n\n• Test the workflow with the built-in demo WAV. It needs no link and won’t autoplay.\n• If a direct URL worked yesterday but fails today, check for expiry or a redirect. Copying a fresh link can help with expiry, but it won’t override CORS restrictions.\n• For an edit handoff, open the downloaded file in your editor before deleting the source. Check the duration and listen near the end.\n• Need a spec sheet? Write down resolution and frame rate for video, or sample rate and channel count for audio, from your editor’s media properties.\n\nSource: media.glossquote.com\n\nWhat’s burned you more often on a handoff: a frame-rate mismatch or the wrong audio channel layout?\n\n#MediaWorkflow #BrowserTools #VideoEditingTips #AudioWorkflow #LocalFirst"
+    },
+    "AI_027": {
+      "item_id": "AI_027",
+      "line": "ai-tools",
+      "slug": "mem0",
+      "title": "Mem0: Give Any AI Assistant Persistent Long-Term User Memory",
+      "source_url": "https://github.com/mem0ai/mem0",
+      "mp4_filename": "AI_027_mem0.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_027_mem0.zip",
+      "drive_caption_id": "",
+      "duration_s": 26.6,
+      "prepped_at": "2026-12-08T09:18:04.680230Z",
+      "caption": "Save this before you ship assistant memory 👇\n\n• Start your Python sandbox with `pip install mem0ai`. Use fictional profiles for your first tests.\n• Derive the memory user ID from the authenticated session. Test that a second account can’t retrieve the first account’s saved data.\n• Test a correction and a deletion in fresh chats. Check that the old preference stops showing up in retrieval results.\n• Keep secrets and sensitive details out of the test data, and check what your logs retain.\n\nSource: github.com/mem0ai/mem0\n\nWould you let users edit saved memories in chat, or give them a dedicated settings screen?\n\n#Mem0 #AIMemory #AIAssistants #AIEngineering #DeveloperTools"
+    },
+    "GQ_028": {
+      "item_id": "GQ_028",
+      "line": "glossquote",
+      "slug": "picklist",
+      "title": "Warehouse Picklist Generator — Batch Order Picking in Browser",
+      "source_url": "https://picklist.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_028_picklist.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_028_picklist.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.22,
+      "prepped_at": "2026-12-08T09:19:13.378573Z",
+      "caption": "Save this CSV preflight checklist before your next pick run 👇\n\n• Export one UTF-8 CSV. Make every header in the first row nonempty and unique.\n• Check the import limits: 1 MiB, 5,000 data records, and 30 columns per file.\n• Strip out unneeded address, payment, and contact columns before import.\n• Use “Load fake-data example” to give a new packer a practice run before using real orders.\n\nSource: picklist.glossquote.com\n\nWhat column do you always have to clean up in your order export?\n\n#WarehouseOps #OrderPicking #EcommerceFulfillment #PickAndPack #WarehouseWorkflow"
+    },
+    "GQ_031": {
+      "item_id": "GQ_031",
+      "line": "glossquote",
+      "slug": "reading",
+      "title": "Reading Time & Word Count Estimator — Pace Scripts Accurately",
+      "source_url": "https://reading.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_031_reading.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_031_reading.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.38,
+      "prepped_at": "2026-12-08T09:22:12.308365Z",
+      "caption": "Save this before your next recording session or reading sprint 👇\n\n• Block two seconds for the final visual before you budget the voiceover.\n• Record one take with your actual mic setup. Check where breath or emphasis changes the delivery.\n• Set a daily page cap if you want to limit the load on busy evenings.\n• Missed a reading day? Update pages completed and move the start date before recalculating. Holidays aren’t skipped automatically.\n\nSource: reading.glossquote.com\n\nWhen a take runs long, what do you cut first: the setup or the example?\n\n#ScriptEditing #ReelProduction #ReadingPlanner #BrowserTools #GlossQuote"
+    },
+    "AI_031": {
+      "item_id": "AI_031",
+      "line": "ai-tools",
+      "slug": "instructor",
+      "title": "Instructor: Force Every LLM Call to Return Validated JSON",
+      "source_url": "https://github.com/567-labs/instructor",
+      "mp4_filename": "AI_031_instructor.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_031_instructor.zip",
+      "drive_caption_id": "",
+      "duration_s": 26.9,
+      "prepped_at": "2026-12-08T09:23:11.963506Z",
+      "caption": "Save this for your first Instructor integration test 👇\n\n• Install it in your virtual environment: `python -m pip install instructor`.\n• If the next service expects a JSON string, serialize the returned Pydantic object with `result.model_dump_json()`.\n• Keep separate test fixtures for an omitted field and an explicit `null`; decide whether each should pass.\n• Test unknown keys explicitly. If your contract forbids them, set `ConfigDict(extra=\"forbid\")` on the response model.\nSource: github.com (567-labs/instructor)\n\nWould you reject an unexpected key in production or ignore it for forward compatibility?\n\n#InstructorAI #Pydantic #PythonDev #StructuredOutputs #LLMEngineering"
+    },
+    "AI_028": {
+      "item_id": "AI_028",
+      "line": "ai-tools",
+      "slug": "letta",
+      "title": "Letta (MemGPT): Agents That Manage Their Own Long-Term Memory",
+      "source_url": "https://github.com/letta-ai/letta",
+      "mp4_filename": "AI_028_letta.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_028_letta.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.9,
+      "prepped_at": "2026-12-08T09:23:36.906344Z",
+      "caption": "Bookmark this for the Letta terminal setup 👇\n\n• Install the current CLI: `npm install -g @letta-ai/letta-code`\n• Launch the interactive terminal UI: `letta`\n• Running local or self-hosted agents? Start the App Server with `letta server`.\n• Reading the code? Go to `letta-ai/letta-code`. The `archive` branch in `letta-ai/letta` holds the retired V1 API server.\n\nSource: github.com/letta-ai/letta\n\nWhat memory test would you run before putting a stateful agent into production?\n\n#Letta #MemGPT #AIAgents #AgentMemory #DevTools"
+    },
+    "AI_032": {
+      "item_id": "AI_032",
+      "line": "ai-tools",
+      "slug": "dspy",
+      "title": "DSPy: Optimize Prompts Programmatically Instead of Guesswork",
+      "source_url": "https://github.com/stanfordnlp/dspy",
+      "mp4_filename": "AI_032_dspy.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_032_dspy.zip",
+      "drive_caption_id": "",
+      "duration_s": 29.4,
+      "prepped_at": "2026-12-08T09:26:37.817402Z",
+      "caption": "Save this caption for your first DSPy run 👇\n\n• Install in a fresh virtual environment: `pip install dspy`.\n• Replace emails, account IDs, and order numbers with consistent placeholders before using real tickets.\n• Set a model-call budget before optimizing. Start with a small run to estimate cost and runtime.\n• Log the DSPy version, model ID, and optimizer settings so you can rerun the same setup later.\n\nSource: github.com/stanfordnlp/dspy\n\nWhat's one field you'd never send to a hosted model?\n\n#DSPy #PythonAI #LLMEvals #PromptOptimization #AIEngineering"
+    },
+    "GQ_033": {
+      "item_id": "GQ_033",
+      "line": "glossquote",
+      "slug": "restock",
+      "title": "Inventory Restock Calculator — Reorder Points Before Stockouts",
+      "source_url": "https://restock.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_033_restock.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_033_restock.zip",
+      "drive_caption_id": "",
+      "duration_s": 26.69,
+      "prepped_at": "2026-12-08T09:27:40.263492Z",
+      "caption": "Save this for your next stock count 👇\n\n• Pick a representative observation window. If a one-off promotion drove most of the usage, rerun the estimate with a typical period before ordering.\n• Count only what’s on hand. Track open purchase orders separately so you can check for duplicate orders before buying again.\n• Pick one unit per item. If you count individual labels and buy rolls of 500, enter quantities in labels and use 500 units per pack.\n• Need to share the order report? Select the report text manually and paste it into your purchasing notes. There’s no copy or download button.\n\nSource: restock.glossquote.com\n\nWhich item do you always end up ordering in a hurry?\n\n#InventoryPlanning #StockControl #SmallBusinessOps #InventoryManagement #GlossQuote"
+    },
+    "AI_033": {
+      "item_id": "AI_033",
+      "line": "ai-tools",
+      "slug": "qdrant",
+      "title": "Qdrant: High-Speed Rust Vector Search Engine for Production RAG",
+      "source_url": "https://github.com/qdrant/qdrant",
+      "mp4_filename": "AI_033_qdrant.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_033_qdrant.zip",
+      "drive_caption_id": "",
+      "duration_s": 25.89,
+      "prepped_at": "2026-12-08T09:27:50.750594Z",
+      "caption": "Save this before you tune your retrieval stack 👇\n\n• Build a small eval set with hard negatives: passages that sound right but don’t answer the question.\n• Pin your embedding model and record its exact version with each ingestion run.\n• Index payload fields you filter on frequently, then test both broad and narrow filters against realistic data.\n• Track Recall@k and p95 retrieval latency on the same query set so you can see what each tuning change costs.\n\nSource: github.com/qdrant/qdrant\n\nWhat’s one query you’d put in your eval set before shipping?\n\n#Qdrant #VectorSearch #RAGEngineering #RetrievalEval #AIInfrastructure"
+    },
+    "GQ_034": {
+      "item_id": "GQ_034",
+      "line": "glossquote",
+      "slug": "review",
+      "title": "Structured Code & Doc Review Checklist — Catch Bugs Before Shipping",
+      "source_url": "https://review.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_034_review.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_034_review.zip",
+      "drive_caption_id": "",
+      "duration_s": 31.38,
+      "prepped_at": "2026-12-08T09:29:57.782773Z",
+      "caption": "Save this for the review handoff, not just the review 👇\n\n• Pin the exact commit and browser version in each finding so the next reviewer tests the same build.\n• Start in a clean browser profile. Note whether a finding appears only with an extension or saved state enabled.\n• Give each finding one owner and one retest condition: what has to be true before you close it?\n• Don’t use search visibility as a release signal. A noindex directive is about indexing, not sign-off.\n\nSource: review.glossquote.com\n\nWhat’s the one detail you always want in a bug handoff?\n\n#CodeReview #DocsAsCode #SoftwareTesting #ReleaseEngineering #DeveloperTools"
+    },
+    "AI_034": {
+      "item_id": "AI_034",
+      "line": "ai-tools",
+      "slug": "chroma",
+      "title": "Chroma: The Easiest Local Vector Database to Prototype AI Memory",
+      "source_url": "https://github.com/chroma-core/chroma",
+      "mp4_filename": "AI_034_chroma.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_034_chroma.zip",
+      "drive_caption_id": "",
+      "duration_s": 25.59,
+      "prepped_at": "2026-12-08T09:30:36.840452Z",
+      "caption": "Save this caption for your first Chroma prototype 👇\n\n• Install: `pip install chromadb`.\n• In Python, run `import chromadb`, then `client = chromadb.PersistentClient(path=\"./chroma_data\")`.\n• Create or reopen a collection: `notes = client.get_or_create_collection(\"notes\")`.\n• Give each note a stable ID and use `upsert` when it changes so edits update the same record.\n\nSource: github.com/chroma-core/chroma\n\nWhat three test queries would you run before trusting your prototype?\n\n#ChromaDB #VectorDatabase #AIMemory #PythonDev #LocalAI"
+    },
+    "AI_035": {
+      "item_id": "AI_035",
+      "line": "ai-tools",
+      "slug": "supabase-pgvector",
+      "title": "Supabase pgvector: Store App Data & AI Embeddings in One Postgres",
+      "source_url": "https://github.com/supabase/supabase",
+      "mp4_filename": "AI_035_supabase-pgvector.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_035_supabase-pgvector.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.13,
+      "prepped_at": "2026-12-08T09:32:00.775971Z",
+      "caption": "Save this before you ship semantic search 👇\n\n• Match your `vector(n)` column to the embedding model’s output dimension.\n• Add a content hash so a typo fix re-embeds only the changed note, not the whole collection.\n• Build a small set of real queries with expected matches. Measure recall@k and p95 latency before and after adding an approximate index.\n• Test cross-project access as a restricted user. A project filter isn’t a substitute for row-level security.\n\nSource: github.com/supabase/supabase\npgvector setup guide: supabase.com/docs/guides/database/extensions/pgvector\n\nWhat’s one real query you’d put in your search regression suite?\n\n#Supabase #pgvector #PostgreSQL #SemanticSearch #AIEngineering"
+    },
+    "GQ_037": {
+      "item_id": "GQ_037",
+      "line": "glossquote",
+      "slug": "split",
+      "title": "Group Expense Splitter — Settle Trip Bills With Minimum Transfers",
+      "source_url": "https://split.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_037_split.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_037_split.zip",
+      "drive_caption_id": "",
+      "duration_s": 34.79,
+      "prepped_at": "2026-12-08T09:40:06.452175Z",
+      "caption": "Save this before you close out the trip budget 👇\n\n• Agree on one currency before entering totals. Include shared taxes and fees, and type plain numbers without commas or currency symbols.\n• Choose zero or two decimal places up front so everyone knows whether you're settling in whole units or down to cents.\n• After editing an entry or changing modes, calculate again before copying the result or downloading the TXT.\n• Export before switching languages: the switch clears your current entries.\n\nSource: split.glossquote.com\n\nWhat’s one trip expense you’d never put in the shared pot?\n\n#GroupTravel #TripBudget #TravelExpenses #GroupExpenses #BrowserTools"
+    },
+    "GQ_038": {
+      "item_id": "GQ_038",
+      "line": "glossquote",
+      "slug": "subscriptions",
+      "title": "Subscription Audit Tracker — Spot Hidden Recurring Costs Privately",
+      "source_url": "https://subscriptions.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_038_subscriptions.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_038_subscriptions.zip",
+      "drive_caption_id": "",
+      "duration_s": 33.85,
+      "prepped_at": "2026-12-08T09:40:22.740648Z",
+      "caption": "Save this for your next subscription cleanout 👇\n\n• Scan 12 months of statements and app-store receipts for renewals a one-month sweep would miss.\n• Match receipts to statement charges before logging them so you don’t count the same payment twice.\n• Audit one currency at a time. The currency label doesn’t convert amounts.\n• Copy or download your report before refreshing, switching languages, or closing the tab.\n\nSource: subscriptions.glossquote.com\n\nWhere do surprise renewals usually hide for you: app stores, card statements, or email?\n\n#SubscriptionAudit #RecurringExpenses #PersonalBudgeting #PrivacyTools #GlossQuote"
+    },
+    "AI_038": {
+      "item_id": "AI_038",
+      "line": "ai-tools",
+      "slug": "uv-python",
+      "title": "uv: 100x Faster Python Package Manager Built in Rust by Astral",
+      "source_url": "https://github.com/astral-sh/uv",
+      "mp4_filename": "AI_038_uv-python.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_038_uv-python.zip",
+      "drive_caption_id": "",
+      "duration_s": 33.45,
+      "prepped_at": "2026-12-08T09:41:26.025408Z",
+      "caption": "Save this for your first uv project setup 👇\n\n• Pin your project’s Python version: `uv python pin 3.12` (swap in the version your team uses).\n• Commit `pyproject.toml` and `uv.lock` together. In CI, run `uv sync --locked` to fail if the lockfile needs updating.\n• Try a CLI without adding it as a project dependency: `uvx ruff check .`\nSource: github.com — https://github.com/astral-sh/uv\n\nWhat’s the one Python packaging command you’d put in every team README?\n\n#PythonPackaging #AstralUV #PythonTools #DevTooling #ContinuousIntegration"
+    },
+    "AI_039": {
+      "item_id": "AI_039",
+      "line": "ai-tools",
+      "slug": "marimo",
+      "title": "Marimo: Reactive Python Notebooks That Never Get Out of Sync",
+      "source_url": "https://github.com/marimo-team/marimo",
+      "mp4_filename": "AI_039_marimo.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_039_marimo.zip",
+      "drive_caption_id": "",
+      "duration_s": 29.9,
+      "prepped_at": "2026-12-08T09:43:59.614897Z",
+      "caption": "Save this for your first Marimo notebook 👇\n\n• In a virtual environment, install it with `python -m pip install marimo`.\n• Start a scratch notebook with `marimo edit demo.py`.\n• Commit `demo.py` to Git and review changes as a Python diff.\n• Want a clean view without the editor? Run `marimo run demo.py` to open it as an app.\n\nSource: github.com/marimo-team/marimo\n\nWhat would you rather hand a teammate: an editable notebook or an app view?\n\n#Marimo #PythonNotebooks #PythonDev #DataScienceTools #DeveloperTools"
+    },
+    "GQ_039": {
+      "item_id": "GQ_039",
+      "line": "glossquote",
+      "slug": "subtitles",
+      "title": "Local SRT Subtitle Cleaner & Shifter — Fix Out-of-Sync Captions",
+      "source_url": "https://subtitles.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_039_subtitles.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_039_subtitles.zip",
+      "drive_caption_id": "",
+      "duration_s": 31.37,
+      "prepped_at": "2026-12-08T09:44:49.058040Z",
+      "caption": "Save this SRT preflight checklist for your next export 👇\n\n• Keep an untouched copy of the original so you can compare or roll back.\n• Type decimal offsets with ASCII digits and a dot, like `0.375`. The field accepts up to three decimal places and tops out at 3,600 seconds.\n• If a paste is rejected, check the documented SRT subset and both limits: 2,000 cues and 1,048,576 raw UTF-8 bytes.\n• Save any draft you need before switching the page language or leaving. Either action clears it.\n\nSource: subtitles.glossquote.com\n\nWhat’s the one subtitle export setting you always double-check?\n\n#SRTSubtitles #SubtitleEditing #VideoEditingTools #CaptionWorkflow #GlossQuote"
+    },
+    "GQ_040": {
+      "item_id": "GQ_040",
+      "line": "glossquote",
+      "slug": "templates",
+      "title": "Reusable Email & Prompt Templates — Fill Variables Locally Fast",
+      "source_url": "https://templates.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_040_templates.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_040_templates.zip",
+      "drive_caption_id": "",
+      "duration_s": 26.39,
+      "prepped_at": "2026-12-08T09:45:09.503157Z",
+      "caption": "Save this before your first real batch 👇\n\n• Test with the synthetic example first. Loading it replaces both your current list and your template.\n• Export as UTF-8 CSV. Give every column a unique, nonempty header. Limits: 1 MiB, 1,000 rows, and 30 columns.\n• Test a missing first name before a full run. A missing value blocks the batch by default. If you allow blanks, empty cells insert nothing, but spaces are preserved.\n• Need a fallback greeting? Split named and unnamed rows into separate batches. The template doesn’t support if/else rules.\n\nSource: templates.glossquote.com\n\nWhich field in your spreadsheet is most likely to be missing?\n\n#EmailTemplates #PromptTemplates #CSVWorkflow #BrowserTools #GlossQuote"
+    },
+    "GQ_041": {
+      "item_id": "GQ_041",
+      "line": "glossquote",
+      "slug": "text",
+      "title": "All-in-One Local Text Transformer — Case, Trim, Regex in Browser",
+      "source_url": "https://text.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_041_text.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_041_text.zip",
+      "drive_caption_id": "",
+      "duration_s": 26.16,
+      "prepped_at": "2026-12-08T09:48:20.949064Z",
+      "caption": "Save this before your next bulk paste 👇\n\n• Split large inputs before pasting: each chunk must be at most 200,000 UTF-16 code units AND 256 KiB in UTF-8, measured before line endings are normalized.\n• Switching languages opens a new page and carries over neither your source nor your result. Save anything you need first.\n• Checking a character limit? The counter measures Unicode code points. One visible emoji can count as several, so check what your destination counts.\n• If a line still looks indented after trimming, check for fullwidth spaces. They’re preserved.\n\nSource: text.glossquote.com\n\nWhich invisible character has wasted the most of your time?\n\n#GlossQuote #TextCleanup #BrowserTools #Unicode #DataHygiene"
+    },
+    "AI_041": {
+      "item_id": "AI_041",
+      "line": "ai-tools",
+      "slug": "yt-dlp",
+      "title": "yt-dlp: Open-Source Media & Subtitle Extractor for Research Pipelines",
+      "source_url": "https://github.com/yt-dlp/yt-dlp",
+      "mp4_filename": "AI_041_yt-dlp.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_041_yt-dlp.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.67,
+      "prepped_at": "2026-12-08T09:49:28.774913Z",
+      "caption": "Save this setup checklist before your first research batch 👇\n\n• Using Python? Install or update with `python -m pip install -U yt-dlp`.\n• Check track availability first: `yt-dlp --list-subs \"URL\"`. Note whether your language is listed as a subtitle or an automatic caption.\n• Log the source URL, access date, subtitle language, and yt-dlp version so someone else can audit your batch.\n• Check permissions before collecting or sharing media or captions.\n\nSource: github.com/yt-dlp/yt-dlp\n\nWould you exclude auto-generated captions from a research dataset or keep them with a provenance label?\n\n#ytDlp #ResearchWorkflow #DigitalResearch #OpenSource #MediaArchiving"
+    },
+    "GQ_042": {
+      "item_id": "GQ_042",
+      "line": "glossquote",
+      "slug": "tiles",
+      "title": "Room Tile & Flooring Area Calculator — Exact Box Count + Waste",
+      "source_url": "https://tiles.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_042_tiles.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_042_tiles.zip",
+      "drive_caption_id": "",
+      "duration_s": 32.23,
+      "prepped_at": "2026-12-08T09:50:23.166270Z",
+      "caption": "Save this for your next trip to the tile aisle 👇\n\n• Measure to the finished boundaries, not from a listing or old floor plan. If a room is out of square, note that on your sketch.\n• Photograph the carton label in-store. Check the exact SKU, tile dimensions, and pieces per box before comparing options.\n• Write down dimensions before switching languages or closing the tab. Drafts aren’t saved, and switching languages asks you to clear your work.\n• Ask about same-lot availability and whether unopened cartons are returnable before you pay.\n\nSource: tiles.glossquote.com\n\nWhat’s the one dimension you’d recheck before placing the order?\n\n#TilePlanning #FlooringProject #DIYRenovation #TileCalculator #HomeImprovement"
+    },
+    "AI_042": {
+      "item_id": "AI_042",
+      "line": "ai-tools",
+      "slug": "whisperx",
+      "title": "WhisperX: Word-Level Timestamps & Speaker Diarization Locally",
+      "source_url": "https://github.com/m-bain/whisperX",
+      "mp4_filename": "AI_042_whisperx.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_042_whisperx.zip",
+      "drive_caption_id": "",
+      "duration_s": 31.65,
+      "prepped_at": "2026-12-08T09:51:04.814012Z",
+      "caption": "Save this before your first WhisperX run 👇\n\n• Start in a fresh Python environment: `pip install whisperx`.\n• For diarization setup, accept the applicable model terms on Hugging Face and use a read token. Keep that token out of shared scripts and screenshots.\n• Test a short clip with interruptions and crosstalk before committing to a long recording. Review those passages first.\n• Save the raw output separately from your edited transcript so you can recover the original timing after copy edits.\n\nSource: github.com — https://github.com/m-bain/whisperX\n\nWhat’s in your worst-case audio test clip: crosstalk, room echo, or background music?\n\n#WhisperX #AudioEditing #SpeechToText #PodcastProduction #OpenSourceAI"
+    },
+    "GQ_044": {
+      "item_id": "GQ_044",
+      "line": "glossquote",
+      "slug": "urls",
+      "title": "Bulk URL Cleaner & UTM Stripper — Sanitize Links Privately",
+      "source_url": "https://urls.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_044_urls.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_044_urls.zip",
+      "drive_caption_id": "",
+      "duration_s": 27.8,
+      "prepped_at": "2026-12-08T09:55:19.645136Z",
+      "caption": "Save this for the next time a link looks like it needs a trim 👇\n\n• Keep sign-in, password-reset, and invite links out of cleanup tools. They can contain access tokens.\n• Leave encoding alone unless you mean to change a value. Edited rows use `+` for spaces; unchanged segments keep their original spelling and order.\n• Comparing the TXT export with another file? The download adds exactly one final newline.\n• Don’t treat a shorter URL as a safer one. Removing tracking tags doesn’t verify the destination.\n\nSource: urls.glossquote.com\n\nWhat’s one URL parameter you’ve learned not to delete?\n\n#URLCleaner #UTMParameters #PrivacyTools #BrowserUtilities #GlossQuote"
+    },
+    "AI_044": {
+      "item_id": "AI_044",
+      "line": "ai-tools",
+      "slug": "lmstudio-mlx",
+      "title": "MLX-LM: Run Fast Quantized LLMs Natively on Apple Silicon Macs",
+      "source_url": "https://github.com/ml-explore/mlx-lm",
+      "mp4_filename": "AI_044_lmstudio-mlx.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_044_lmstudio-mlx.zip",
+      "drive_caption_id": "",
+      "duration_s": 31.74,
+      "prepped_at": "2026-12-08T09:56:08.528637Z",
+      "caption": "Save this for your first MLX-LM run 👇\n\n• In a fresh Python environment, install it with `pip install mlx-lm`.\n• Try a one-shot prompt: `mlx_lm.generate --prompt \"Give me three names for a lunar café.\"`\n• Want to try a different MLX-compatible model? Add `--model mlx-community/Mistral-7B-Instruct-v0.3-4bit`. Keep your Mac online for the first download if the model isn’t cached.\n• Run `mlx_lm.generate -h` to see the available sampling options before comparing outputs.\n\nSource: github.com/ml-explore/mlx-lm\n\nWhat one prompt would you use to compare two models on your Mac?\n\n#MLXLM #AppleSilicon #LocalLLM #OnDeviceAI #PythonTools"
+    },
+    "GQ_046": {
+      "item_id": "GQ_046",
+      "line": "glossquote",
+      "slug": "reconcile-invoices",
+      "title": "Invoice vs Bank CSV Audit — Catch Missing Payments Locally",
+      "source_url": "https://reconcile.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_046_reconcile-invoices.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_046_reconcile-invoices.zip",
+      "drive_caption_id": "",
+      "duration_s": 30.69,
+      "prepped_at": "2026-12-08T10:00:16.803277Z",
+      "caption": "Save this preflight checklist for your next month-end close 👇\n\n• Export both files for the same date range and currency. Check which bank date your export uses: transaction date or posting date.\n• Import reference columns as text before editing a CSV in a spreadsheet, so leading zeros don’t disappear. Check for duplicate references before comparing.\n• Export UTF-8, comma-separated CSVs with a single header row. Per file: 1 MiB, 5,000 data rows, and 30 columns max.\n• If you download results, manage those files separately. Clearing or leaving the page releases page references and download links; it doesn’t delete downloads or guarantee secure memory erasure.\n\nSource: reconcile.glossquote.com\n\nWhat trips up your close more often: posting dates, split payments, or inconsistent references?\n\n#BankReconciliation #InvoiceTracking #BookkeepingTips #MonthEndClose #CSVTools"
+    },
+    "AI_047": {
+      "item_id": "AI_047",
+      "line": "ai-tools",
+      "slug": "stagehand",
+      "title": "Stagehand: Reliable AI Browser Automation Combining Code + Agents",
+      "source_url": "https://github.com/browserbase/stagehand",
+      "mp4_filename": "AI_047_stagehand.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_047_stagehand.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.6,
+      "prepped_at": "2026-12-08T10:05:03.739905Z",
+      "caption": "Save this before you reuse a browser session across runs 👇\n\n• Give the workflow its own browser profile instead of pointing it at your everyday Chrome profile.\n• The README example uses `./browser-data` as its `userDataDir` so cookies persist. Add that directory to `.gitignore` and keep it out of shared artifacts.\n• Test with an expired session, too. If the workflow lands on a sign-in page instead of the expected screen, stop and report it before processing anything.\n\nSource: github.com/browserbase/stagehand\n\nWhat should trigger a manual sign-in in your workflow?\n\n#Stagehand #BrowserAutomation #BrowserAgents #TypeScript"
+    },
+    "AI_048": {
+      "item_id": "AI_048",
+      "line": "ai-tools",
+      "slug": "e2b-sandbox",
+      "title": "E2B: Secure Cloud Sandboxes for AI Agents Running Untrusted Code",
+      "source_url": "https://github.com/e2b-dev/E2B",
+      "mp4_filename": "AI_048_e2b-sandbox.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_048_e2b-sandbox.zip",
+      "drive_caption_id": "",
+      "duration_s": 28.64,
+      "prepped_at": "2026-12-08T10:05:52.694429Z",
+      "caption": "Save this checklist before giving an agent a code runner 👇\n\n• Set a per-run deadline and an output-size cap before wiring up retries.\n• Decide up front whether the task needs network access. If not, disable it where your setup supports it.\n• Put sandbox cleanup in a finally block so a failed run doesn't skip it.\n• Log run ID, duration, and exit status by default. Keep raw inputs and stdout out of routine logs.\n\nSource: github.com/e2b-dev/E2B\n\nWhich would you cap first: runtime, retries, or output size?\n\n#E2B #AIAgents #Sandboxing #AISecurity #DevTools"
+    },
+    "GQ_047": {
+      "item_id": "GQ_047",
+      "line": "glossquote",
+      "slug": "redact-ids",
+      "title": "Blur Passport & Bank Details Before Emailing — 100% Browser RAM",
+      "source_url": "https://redact.glossquote.com/en/index.html",
+      "mp4_filename": "GQ_047_redact-ids.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_047_redact-ids.zip",
+      "drive_caption_id": "",
+      "duration_s": 30.24,
+      "prepped_at": "2026-12-08T10:07:14.853459Z",
+      "caption": "Save this pre-send checklist for sensitive emails 👇\n\n• Start a fresh thread if the old one quotes IDs or account details.\n• Check the subject line and attachment filenames separately. Both can reveal information your message body doesn’t.\n• If the recipient needs the full number, use their verified secure portal instead of ordinary email.\n• Double-check the recipient address and CC list, especially after autocomplete kicks in.\n\nSource: redact.glossquote.com\n\nWhat’s easier to miss: an old quoted reply or a revealing filename?\n\n#EmailPrivacy #DataRedaction #DigitalPrivacy #BrowserTools #GlossQuote"
+    },
+    "GQ_049": {
+      "item_id": "GQ_049",
+      "line": "glossquote",
+      "slug": "glossquote-privacy-suite",
+      "title": "Why Free Online File Converters Are a Privacy Trap — GlossQuote Suite",
+      "source_url": "https://glossquote.com/en/index.html",
+      "mp4_filename": "GQ_049_glossquote-privacy-suite.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_049_glossquote-privacy-suite.zip",
+      "drive_caption_id": "",
+      "duration_s": 24.3,
+      "prepped_at": "2026-12-08T10:10:04.669658Z",
+      "caption": "Save this checklist for the next time you send someone a receipt PDF 👇\n\n• Start with the clearest shot of each receipt. Crop out unrelated paperwork, but keep the merchant, date, and total visible.\n• Cap each batch at 20 images. For a larger stack, split it by month or expense category.\n• Before sharing, open the finished PDF and zoom in on the faintest receipt. If the total is hard to read, retake that photo.\n• Give the file a searchable name, like 2026-12-travel-receipts.pdf. Leave account numbers and other sensitive details out of filenames.\n\nSource: glossquote.com\n\nWhat takes you longer at expense time: finding the receipts or figuring out what each one was for?\n\n#GlossQuote #ReceiptWorkflow #ExpenseTracking #PDFTips #DigitalPrivacy"
+    },
+    "GQ_050": {
+      "item_id": "GQ_050",
+      "line": "glossquote",
+      "slug": "glossquote-45-tools",
+      "title": "45+ Free Zero-Upload Browser Tools Replacing Paid Subscriptions",
+      "source_url": "https://glossquote.com/en/index.html",
+      "mp4_filename": "GQ_050_glossquote-45-tools.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/GQ_050_glossquote-45-tools.zip",
+      "drive_caption_id": "",
+      "duration_s": 32.56,
+      "prepped_at": "2026-12-08T10:10:35.726916Z",
+      "caption": "Save this browser-tool checklist before your next cleanup 👇\n\n• Bookmarks: Keep your original export. The organizer removes exact URL duplicates, but different query strings stay separate.\n• ZIPs for email: Set the bundle limit below your mail provider’s attachment cap. Email encoding adds size.\n• Translation files: Check JSON for missing keys, type changes and placeholder mismatches before release. Give the translated wording a human review.\n• Bilingual subtitles: Start with two existing SRT tracks and review ambiguous timing matches. The tool doesn’t translate either track.\n\nSource: glossquote.com\n\nWhat’s one repetitive task you’d like to handle in a browser tab?\n\n#BrowserTools #LocalFirst #DigitalPrivacy #WorkflowTips #FreeSoftware"
+    },
+    "AI_050": {
+      "item_id": "AI_050",
+      "line": "ai-tools",
+      "slug": "structured-outputs",
+      "title": "Structured Outputs: Stop Parsing Broken LLM JSON Forever",
+      "source_url": "https://platform.openai.com/docs/guides/structured-outputs",
+      "mp4_filename": "AI_050_structured-outputs.mp4",
+      "drive_zip_id": "gh-release:vault-render-queue/AI_050_structured-outputs.zip",
+      "drive_caption_id": "",
+      "duration_s": 35.84,
+      "prepped_at": "2026-12-08T10:11:47.416167Z",
+      "caption": "Bookmark this before you write your first Structured Outputs schema 👇\n\n• Using raw JSON Schema? Set `additionalProperties: false` on every object, including nested objects.\n• Every field must be listed in `required`. If a value can be absent, allow `null` in its type instead of omitting the key.\n• Need the model to request an app action? Use function calling. Need structured data in the reply itself? Use a JSON Schema response format (`text.format` in the Responses API).\n\nSource: platform.openai.com\n\nIn your API, should `null` mean “unknown” or “not applicable”—or do you need to distinguish them?\n\n#StructuredOutputs #JSONSchema #OpenAIAPI #LLMEngineering #DevTools"
     }
   }
 }
