@@ -1,4 +1,8 @@
 {
   "published": {},
-  "pending": {}
+  "pending": {
+    "GQ01": {
+      "reserved_at": "2026-12-07T22:11:35.887784-05:00"
+    }
+  }
 }
