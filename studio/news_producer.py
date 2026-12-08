@@ -402,7 +402,7 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
         f"ARTICLE EXCERPT:\n{assets['article_excerpt'][:1500]}"
     )
 
-    sb = generate_v40_storyboard(title, url, mode="news-reel", extra_context=extra_ctx)
+    sb = generate_v40_storyboard(title, url, assets["domain"], "news-reel", extra_ctx)
     (work_dir / "storyboard_v40.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # Also generate 1 subtle atmospheric L2 backdrop for non-photo beats (keep real photo primary!)
