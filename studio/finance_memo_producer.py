@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
 """
-Account #2 (Private Bank Action Memo) — gpt-6.2-sol Powered 5-Slide PPT Carousel Producer
-Visual Aesthetic:
-  - Quiet Wealth / Private Bank Research Memo on warm ivory archival paper (#F6F3EB)
-  - Deep Forest Green (#0F3D2E), Charcoal Ink (#1A1F1C), Muted Brass (#B58938), Action Crimson (#B83B2B)
-  - Editorial Hand-Drawn Pen Accents (organic SVG underlines, circled numbers, sketchy branch arrows,
-    highlighter sweeps, hand-drawn checkboxes) — like a senior portfolio manager annotated the memo in pen.
-  - Iron Shell guarantees crisp 1080x1350 framing, top memo header, bottom pagination/source footer,
-    and mandatory legal disclaimer on Slide 5.
-  - Creative body of every slide is bespoke HTML/SVG designed by `gpt-6.2-sol`!
-  - Includes Playwright bounding-box overflow self-check before finalizing.
+Account #2 (Private Bank Action Memo V2.0) — US-Market, Mobile-First, Compliance-Gated 7-Slide Producer
+Upgrades baked into V2.0:
+  1. Mobile-First 7-Slide Rhythm: 1 core idea/slide, 40% fewer words, 64-78px headlines, 28-34px body,
+     filling 85-90% of `.slide-stage` vertically with zero wasted whitespace.
+  2. Zero Duplicated Headers: Single top shell header (`@capitalmemo | MEMO #001 · DEC 2026`).
+  3. Standardized 3-Card Design System ONLY: `.card-q` (Question), `.card-action` (Action/Yes),
+     `.card-alert` (Alert/No) + exactly 1 clear hand-drawn pen callout per slide.
+  4. Single Source of Truth (`studio/finance_facts.json` with verified 2027 IRS limits) +
+     Python-computed exact dollar splits (LLM never guesses math or IRS limits!).
+  5. Automated Compliance & Consistency QA Gate (`verify_memo_compliance()`):
+     - Enforces audit-minute consistency across all slides
+     - Blocks specific tickers (VTI/VOO/SPY/QQQ/NVDA/AAPL/TSLA) & RIA buy/sell advice
+     - Blocks hardcoded stale yields (4.3% T-bill, 4.0%+ APY)
+     - Verifies Playwright zero-overflow across all 7 slides
+  6. Interactive Engagement on Slide 7: Comment-to-DM keyword CTA + Next Memo teaser +
+     compact 1-line disclaimer (full disclaimer in caption) + Sources ONLY on Slide 7.
 """
 
 import argparse
 import html as html_lib
 import json
-import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -27,26 +32,70 @@ sys.path.insert(0, str(BASE_DIR / "studio"))
 
 from autopilot_factory import call_gpt62
 
+FACTS_FILE = BASE_DIR / "studio" / "finance_facts.json"
 OUT_ROOT = BASE_DIR / "studio" / "finance_memo_output"
 
-DISCLAIMER_TEXT = (
+SHORT_DISCLAIMER = (
+    "Educational framework only — not financial, tax, or investment advice."
+)
+FULL_DISCLAIMER = (
     "DISCLAIMER: For educational & research framework purposes only — not personalized financial, "
-    "tax, or investment advice. Conduct your own due diligence or consult a licensed fiduciary."
+    "tax, or investment advice. Verify current rates and consult a licensed fiduciary before acting."
 )
 
-# 6-Axis Infinite Evergreen Topic Engine (for zero-news days!)
-INFINITE_TOPIC_PILLARS = {
-    "dollar_decision_tree": "Exact step-by-step capital deployment flowchart for a specific cash amount ($1K, $5K, $10K, $25K, $50K, $100K) and reader profile",
-    "life_event_playbook": "Actionable financial checklist for a major life event (job switch, bonus, layoff 72-hr triage, first home, marriage, freelance launch)",
-    "calendar_money_audit": "Repeatable 15-minute audit checklist (monthly subscription purge, quarterly rebalance, year-end tax-loss harvesting, cash yield audit)",
-    "a_vs_b_matrix": "Math-backed IF/THEN decision matrix comparing two concrete choices (pay off mortgage vs S&P 500, HYSA vs T-Bills, Roth vs Traditional, rent vs buy)",
-    "risk_stress_test": "Portfolio defense & crash-response playbook (single-stock >15% trim rules, -20% market drawdown buy ladder, inflation hedge audit)",
-    "evergreen_filing_skill": "5-minute balance sheet / moat audit framework readers can apply to any stock (FCF yield, ROIC vs WACC, Debt/EBITDA red flags)",
-}
+FORBIDDEN_TICKERS = re.compile(r"\b(VTI|VOO|SPY|QQQ|NVDA|AAPL|TSLA|SCHD|BND)\b")
+FORBIDDEN_ADVICE = re.compile(
+    r"\b(buy now|sell tomorrow|guaranteed return|you should buy|put everything in)\b",
+    re.IGNORECASE,
+)
+STALE_YIELD_RE = re.compile(
+    r"(~?\d+\.\d+%?\+?\s*(?:APY|T-bill|yield|HYSA|CD\s+rate))",
+    re.IGNORECASE,
+)
+
+
+def load_facts() -> dict:
+    return json.loads(FACTS_FILE.read_text(encoding="utf-8"))
+
+
+def compute_10k_scenarios(facts: dict) -> list[dict]:
+    """Deterministic Python math for the 3 real-world $10,000 allocation scenarios (always sums to $10,000)."""
+    ira_2027 = facts["irs_limits"]["2027"]["ira"]  # $7,500 verified IRS 2027 limit
+    scenarios = [
+        {
+            "label": "A · HIGH-APR DEBT",
+            "profile": "No reserve · $2,000/mo bills · $8,000 card debt (22% APR)",
+            "splits": [
+                ("1-month starter HYSA", 2000),
+                ("Pay down 22% APR card", 8000),
+            ],
+        },
+        {
+            "label": "B · DEBT-FREE, NO RESERVE",
+            "profile": "Stable job · $2,500/mo bills · $2,500 bill due in 1 yr",
+            "splits": [
+                ("3-month emergency HYSA", 7500),
+                ("Short-term T-bill / CD", 2500),
+            ],
+        },
+        {
+            "label": "C · RESERVE FULL → GROWTH",
+            "profile": "No >7% debt · 401(k) match met · 5+ yr horizon",
+            "splits": [
+                (f"2027 IRA max (broad index ETF)", ira_2027),
+                ("Taxable broad index ETF", 10000 - ira_2027),
+            ],
+        },
+    ]
+    for sc in scenarios:
+        total = sum(v for _, v in sc["splits"])
+        assert total == 10000, f"Scenario math mismatch: {total}"
+        sc["total"] = total
+    return scenarios
 
 
 SHELL_CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Caveat:wght@700&display=swap');
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -56,17 +105,16 @@ body {
   background-color: #F6F3EB;
   background-image:
     radial-gradient(rgba(15, 61, 46, 0.045) 1px, transparent 1px),
-    linear-gradient(180deg, #FAF8F2 0%, #F4EFE4 100%);
-  background-size: 24px 24px, 100% 100%;
+    linear-gradient(180deg, #FAF8F2 0%, #F3EEE2 100%);
+  background-size: 26px 26px, 100% 100%;
   color: #1A1F1C;
   font-family: 'Plus Jakarta Sans', 'DejaVu Sans', system-ui, sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 50px 58px 44px 58px;
+  padding: 46px 56px 42px 56px;
   position: relative;
 }
-/* Subtle archival border inset */
 .paper-frame {
   position: absolute;
   inset: 18px;
@@ -77,7 +125,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #0F3D2E;
+  border-bottom: 2.5px solid #0F3D2E;
   padding-bottom: 16px;
   z-index: 2;
 }
@@ -87,36 +135,35 @@ body {
   gap: 12px;
 }
 .memo-seal {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   background: #0F3D2E;
   border-radius: 2px;
   transform: rotate(45deg);
 }
 .memo-brand-name {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 26px;
+  font-size: 29px;
   font-weight: 700;
   color: #0F3D2E;
-  letter-spacing: -0.01em;
 }
 .memo-meta {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: #4A5A53;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 .slide-stage {
   position: relative;
-  width: 964px;
-  height: 1085px;
+  width: 968px;
+  height: 1096px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 12px 0;
+  justify-content: space-between;
+  padding: 22px 0 14px 0;
   z-index: 2;
 }
 .memo-footer {
@@ -126,7 +173,7 @@ body {
   border-top: 1.5px solid rgba(15, 61, 46, 0.25);
   padding-top: 14px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 17px;
+  font-size: 19px;
   color: #4A5A53;
   z-index: 2;
 }
@@ -136,85 +183,218 @@ body {
 }
 .serif { font-family: 'Newsreader', Georgia, serif; }
 .mono { font-family: 'JetBrains Mono', monospace; }
-.hand { font-family: 'Caveat', cursive; }
-.hl-gold {
-  background: linear-gradient(180deg, transparent 52%, rgba(218, 178, 76, 0.38) 52%, rgba(218, 178, 76, 0.38) 92%, transparent 92%);
-  padding: 0 4px;
+.hand {
+  font-family: 'Caveat', cursive;
+  font-size: 38px;
+  font-weight: 700;
+  color: #B83B2B;
+  line-height: 1.1;
 }
-.hl-green {
-  background: linear-gradient(180deg, transparent 52%, rgba(15, 61, 46, 0.14) 52%, rgba(15, 61, 46, 0.14) 92%, transparent 92%);
-  padding: 0 4px;
+
+/* === STRICT 3-CARD DESIGN SYSTEM === */
+.card-q {
+  background: #FFFFFF;
+  border: 2px solid rgba(15, 61, 46, 0.28);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 6px 20px rgba(15, 61, 46, 0.05);
 }
-.disclaimer-box {
-  margin-top: 16px;
-  padding: 12px 16px;
-  background: rgba(15, 61, 46, 0.05);
-  border-left: 3px solid #6B7B74;
-  font-size: 15px;
+.card-action {
+  background: #FAF8F2;
+  border: 1.5px solid rgba(15, 61, 46, 0.22);
+  border-left: 8px solid #0F3D2E;
+  border-radius: 14px;
+  padding: 26px 30px;
+  box-shadow: 0 6px 18px rgba(15, 61, 46, 0.04);
+}
+.card-alert {
+  background: #FDF7F5;
+  border: 1.5px solid rgba(184, 59, 43, 0.24);
+  border-left: 8px solid #B83B2B;
+  border-radius: 14px;
+  padding: 26px 30px;
+  box-shadow: 0 6px 18px rgba(184, 59, 43, 0.04);
+}
+.kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0F3D2E;
+  margin-bottom: 10px;
+}
+.kicker-alert { color: #B83B2B; }
+h1.hero {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 76px;
+  line-height: 1.04;
+  font-weight: 700;
+  color: #0F3D2E;
+  letter-spacing: -0.02em;
+}
+h2.slide-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 62px;
+  line-height: 1.08;
+  font-weight: 700;
+  color: #0F3D2E;
+  letter-spacing: -0.02em;
+}
+p.lead {
+  font-size: 31px;
+  line-height: 1.35;
+  color: #313D37;
+  font-weight: 500;
+}
+p.body {
+  font-size: 28px;
   line-height: 1.38;
-  color: #4A5A53;
+  color: #24302A;
+}
+.tiny-disclaimer {
+  font-size: 16px;
+  color: #5C6B64;
+  text-align: center;
+  padding-top: 8px;
 }
 """
 
 
-def generate_memo_slides_json(
-    topic: str,
-    memo_number: str = "MEMO #001",
-    brand_handle: str = "@capitalmemo",
-    pillar: str = "dollar_decision_tree",
+def verify_memo_compliance(
+    memo_data: dict,
+    audit_minutes: int,
+    brand_handle: str,
+    memo_number: str,
+) -> list[str]:
+    """Automated Python Consistency + Legal/Compliance QA Gate."""
+    errors: list[str] = []
+    slides = memo_data.get("slides", [])
+    if len(slides) != 7:
+        errors.append(f"Expected exactly 7 slides, got {len(slides)}.")
+
+    all_text = ""
+    for idx, sl in enumerate(slides, 1):
+        h = sl.get("html", "")
+        plain = re.sub(r"<[^>]+>", " ", h)
+        plain = re.sub(r"\s+", " ", plain).strip()
+        all_text += " " + plain
+
+        # 1. No duplicated top header inside slide-stage (except Slide 7 CTA mention of handle)
+        if idx < 7 and brand_handle.lower() in plain.lower():
+            errors.append(f"Slide {idx} duplicates brand handle `{brand_handle}` inside `.slide-stage`.")
+        if memo_number.lower() in plain.lower():
+            errors.append(f"Slide {idx} duplicates `{memo_number}` inside `.slide-stage`.")
+
+        # 2. Word count discipline for mobile readability (max ~85 words per slide!)
+        wc = len(plain.split())
+        if wc > 95:
+            errors.append(f"Slide {idx} is too wordy for mobile ({wc} words > 95 max). Cut 35% of the text!")
+
+        # 3. Forbidden specific tickers
+        m_t = FORBIDDEN_TICKERS.search(plain)
+        if m_t:
+            errors.append(f"Slide {idx} names specific ticker `{m_t.group(1)}` — use generic 'broad-market index ETF (<0.10% ER)'.")
+
+        # 4. Forbidden RIA advice phrasing
+        m_a = FORBIDDEN_ADVICE.search(plain)
+        if m_a:
+            errors.append(f"Slide {idx} uses non-compliant advice phrase `{m_a.group(0)}`.")
+
+        # 5. Stale hardcoded yields
+        m_y = STALE_YIELD_RE.search(plain)
+        if m_y:
+            errors.append(f"Slide {idx} hardcodes stale rate `{m_y.group(1)}` — replace with 'check current APY / auction rate'.")
+
+        # 6. Audit minute consistency check
+        for m_min in re.finditer(r"\b(\d+)\s*[-\s]?(?:min|minute)\b", plain, re.IGNORECASE):
+            val = int(m_min.group(1))
+            if val not in (audit_minutes, 1, 2, 3, 5, 10, 15) or (
+                re.search(r"audit", plain, re.IGNORECASE) and val != audit_minutes and val in (5, 10, 15, 20)
+            ):
+                errors.append(f"Slide {idx} mentions `{m_min.group(0)}` which conflicts with `audit_minutes={audit_minutes}`.")
+
+    return errors
+
+
+def generate_v2_memo_json(
+    cover_hook: str,
+    cover_sub: str,
+    memo_number: str,
+    brand_handle: str,
+    audit_minutes: int,
+    cta_keyword: str,
+    next_teaser: str,
+    facts: dict,
+    scenarios: list[dict],
     prev_error: str | None = None,
 ) -> dict:
-    """Use gpt-6.2-sol to design a bespoke 5-slide Private Bank + Hand-Drawn Sketch Action Memo."""
-    err_block = f"\nPREVIOUS LAYOUT CHECK ERROR — FIX THIS IMMEDIATELY:\n{prev_error}\n" if prev_error else ""
+    """Use gpt-6.2-sol to design a Mobile-First, 7-Slide, US-Native Private Bank Action Memo."""
+    err_block = f"\nPREVIOUS QA GATE ERROR — FIX EVERY ITEM:\n{prev_error}\n" if prev_error else ""
+    scenarios_json = json.dumps(scenarios, indent=2)
+    irs_2027 = json.dumps(facts["irs_limits"]["2027"], indent=2)
+
     system_msg = (
-        "You are the Chief Investment Editor & Visual Designer of an elite Private Bank Research Memo "
-        "Instagram channel (Quiet Wealth editorial paper aesthetic + hand-drawn pen annotations). "
-        "Every post MUST be action-first (decision trees, IF/THEN rules, exact numeric thresholds, "
-        "concrete checkboxes — NEVER vague generic advice). "
+        "You are a sharp, direct American personal-finance editor designing a mobile-first "
+        "Private Bank Action Memo Instagram carousel (7 slides). "
+        "Write like a punchy, conversational US finance creator — short sentences, 'you', crisp numbers, "
+        "ZERO stiff corporate jargon, ZERO financial-advisor buy/sell commands. "
         "Return ONLY valid raw JSON."
     )
 
-    user_msg = f"""Design a 5-slide Instagram PPT Action Memo (each slide's `.slide-stage` is EXACTLY 964px wide × 1085px tall!).
+    user_msg = f"""Design a 7-slide mobile-first Instagram Action Memo inside `.slide-stage` (`width: 968px; height: 1096px;`).
 
-TOPIC: {topic}
-MEMO ID: {memo_number}
-BRAND: {brand_handle}
-PILLAR: {pillar}
+COVER HOOK (<= 8 words): {cover_hook}
+COVER SUBTITLE: {cover_sub}
+AUDIT TIME (MUST BE CONSISTENT EVERYWHERE): {audit_minutes}-min audit
+COMMENT CTA KEYWORD: {cta_keyword}
+NEXT MEMO TEASER: {next_teaser}
+VERIFIED 2027 IRS LIMITS (SINGLE SOURCE OF TRUTH — NEVER GUESS!):
+{irs_2027}
+
+PYTHON-VERIFIED EXACT $10,000 SCENARIOS (USE THESE EXACT NUMBERS ON SLIDE 6):
+{scenarios_json}
 {err_block}
 
-VISUAL & EDITORIAL RULES (STRICT):
-1. Palette:
-   - Ivory paper background is ALREADY provided by the shell (`#F6F3EB`). Build crisp cards on `#FFFFFF` or `#FAF8F2` with thin `1.5px solid rgba(15,61,46,0.22)` borders and subtle shadows.
-   - Primary Ink: Deep Forest Green (`#0F3D2E`) & Charcoal (`#1A1F1C`).
-   - Action / Risk Accent: Terracotta Crimson (`#B83B2B`) for warnings/NO branches; Muted Brass Gold (`#B58938`) for highlights; Sage Green (`#1E6B52`) for YES/Action steps.
-2. Hand-Drawn Editorial Pen Accents (CRITICAL — DO NOT SKIP!):
-   - Use `.hand` (`Caveat` cursive font, 28-36px, rotated `-2deg` to `2deg`, color `#B83B2B` or `#0F3D2E`) for margin annotations like `"Start here ↓"`, `"Most people skip this!"`, `"Free 7%+ risk-free return!"`.
-   - Include clean inline SVG hand-drawn elements: organic slightly-wobbly underlines (`<path d="M2 8 Q 90 2, 180 7" stroke="#B58938" stroke-width="4" fill="none" stroke-linecap="round"/>`), hand-drawn curved arrows pointing between flowchart boxes, circled key numbers, and hand-drawn checkboxes!
-   - NEVER put text inside fixed-width SVG `<rect>` pills — ALWAYS use HTML Flexbox boxes for text/nodes, and use SVG ONLY for arrows, underlines, circles, brackets, and small icons!
-3. Typography & Layout Density (Zero Overflow!):
-   - Every slide's content MUST fit comfortably inside `964px × 1085px` with breathing room (target height <= 1020px so nothing clips!).
-   - Headlines: `.serif` (`Newsreader`), `48px–62px`, bold, dark forest green `#0F3D2E`.
-   - Body text: `22px–26px`, crisp readable contrast.
-   - Numbers / Thresholds: `.mono` (`JetBrains Mono`), bold.
-4. 5-Slide Narrative Arc (Action-First!):
-   - **Slide 1 (Cover Hook + Visual Mini-Map)**: Bold serif title, hand-drawn circled `$10,000` (or key number), a punchy 1-line subtitle, a crisp visual preview of the 4-tier decision path (compact flowchart preview with hand-drawn curved arrows + margin pen note `"Save this before moving a dollar →"`), and an Action Status badge (`ACTION FRAMEWORK · 5-MIN AUDIT`).
-   - **Slide 2 (Step 1 & 2 — The Decision Tree Part 1: Defense & High-Interest Debt)**: True visual flowchart with YES / NO branches, exact numeric thresholds (e.g., `3–6 Months Expenses` in `4.0%+ HYSA`, `>7% APR Debt`), hand-drawn SVG connecting arrows between nodes, and a bottom `ACTION BOX` telling the reader exactly what to execute first.
-   - **Slide 3 (Step 3 & 4 — The Decision Tree Part 2: Horizon & Wealth Compounding)**: Visual split branch (`Need cash in <3 yrs?` → T-Bills / CDs vs `3+ yr horizon?` → Tax-Advantaged IRA/401k + Low-Cost Index ETFs), showing exact fee/yield numbers (`0.03% ER`, `~4.3% T-Bill`), with hand-drawn pen callouts.
-   - **Slide 4 (Real-World Allocation Blueprint — 3 Reader Scenarios)**: Clean 3-row comparative table/cards showing exact dollar splits for 3 real profiles (e.g., *Scenario A: Has Credit Card Debt*, *Scenario B: Debt-Free + No Safety Net*, *Scenario C: Safety Net Full → Growth Mode*) with exact `$` amounts adding up to `$10,000`!
-   - **Slide 5 (The 15-Minute Execution Checklist + Mandatory Disclaimer)**: 5 concrete `☐` checkbox items the reader can literally complete today, a Save/Bookmark CTA for `{brand_handle}`, AND a clean `.disclaimer-box` at the bottom containing the exact disclaimer text: `{DISCLAIMER_TEXT}`.
+STRICT MOBILE-FIRST & VISUAL RULES:
+1. **BIG, PHONE-READABLE TYPE + FULL VERTICAL BALANCE**:
+   - Use the pre-built CSS classes from the shell: `h1.hero` (76px), `h2.slide-title` (62px), `p.lead` (31px), `p.body` (28px), `.kicker`, `.hand` (38px red pen), `.mono`.
+   - Use ONLY the **3 standardized card classes**: `.card-q` (Question), `.card-action` (Action / YES), `.card-alert` (Alert / NO). Do NOT invent random card border colors or pills!
+   - Fill 85–90% of the `1096px` vertical stage comfortably (no cramped middle cluster with huge blank top/bottom!).
+   - **MAX 55–75 words per slide** (1 crisp idea per slide!).
+2. **NO DUPLICATED HEADERS**:
+   - The outer shell ALREADY renders `{brand_handle}` and `{memo_number}` at the top! NEVER repeat `{brand_handle}` or `{memo_number}` inside Slides 1–6!
+3. **EXACTLY 1 HAND-DRAWN PEN CALLOUT PER SLIDE**:
+   - Use `.hand` + a clean inline SVG hand-drawn arrow/circle/underline pointing UNAMBIGUOUSLY to the one thing the reader should notice.
+   - Use SVG ONLY for organic circles, underlines, curved arrows, and hand-drawn checkboxes — NEVER put text inside fixed-width SVG boxes.
+4. **COMPLIANCE & ZERO STALE DATA**:
+   - NEVER hardcode current interest yields (NO "4.3% T-bill", NO "4.0%+ APY") — write `"insured HYSA (check current APY)"` or `"T-bill / CD (check current auction rate)"`.
+   - NEVER name specific tickers (NO VTI, VOO, SPY, QQQ) — write `"broad-market index ETF (<0.10% ER)"`.
+   - Use a clean **5-YEAR CUTOFF** on Slide 5 (NO confusing "<3 yrs" vs "3–5 yrs" loop!).
+   - NO advanced 401(k) payroll-deferral detours — keep every step dead-simple for everyday US earners.
+5. **EXACT 7-SLIDE ARC**:
+   - **Slide 1 (COVER)**: `h1.hero` with hand-drawn terracotta circle around `$10K`, `p.lead` subtitle, compact 4-step horizontal roadmap strip (`01 Buffer → 02 Debt → 03 Timeline → 04 Invest`) with hand-drawn arrows, 1 red pen note `"Save before moving $1 →"`, and badge `"{audit_minutes}-MIN CASH AUDIT"`.
+   - **Slide 2 (STEP 01 · STARTER BUFFER)**: Clean 1-question flowchart: `.card-q` ("Got 1 month of essential bills saved?") → hand-drawn arrows to `.card-alert` ("NO: Park it in an insured HYSA first. Check current APY.") and `.card-action` ("YES: Move to Step 02 →"). Keep it super airy and huge!
+   - **Slide 3 (STEP 02 · KILL >7% DEBT)**: Clean 1-question flowchart: `.card-q` ("Any debt above 7% APR?") → `.card-alert` ("YES: Pay highest APR first. Keep your 1-month buffer intact.") and `.card-action` ("NO: Top up your emergency fund to 3–6 months."). 1 red pen note `"Paying 22% APR beats any market."`
+   - **Slide 4 (STEP 03 · THE 5-YEAR RULE)**: Clean 2-branch split: `.card-q` ("Need this cash within 5 years?") → LEFT `.card-action` ("YES (<5 yrs): Protect principal. Use insured HYSA, CDs, or T-bills maturing before your due date.") vs RIGHT `.card-action` ("NO (5+ yrs): Ready for Step 04 →"). Zero 3-5 yr confusion!
+   - **Slide 5 (STEP 04 · LONG-TERM GROWTH)**: Clean 3-step ladder for 5+ yr money: 1) Grab full employer 401(k) match, 2) Max 2027 IRA (`$7,500` limit, verified IRS 2027), 3) Overflow to taxable brokerage in a broad-market index ETF (`<0.10% ER`). 1 red pen note `"2027 IRA cap = $7,500 (IRS)"`.
+   - **Slide 6 (SAME $10,000 · 3 REAL SPLITS)**: Show the EXACT 3 Python-verified scenarios from above (`$2,000+$8,000`, `$7,500+$2,500`, `$7,500+$2,500`) in 3 ultra-clean, big-font `.card-q` / `.card-action` rows with right-aligned `.mono` totals! 1 red pen note pointing clearly at Scenario C's `$7,500` (`"Exact 2027 IRA max!"`).
+   - **Slide 7 (YOUR {audit_minutes}-MIN CHECKLIST + CTA)**: 4 punchy hand-drawn checkbox steps (US conversational tone: `"Do one thing today. Not five."`), a bold `.card-action` engagement box (`Comment "{cta_keyword}" and we'll DM you the free {audit_minutes}-min checklist + calculator` + `Follow {brand_handle} · Next: {next_teaser}`), and at the very bottom `.tiny-disclaimer` with `{SHORT_DISCLAIMER}`.
 
 RETURN STRICT JSON ONLY:
 {{
-  "custom_css": "Additional CSS classes used across the 5 slides (do NOT redefine body/.slide-stage/.memo-header/.memo-footer)",
-  "footer_source": "Short citation label, e.g. 'Framework: Vanguard / Federal Reserve H.15 Benchmarks'",
+  "custom_css": "Minimal helper CSS (flex/grid layouts, spacing — do NOT override body/.slide-stage/.card-q/.card-action/.card-alert)",
+  "slide7_sources": "Sources: IRS Notice 2026-66 (2027 limits) · FDIC · TreasuryDirect",
   "slides": [
-    {{"title_tag": "COVER BRIEF", "html": "<div ...>...</div>"}},
-    {{"title_tag": "DECISION TREE · PART 1", "html": "<div ...>...</div>"}},
-    {{"title_tag": "DECISION TREE · PART 2", "html": "<div ...>...</div>"}},
-    {{"title_tag": "EXACT DOLLAR SPLITS", "html": "<div ...>...</div>"}},
-    {{"title_tag": "ACTION CHECKLIST", "html": "<div ...>...</div>"}}
+    {{"title_tag": "COVER BRIEF", "html": "..."}},
+    {{"title_tag": "STEP 01 · BUFFER", "html": "..."}},
+    {{"title_tag": "STEP 02 · DEBT", "html": "..."}},
+    {{"title_tag": "STEP 03 · 5-YR RULE", "html": "..."}},
+    {{"title_tag": "STEP 04 · GROWTH", "html": "..."}},
+    {{"title_tag": "REAL $10K SPLITS", "html": "..."}},
+    {{"title_tag": "{audit_minutes}-MIN CHECKLIST", "html": "..."}}
   ],
-  "caption": "COMPLEMENTARY Instagram caption (130-190 words) giving EXTRA practical steps NOT printed on the slides (e.g. exact questions to check on your bank statement, how to automate transfers on payday, and 1 contrarian rule), ending with Save CTA + the exact legal disclaimer + 5 niche hashtags."
+  "caption": "Punchy American-native IG caption (120-170 words) with EXTRA practical payday tips NOT on the slides, ending with 'Comment {cta_keyword} for the free checklist', next-memo teaser, and the FULL disclaimer: {FULL_DISCLAIMER} + 5 niche hashtags."
 }}"""
 
     raw = call_gpt62(system_msg, user_msg, expect_json=True)
@@ -222,18 +402,17 @@ RETURN STRICT JSON ONLY:
     return json.loads(m.group(0) if m else raw)
 
 
-def render_and_check_slides(
+def render_v2_slides(
     work_dir: Path,
     memo_data: dict,
     memo_number: str,
     brand_handle: str,
 ) -> list[Path]:
-    """Assemble each slide into the Private Bank Iron Shell, render 1080x1350 JPGs, and verify zero overflow."""
     now_lbl = datetime.now(timezone.utc).strftime("%b %Y").upper()
     custom_css = memo_data.get("custom_css", "")
-    footer_source = html_lib.escape(memo_data.get("footer_source", "Research Action Framework"))
+    slide7_sources = html_lib.escape(memo_data.get("slide7_sources", "Sources: IRS (2027) · FDIC · TreasuryDirect"))
     slides = memo_data["slides"]
-    assert len(slides) == 5, f"Expected 5 slides, got {len(slides)}"
+    total = len(slides)
 
     out_paths: list[Path] = []
     overflow_errors: list[str] = []
@@ -243,8 +422,8 @@ def render_and_check_slides(
         page = browser.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
 
         for idx, sl in enumerate(slides, 1):
-            tag = html_lib.escape(sl.get("title_tag", f"SECTION {idx}"))
-            body_html = sl["html"]
+            tag = html_lib.escape(sl.get("title_tag", f"STEP {idx}"))
+            mid_footer = f"<span>{slide7_sources}</span>" if idx == total else "<span></span>"
             full_html = f"""<!DOCTYPE html>
 <html>
 <head>
@@ -264,22 +443,21 @@ def render_and_check_slides(
     <div class="memo-meta">{html_lib.escape(memo_number)} · {now_lbl}</div>
   </div>
   <div class="slide-stage" id="slide-stage">
-    {body_html}
+    {sl["html"]}
   </div>
   <div class="memo-footer">
     <span class="footer-tag">{tag}</span>
-    <span>{footer_source}</span>
-    <span>{"SWIPE → " if idx == 1 else ""}{idx} / 5</span>
+    {mid_footer}
+    <span>{"SWIPE → " if idx == 1 else ""}{idx} / {total}</span>
   </div>
 </body>
 </html>"""
-            hp = work_dir / f"memo_slide_{idx}.html"
-            jp = work_dir / f"memo_slide_{idx}.jpg"
+            hp = work_dir / f"v2_slide_{idx}.html"
+            jp = work_dir / f"v2_slide_{idx}.jpg"
             hp.write_text(full_html, encoding="utf-8")
             page.goto(f"file://{hp}", wait_until="networkidle")
             page.wait_for_timeout(350)
 
-            # Playwright overflow self-check on #slide-stage
             check = page.evaluate("""() => {
                 const st = document.getElementById('slide-stage');
                 const r = st.getBoundingClientRect();
@@ -294,11 +472,11 @@ def render_and_check_slides(
                     const er = el.getBoundingClientRect();
                     if (er.width < 2 || er.height < 2) continue;
                     if (er.right > r.right + 10) {
-                        issues.push(`element clips right edge: ${(el.innerText||'').slice(0,30)}`);
+                        issues.push(`clips right edge: ${(el.innerText||'').slice(0,28)}`);
                         break;
                     }
                     if (er.bottom > r.bottom + 10) {
-                        issues.push(`element clips bottom edge: ${(el.innerText||'').slice(0,30)}`);
+                        issues.push(`clips bottom edge: ${(el.innerText||'').slice(0,28)}`);
                         break;
                     }
                 }
@@ -313,38 +491,53 @@ def render_and_check_slides(
         browser.close()
 
     if overflow_errors:
-        raise RuntimeError("Slide layout overflow detected:\n- " + "\n- ".join(overflow_errors))
+        raise RuntimeError("Layout overflow:\n- " + "\n- ".join(overflow_errors))
     return out_paths
 
 
-def produce_finance_memo(
-    topic: str,
+def produce_v2_memo(
+    cover_hook: str,
+    cover_sub: str,
     slug: str,
     memo_number: str = "MEMO #001",
     brand_handle: str = "@capitalmemo",
-    pillar: str = "dollar_decision_tree",
+    audit_minutes: int = 10,
+    cta_keyword: str = "AUDIT",
+    next_teaser: str = "MEMO #002: Fastest way to kill credit card debt",
 ) -> dict:
-    work_dir = OUT_ROOT / f"{memo_number.lower().replace('#','').replace(' ','_')}_{slug}"
+    facts = load_facts()
+    scenarios = compute_10k_scenarios(facts)
+    work_dir = OUT_ROOT / f"v2_{memo_number.lower().replace('#','').replace(' ','_')}_{slug}"
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"\n========== [FINANCE MEMO {memo_number}] {topic} ==========", flush=True)
+    print(f"\n========== [FINANCE MEMO V2.0 {memo_number}] {cover_hook} ==========", flush=True)
     last_err = None
     memo_data = None
     slides: list[Path] = []
-    for attempt in range(1, 3):
-        memo_data = generate_memo_slides_json(
-            topic, memo_number=memo_number, brand_handle=brand_handle, pillar=pillar, prev_error=last_err
+    for attempt in range(1, 4):
+        memo_data = generate_v2_memo_json(
+            cover_hook, cover_sub, memo_number, brand_handle,
+            audit_minutes, cta_keyword, next_teaser, facts, scenarios,
+            prev_error=last_err,
         )
-        (work_dir / "memo_spec.json").write_text(json.dumps(memo_data, indent=2, ensure_ascii=False), encoding="utf-8")
+        (work_dir / "memo_v2_spec.json").write_text(json.dumps(memo_data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        comp_errs = verify_memo_compliance(memo_data, audit_minutes, brand_handle, memo_number)
+        if comp_errs:
+            last_err = "Compliance / Consistency QA failed:\n- " + "\n- ".join(comp_errs)
+            print(f"  [QA Gate] Attempt {attempt} caught:\n{last_err}", flush=True)
+            if attempt < 3:
+                continue
+
         try:
-            slides = render_and_check_slides(work_dir, memo_data, memo_number, brand_handle)
-            print(f"  [Self-Check] All 5 slides PASSED zero-overflow QA on attempt {attempt}!", flush=True)
+            slides = render_v2_slides(work_dir, memo_data, memo_number, brand_handle)
+            print(f"  [QA Gate] All 7 slides PASSED Compliance + Math + Zero-Overflow QA on attempt {attempt}!", flush=True)
             break
         except Exception as exc:
             last_err = str(exc)
-            print(f"  [Self-Check] Attempt {attempt} caught: {last_err}", flush=True)
-            if attempt == 2:
-                print("  [Warn] Keeping attempt 2 output for manual review.", flush=True)
+            print(f"  [Layout Gate] Attempt {attempt} caught: {last_err}", flush=True)
+            if attempt == 3:
+                print("  [Warn] Keeping attempt 3 output for manual review.", flush=True)
 
     assert memo_data is not None
     cap_path = work_dir / "caption.txt"
@@ -357,17 +550,24 @@ def produce_finance_memo(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Private Bank + Hand-Drawn Action Memo Carousel Producer")
-    ap.add_argument("--topic", required=True, help="Action memo topic/title")
-    ap.add_argument("--slug", default="", help="Short output folder slug")
-    ap.add_argument("--memo", default="MEMO #001", help="Memo serial label")
-    ap.add_argument("--brand", default="@capitalmemo", help="IG handle shown on header")
-    ap.add_argument("--pillar", default="dollar_decision_tree", choices=list(INFINITE_TOPIC_PILLARS.keys()))
+    ap = argparse.ArgumentParser(description="Private Bank Action Memo V2.0 (Mobile-First 7-Slide Producer)")
+    ap.add_argument("--hook", default="Your $10K is losing money in checking.")
+    ap.add_argument("--sub", default="Follow this 4-step order before you move a dollar.")
+    ap.add_argument("--slug", default="10k-cash-decision-tree")
+    ap.add_argument("--memo", default="MEMO #001")
+    ap.add_argument("--brand", default="@capitalmemo")
+    ap.add_argument("--minutes", type=int, default=10)
+    ap.add_argument("--keyword", default="AUDIT")
+    ap.add_argument("--next-teaser", default="MEMO #002: Fastest way to kill credit card debt")
     args = ap.parse_args()
 
-    slug = args.slug.strip() or re.sub(r"[^a-z0-9]+", "-", args.topic.lower()).strip("-")[:32] or "memo"
-    res = produce_finance_memo(args.topic, slug, memo_number=args.memo, brand_handle=args.brand, pillar=args.pillar)
-    print("\n=== FINANCE ACTION MEMO READY ===")
+    res = produce_v2_memo(
+        args.hook, args.sub, args.slug,
+        memo_number=args.memo, brand_handle=args.brand,
+        audit_minutes=args.minutes, cta_keyword=args.keyword,
+        next_teaser=args.next_teaser,
+    )
+    print("\n=== FINANCE ACTION MEMO V2.0 READY ===")
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
 

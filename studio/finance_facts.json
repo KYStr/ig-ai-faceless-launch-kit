@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "verified_at": "2026-12-08",
+  "expires_default": "2027-12-31",
+  "sources": {
+    "irs_retirement_2027": "IRS IR-2026-136 / Notice 2026-66 (Nov 12, 2026)",
+    "irs_hsa_2027": "IRS Rev. Proc. 2026-24 (May 29, 2026)"
+  },
+  "irs_limits": {
+    "2026": {
+      "401k_employee": 24500,
+      "ira": 7500,
+      "ira_catchup_50plus": 1100,
+      "hsa_self": 4400,
+      "hsa_family": 8750,
+      "hsa_catchup_55plus": 1000
+    },
+    "2027": {
+      "401k_employee": 25500,
+      "401k_catchup_50plus": 8500,
+      "401k_catchup_60_63": 11750,
+      "401k_combined_cap": 75000,
+      "ira": 7500,
+      "ira_catchup_50plus": 1100,
+      "roth_ira_magi_single": [158000, 173000],
+      "roth_ira_magi_mfj": [250000, 260000],
+      "hsa_self": 4500,
+      "hsa_family": 9000,
+      "hsa_catchup_55plus": 1000,
+      "hdhp_min_deductible_self": 1750,
+      "hdhp_min_deductible_family": 3500,
+      "simple_ira": 17500
+    }
+  },
+  "evergreen_rules": {
+    "high_apr_debt_cutoff_pct": 7,
+    "cash_horizon_cutoff_years": 5,
+    "low_cost_index_etf_er_max_pct": 0.10,
+    "emergency_fund_months_stable": 3,
+    "emergency_fund_months_variable": 6,
+    "never_hardcode_rates": true,
+    "never_name_specific_tickers": true
+  },
+  "content_mix_targets": {
+    "personal_finance_pct": 70,
+    "investing_fundamentals_pct": 20,
+    "macro_to_wallet_news_pct": 10,
+    "cadence_per_week": "3-4 high-quality posts (EST 7-9 PM = Taipei next day 8-10 AM)"
+  },
+  "three_layer_queue_sample": [
+    {
+      "memo_id": "MEMO #001",
+      "layer": "L3_evergreen",
+      "category": "personal_finance",
+      "decision_core_key": "cash_deployment_order_above_ira_limit",
+      "cover_hook": "Your $10K is losing money in checking.",
+      "cover_sub": "Follow this 4-step order before you move a dollar.",
+      "audit_minutes": 10,
+      "cta_keyword": "AUDIT",
+      "next_memo_teaser": "MEMO #002: Fastest way to kill credit card debt",
+      "expires": "2027-12-31"
+    },
+    {
+      "memo_id": "MEMO #002",
+      "layer": "L2_calendar",
+      "category": "personal_finance",
+      "decision_core_key": "2027_irs_contribution_limits_action_plan",
+      "cover_hook": "2027 IRS limits just changed.",
+      "cover_sub": "Update these 3 payroll numbers before Jan 1.",
+      "audit_minutes": 10,
+      "cta_keyword": "2027",
+      "next_memo_teaser": "MEMO #003: 5 year-end money moves before Dec 31",
+      "expires": "2027-03-31"
+    },
+    {
+      "memo_id": "MEMO #003",
+      "layer": "L2_calendar",
+      "category": "personal_finance",
+      "decision_core_key": "december_year_end_tax_checklist",
+      "cover_hook": "5 money moves before Dec 31.",
+      "cover_sub": "Miss these deadlines and you wait another year.",
+      "audit_minutes": 15,
+      "cta_keyword": "YEAREND",
+      "next_memo_teaser": "MEMO #004: Pay off 6% mortgage vs. invest?",
+      "expires": "2026-12-31"
+    },
+    {
+      "memo_id": "MEMO #004",
+      "layer": "L3_evergreen",
+      "category": "personal_finance",
+      "decision_core_key": "pay_off_debt_vs_invest_breakeven",
+      "cover_hook": "Pay off your mortgage or invest?",
+      "cover_sub": "Use this exact rate-cutoff rule to decide in 2 minutes.",
+      "audit_minutes": 5,
+      "cta_keyword": "MATH",
+      "next_memo_teaser": "MEMO #005: 3 numbers to check before any earnings reaction",
+      "expires": "2027-12-31"
+    },
+    {
+      "memo_id": "MEMO #005",
+      "layer": "L3_evergreen",
+      "category": "investing_fundamentals",
+      "decision_core_key": "earnings_report_3_number_check",
+      "cover_hook": "Stop reacting to earnings headlines.",
+      "cover_sub": "Check these 3 numbers in any 10-Q first.",
+      "audit_minutes": 5,
+      "cta_keyword": "10Q",
+      "next_memo_teaser": "MEMO #006: Fed rate move — 3 wallet checks",
+      "expires": "2027-12-31"
+    }
+  ]
+}
