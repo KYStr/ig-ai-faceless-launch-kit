@@ -198,6 +198,10 @@ def sync_manifest_to_drive(state: dict) -> None:
 DRIVE_RENDER_QUEUE = "19I2gaokPzBD8DtfJjWI8idz4KFoMIHPi"
 
 
+import threading
+_STATE_LOCK = threading.Lock()
+
+
 def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str, state: dict, prep_only: bool = False) -> None:
     mode = "glossquote-bonus" if line == "glossquote" else "evergreen-reel"
     drive_folder = DRIVE_LINE1_GQ if line == "glossquote" else DRIVE_LINE2_AI
@@ -224,7 +228,7 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
         l1 = capture_clean_page_asset(url, work_dir)
         extracted_text = l1["extracted_text"]
     except Exception as e:
-        print(f"  [L1 Warn] Page capture fallback ({e}); using title/domain context", flush=True)
+        print(f"  [L1 Warn {item_id}] Page capture fallback ({e}); using title/domain context", flush=True)
         extracted_text = f"{title} ({url}). {extra_ctx}"
 
     # 2. Creative Director (`gpt-6.2-sol` with Complementary Non-Repeating IG Captions)
@@ -256,11 +260,11 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
         html_path = assemble_v40_shell_html(work_dir, sb, al, bundle, width=1080, height=1920)
         try:
             smoke_test_v40_stage(html_path, al["beat_starts"], al["duration"], 1080, 1920)
-            print(f"  [Self-Check] PASSED on attempt {attempt}!", flush=True)
+            print(f"  [Self-Check {item_id}] PASSED on attempt {attempt}!", flush=True)
             break
         except Exception as exc:
             last_err = str(exc)
-            print(f"  [Self-Check] Attempt {attempt} caught: {last_err}", flush=True)
+            print(f"  [Self-Check {item_id}] Attempt {attempt} caught: {last_err}", flush=True)
             if attempt == 2:
                 raise
 
@@ -268,7 +272,6 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
     out_cap.write_text(sb["caption"], encoding="utf-8")
 
     if prep_only:
-        # Fast Colab Packager Mode (~45s total/Reel!): bundle everything into a self-contained ~1.5MB .zip!
         import zipfile
         meta = {
             "item_id": item_id,
@@ -298,25 +301,25 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
                     zf.write(fp, arcname=fn)
         zip_id = gdrive_upload(zip_path, DRIVE_RENDER_QUEUE)
         cap_id = gdrive_upload(out_cap, drive_folder)
-        print(f"  [Colab Queue] Uploaded {zip_name} ({zip_path.stat().st_size//1024} KB, ID={zip_id}) -> render_queue_zips/", flush=True)
-        state.setdefault("prepped", {})[item_id] = {
-            "item_id": item_id,
-            "line": line,
-            "slug": slug,
-            "title": title,
-            "source_url": url,
-            "mp4_filename": mp4_name,
-            "drive_zip_id": zip_id,
-            "drive_caption_id": cap_id,
-            "duration_s": al["duration"],
-            "prepped_at": datetime.utcnow().isoformat() + "Z",
-            "caption": sb["caption"],
-        }
-        state["failed"].pop(item_id, None)
-        save_state(state)
+        with _STATE_LOCK:
+            state.setdefault("prepped", {})[item_id] = {
+                "item_id": item_id,
+                "line": line,
+                "slug": slug,
+                "title": title,
+                "source_url": url,
+                "mp4_filename": mp4_name,
+                "drive_zip_id": zip_id,
+                "drive_caption_id": cap_id,
+                "duration_s": al["duration"],
+                "prepped_at": datetime.utcnow().isoformat() + "Z",
+                "caption": sb["caption"],
+            }
+            state["failed"].pop(item_id, None)
+            save_state(state)
+            total_ready = len(state["completed"]) + len(state["prepped"])
         shutil.rmtree(work_dir, ignore_errors=True)
-        total_ready = len(state["completed"]) + len(state["prepped"])
-        print(f"  [PREPPED] {item_id} ready for parallel Colab render! ({total_ready}/100 total)", flush=True)
+        print(f"  [PREPPED {item_id}] {zip_name} ({zip_id}) -> render_queue_zips/ ({total_ready}/100 total)", flush=True)
         return
 
     # 6. Full Local Broadcast 30fps Mastering + Automated QA Gate
@@ -325,37 +328,37 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
         fps=30, width=1080, height=1920, beat_times=al["transition_times"],
     )
 
-    # 7. Upload MP4 & Caption .txt to Organized Google Drive Folder
     mp4_id = gdrive_upload(out_mp4, drive_folder)
     cap_id = gdrive_upload(out_cap, drive_folder)
-    print(f"  [Drive] Uploaded {mp4_name} (ID={mp4_id}) + {cap_name} (ID={cap_id})", flush=True)
-
-    # 8. Record in State + Sync Live Master Manifest CSV + Clean Heavy Local Workdir
-    state["completed"][item_id] = {
-        "item_id": item_id,
-        "line": line,
-        "slug": slug,
-        "title": title,
-        "source_url": url,
-        "mp4_filename": mp4_name,
-        "drive_mp4_id": mp4_id,
-        "drive_caption_id": cap_id,
-        "duration_s": al["duration"],
-        "completed_at": datetime.utcnow().isoformat() + "Z",
-        "caption": sb["caption"],
-    }
-    state["failed"].pop(item_id, None)
-    save_state(state)
-    sync_manifest_to_drive(state)
+    with _STATE_LOCK:
+        state["completed"][item_id] = {
+            "item_id": item_id,
+            "line": line,
+            "slug": slug,
+            "title": title,
+            "source_url": url,
+            "mp4_filename": mp4_name,
+            "drive_mp4_id": mp4_id,
+            "drive_caption_id": cap_id,
+            "duration_s": al["duration"],
+            "completed_at": datetime.utcnow().isoformat() + "Z",
+            "caption": sb["caption"],
+        }
+        state["failed"].pop(item_id, None)
+        save_state(state)
+        sync_manifest_to_drive(state)
+        total_done = len(state["completed"])
     shutil.rmtree(work_dir, ignore_errors=True)
-    print(f"  [DONE] {item_id} archived to Drive & local temp cleaned! ({len(state['completed'])}/100 total)", flush=True)
+    print(f"  [DONE {item_id}] archived to Drive & local temp cleaned! ({total_done}/100 total)", flush=True)
 
 
 def main() -> None:
+    import concurrent.futures
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", choices=["glossquote", "ai-tools", "all"], default="all")
     ap.add_argument("--limit", type=int, default=100, help="Max items to produce in this run")
-    ap.add_argument("--prep-only", action="store_true", help="Fast packager mode: generate all assets & upload .zip to Drive render_queue_zips/ for parallel Colab rendering")
+    ap.add_argument("--prep-only", action="store_true", help="Fast packager mode: generate all assets & upload .zip to Drive render_queue_zips/")
+    ap.add_argument("--workers", type=int, default=4, help="Parallel worker threads in --prep-only mode (default 4)")
     args = ap.parse_args()
 
     state = load_state()
@@ -368,7 +371,6 @@ def main() -> None:
         for item_id, slug, title, url in LINE2_AI_TOOLS_50:
             queue.append((item_id, "ai-tools", slug, title, url))
 
-    # Interleave Line 1 & Line 2 when running `all` so BOTH Drive folders fill up steadily together!
     if args.line == "all":
         interleaved = []
         for a, b in zip(LINE1_GLOSSQUOTE_50, LINE2_AI_TOOLS_50):
@@ -376,23 +378,33 @@ def main() -> None:
             interleaved.append((b[0], "ai-tools", b[1], b[2], b[3]))
         queue = interleaved
 
-    done_this_run = 0
-    for item_id, line, slug, title, url in queue:
-        if item_id in state["completed"] or (args.prep_only and item_id in prepped):
-            continue
-        if done_this_run >= args.limit:
-            break
+    pending = [
+        item for item in queue
+        if item[0] not in state["completed"] and not (args.prep_only and item[0] in prepped)
+    ][: args.limit]
+
+    workers = max(1, args.workers) if args.prep_only else 1
+    print(f"=== VAULT PRODUCER STARTING: {len(pending)} pending items | prep_only={args.prep_only} | workers={workers} ===", flush=True)
+
+    def _run_one(item: tuple[str, str, str, str, str]) -> None:
+        item_id, line, slug, title, url = item
         try:
             produce_vault_item(item_id, line, slug, title, url, state, prep_only=args.prep_only)
-            done_this_run += 1
         except Exception as e:
-            print(f"  [ERROR] {item_id} failed: {e}", flush=True)
-            state["failed"][item_id] = {"error": str(e), "at": datetime.utcnow().isoformat() + "Z"}
-            save_state(state)
-            time.sleep(3)
+            print(f"  [ERROR {item_id}] failed: {e}", flush=True)
+            with _STATE_LOCK:
+                state["failed"][item_id] = {"error": str(e), "at": datetime.utcnow().isoformat() + "Z"}
+                save_state(state)
+
+    if workers > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            list(ex.map(_run_one, pending))
+    else:
+        for item in pending:
+            _run_one(item)
 
     print(
-        f"\n=== VAULT PRODUCER FINISHED: {len(state['completed'])} rendered | {len(prepped)} prepped for Colab | {len(state['failed'])} failed ===",
+        f"\n=== VAULT PRODUCER FINISHED: {len(state['completed'])} rendered | {len(state.get('prepped', {}))} prepped for Colab | {len(state['failed'])} failed ===",
         flush=True,
     )
 
