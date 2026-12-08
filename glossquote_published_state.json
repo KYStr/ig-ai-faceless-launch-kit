@@ -11,5 +11,9 @@
       "format": "reel"
     }
   },
-  "pending": {}
+  "pending": {
+    "GQ03": {
+      "reserved_at": "2026-12-07T22:14:25.971265-05:00"
+    }
+  }
 }
