@@ -402,23 +402,25 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
         f"ARTICLE EXCERPT:\n{assets['article_excerpt'][:1500]}"
     )
 
-    sb = generate_v40_storyboard(title, url, assets["domain"], "news-reel", extra_ctx)
+    sb = generate_v40_storyboard(title, url, assets["domain"], "news-reel", assets["article_excerpt"][:2000], extra_context=extra_ctx)
     (work_dir / "storyboard_v40.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Also generate 1 subtle atmospheric L2 backdrop for non-photo beats (keep real photo primary!)
+    # Use real press photo / live article screenshot as primary L2 assets (fallback to gpt-image-2.6-flare if missing)
     if assets.get("real_photo_path"):
         shutil.copy2(assets["real_photo_path"], work_dir / "l2_scene_1.jpg")
     else:
-        generate_l2_openai_image(sb.get("l2_prompt_1", title), work_dir / "l2_scene_1.jpg")
+        generate_l2_openai_image(sb.get("image_prompt_1", title), work_dir / "l2_scene_1.jpg")
     if assets.get("real_card_path"):
         shutil.copy2(assets["real_card_path"], work_dir / "l2_scene_2.jpg")
     else:
-        generate_l2_openai_image(sb.get("l2_prompt_2", title), work_dir / "l2_scene_2.jpg")
+        generate_l2_openai_image(sb.get("image_prompt_2", title), work_dir / "l2_scene_2.jpg")
 
+    full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
     vo_mp3 = work_dir / "voiceover_v40.mp3"
-    synthesize_voiceover(sb["narration_script"], vo_mp3)
-    words, dur = extract_word_timestamps(vo_mp3)
-    al = align_beats_and_captions(sb, words, dur)
+    synthesize_voiceover(full_script, vo_mp3)
+    whisper_json = work_dir / "whisper_v40.json"
+    extract_word_timestamps(vo_mp3, whisper_json)
+    al = align_beats_and_captions(sb["beats"], whisper_json, keywords=sb.get("highlight_keywords", []))
     (work_dir / "alignment_v40.json").write_text(json.dumps(al, indent=2, ensure_ascii=False), encoding="utf-8")
 
     html_path = None
@@ -438,6 +440,18 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
             print(f"  [News Reel Self-Check] Attempt {attempt} caught: {last_err}", flush=True)
             if attempt == 2:
                 raise
+
+    # Save Beat 1 & Beat 2 preview stills for instant QA inspection
+    if html_path is not None:
+        with sync_playwright() as p:
+            br = p.chromium.launch(headless=True)
+            pg = br.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+            pg.goto(f"file://{html_path}", wait_until="load")
+            for bi, t in enumerate(al["beat_starts"][:2], 1):
+                pg.evaluate(f"window.renderAt && window.renderAt({t + 0.65:.3f})")
+                pg.wait_for_timeout(120)
+                pg.screenshot(path=str(work_dir / f"news_reel_b{bi}.jpg"), type="jpeg", quality=90)
+            br.close()
 
     (work_dir / "reel_caption.txt").write_text(sb["caption"], encoding="utf-8")
 
