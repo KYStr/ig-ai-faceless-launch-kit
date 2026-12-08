@@ -195,19 +195,24 @@ def sync_manifest_to_drive(state: dict) -> None:
         save_state(state)
 
 
-def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str, state: dict) -> None:
+DRIVE_RENDER_QUEUE = "19I2gaokPzBD8DtfJjWI8idz4KFoMIHPi"
+
+
+def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str, state: dict, prep_only: bool = False) -> None:
     mode = "glossquote-bonus" if line == "glossquote" else "evergreen-reel"
     drive_folder = DRIVE_LINE1_GQ if line == "glossquote" else DRIVE_LINE2_AI
+    target_subfolder = "01_glossquote_50" if line == "glossquote" else "02_ai_tools_50"
     domain = urllib.parse.urlparse(url).netloc.replace("www.", "")
 
     work_dir = BASE_DIR / "studio" / "vault_work" / item_id.lower()
     work_dir.mkdir(parents=True, exist_ok=True)
     mp4_name = f"{item_id}_{slug}.mp4"
     cap_name = f"{item_id}_{slug}_caption.txt"
+    zip_name = f"{item_id}_{slug}.zip"
     out_mp4 = work_dir / mp4_name
     out_cap = work_dir / cap_name
 
-    print(f"\n========== [VAULT {item_id}] ({line}) {title} ==========", flush=True)
+    print(f"\n========== [VAULT {item_id}] ({line}, prep_only={prep_only}) {title} ==========", flush=True)
     extra_ctx = (
         f"Free 100% local browser utility at {url} — zero file uploads, runs privately in browser RAM."
         if line == "glossquote"
@@ -222,7 +227,7 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
         print(f"  [L1 Warn] Page capture fallback ({e}); using title/domain context", flush=True)
         extracted_text = f"{title} ({url}). {extra_ctx}"
 
-    # 2. Creative Director (`gpt-6.2-sol`)
+    # 2. Creative Director (`gpt-6.2-sol` with Complementary Non-Repeating IG Captions)
     sb = generate_v40_storyboard(title, url, domain, mode, extracted_text, extra_context=extra_ctx)
     (work_dir / "storyboard_v40.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -260,15 +265,67 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
                 raise
 
     assert html_path is not None
+    out_cap.write_text(sb["caption"], encoding="utf-8")
 
-    # 6. Broadcast 30fps Mastering + Full Automated QA Gate
+    if prep_only:
+        # Fast Colab Packager Mode (~45s total/Reel!): bundle everything into a self-contained ~1.5MB .zip!
+        import zipfile
+        meta = {
+            "item_id": item_id,
+            "line": line,
+            "slug": slug,
+            "title": title,
+            "source_url": url,
+            "target_subfolder": target_subfolder,
+            "mp4_filename": mp4_name,
+            "cap_filename": cap_name,
+            "duration": al["duration"],
+            "transition_times": al["transition_times"],
+            "fps": 30,
+            "width": 1080,
+            "height": 1920,
+        }
+        (work_dir / "render_meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+        zip_path = work_dir / zip_name
+        bundle_files = [
+            "l4_stage_v40.html", "l2_scene_1.jpg", "l2_scene_2.jpg", "l1_app_ui.jpg",
+            "voiceover_v40.mp3", "render_meta.json", cap_name,
+        ]
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for fn in bundle_files:
+                fp = work_dir / fn
+                if fp.exists():
+                    zf.write(fp, arcname=fn)
+        zip_id = gdrive_upload(zip_path, DRIVE_RENDER_QUEUE)
+        cap_id = gdrive_upload(out_cap, drive_folder)
+        print(f"  [Colab Queue] Uploaded {zip_name} ({zip_path.stat().st_size//1024} KB, ID={zip_id}) -> render_queue_zips/", flush=True)
+        state.setdefault("prepped", {})[item_id] = {
+            "item_id": item_id,
+            "line": line,
+            "slug": slug,
+            "title": title,
+            "source_url": url,
+            "mp4_filename": mp4_name,
+            "drive_zip_id": zip_id,
+            "drive_caption_id": cap_id,
+            "duration_s": al["duration"],
+            "prepped_at": datetime.utcnow().isoformat() + "Z",
+            "caption": sb["caption"],
+        }
+        state["failed"].pop(item_id, None)
+        save_state(state)
+        shutil.rmtree(work_dir, ignore_errors=True)
+        total_ready = len(state["completed"]) + len(state["prepped"])
+        print(f"  [PREPPED] {item_id} ready for parallel Colab render! ({total_ready}/100 total)", flush=True)
+        return
+
+    # 6. Full Local Broadcast 30fps Mastering + Automated QA Gate
     render_composite_video(
         html_path, out_mp4, vo_mp3, al["duration"],
         fps=30, width=1080, height=1920, beat_times=al["transition_times"],
     )
 
-    # 7. Write Caption .txt & Upload Both to Organized Google Drive Folder
-    out_cap.write_text(sb["caption"], encoding="utf-8")
+    # 7. Upload MP4 & Caption .txt to Organized Google Drive Folder
     mp4_id = gdrive_upload(out_mp4, drive_folder)
     cap_id = gdrive_upload(out_cap, drive_folder)
     print(f"  [Drive] Uploaded {mp4_name} (ID={mp4_id}) + {cap_name} (ID={cap_id})", flush=True)
@@ -298,9 +355,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--line", choices=["glossquote", "ai-tools", "all"], default="all")
     ap.add_argument("--limit", type=int, default=100, help="Max items to produce in this run")
+    ap.add_argument("--prep-only", action="store_true", help="Fast packager mode: generate all assets & upload .zip to Drive render_queue_zips/ for parallel Colab rendering")
     args = ap.parse_args()
 
     state = load_state()
+    prepped = state.setdefault("prepped", {})
     queue: list[tuple[str, str, str, str, str]] = []
     if args.line in ("glossquote", "all"):
         for item_id, slug, title, url in LINE1_GLOSSQUOTE_50:
@@ -319,12 +378,12 @@ def main() -> None:
 
     done_this_run = 0
     for item_id, line, slug, title, url in queue:
-        if item_id in state["completed"]:
+        if item_id in state["completed"] or (args.prep_only and item_id in prepped):
             continue
         if done_this_run >= args.limit:
             break
         try:
-            produce_vault_item(item_id, line, slug, title, url, state)
+            produce_vault_item(item_id, line, slug, title, url, state, prep_only=args.prep_only)
             done_this_run += 1
         except Exception as e:
             print(f"  [ERROR] {item_id} failed: {e}", flush=True)
@@ -333,7 +392,7 @@ def main() -> None:
             time.sleep(3)
 
     print(
-        f"\n=== VAULT PRODUCER FINISHED: {len(state['completed'])}/100 completed | {len(state['failed'])} failed ===",
+        f"\n=== VAULT PRODUCER FINISHED: {len(state['completed'])} rendered | {len(prepped)} prepped for Colab | {len(state['failed'])} failed ===",
         flush=True,
     )
 

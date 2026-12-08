@@ -41,7 +41,11 @@
    - ZERO 3D emblems rotating edge-on (`90deg`) into a thin stick (cap 3D rotation to `±16deg`).
    - ZERO CSS `@keyframes`, `requestAnimationFrame`, or `Date.now()` — ALL animation MUST be 100% deterministically driven by `window.renderCreative(t, beatIdx, localT, prog, BEATS)`.
    - Keep any CSS `filter: blur(...)` <= `6px` for fast crisp 30fps Chrome rendering.
-3. **Caption & Spoken Text Hygiene**:
+3. **Caption & Spoken Text Hygiene (Complementary Non-Repeating Captions!)**:
    - Preserve proper punctuation (`, . ? ! —`) and hyphens (`post-quantum`, `100%-local`) in every `spoken` line.
    - `highlight_keywords` must contain ONLY meaningful content words/numbers/proper nouns (ZERO stopwords like `the/a/of/and/to/in/for`).
-   - IG caption starts with a scroll-stopping 2nd hook + natural SEO keywords + source credit + comment question + 4–5 clean niche hashtags.
+   - **NEVER repeat or summarize what the video already says in the IG caption!** The Reel gives the visual story; the IG caption MUST deliver **COMPLEMENTARY SAVE-WORTHY VALUE NOT SPOKEN IN THE VIDEO**:
+     - For **AI Tools**: Copy-paste quick-start CLI install commands / 3-step setup checklist / 1 real prompt or pro tip.
+     - For **GlossQuote**: 3 practical real-world workflow checklists / privacy tips / shortcut habits for using the tool.
+     - For **AI News**: Concrete "What to do this week" action checklist + deeper technical nuance + `Source: domain.com`.
+     - Format: Scroll-stopping hook line ("Save this caption for the setup checklist 👇") → 3–4 compact bullet points of NEW value → engaging comment question → 4–5 clean niche hashtags.

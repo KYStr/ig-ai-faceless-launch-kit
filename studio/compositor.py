@@ -289,11 +289,13 @@ def render_composite_video(
         assert proc.stdin is not None
 
         with sync_playwright() as p:
-            browser = p.chromium.launch(
-                executable_path="/usr/bin/google-chrome",
-                headless=True,
-                args=["--no-sandbox", "--disable-gpu-sandbox", "--disable-dev-shm-usage"],
-            )
+            launch_kw = {
+                "headless": True,
+                "args": ["--no-sandbox", "--disable-gpu-sandbox", "--disable-dev-shm-usage"],
+            }
+            if Path("/usr/bin/google-chrome").exists():
+                launch_kw["executable_path"] = "/usr/bin/google-chrome"
+            browser = p.chromium.launch(**launch_kw)
             page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
             page.goto(html_path.resolve().as_uri(), wait_until="load")
             if not page.evaluate("typeof window.setTime === 'function'"):

@@ -228,7 +228,7 @@ RETURN ONLY VALID RAW JSON:
   "highlight_keywords": ["14-18 high-impact nouns/numbers/verbs/proper-nouns — ZERO stopwords like the/of/and/to"],
   "image_prompt_1": "Photorealistic dramatic high-contrast dark editorial visual for Beat 1 backdrop (no text/faces)",
   "image_prompt_2": "Distinct second photorealistic dark editorial visual for alternating beats (different lighting/subject, no text/faces)",
-  "caption": "Line 1 = scroll-stopping 2nd hook\\n\\nConcise 2-sentence summary with natural SEO keywords + Source: {domain}\\n\\nDiscussion question\\n\\n4-5 clean niche hashtags"
+  "caption": "DO NOT summarize the video! Give COMPLEMENTARY save-worthy value NOT spoken in the Reel:\\nLine 1 = Save-worthy hook (e.g. 'Bookmark this for the exact setup checklist 👇')\\n\\n3-4 crisp bullet points with NEW practical value (e.g. quick-start commands, 3-step workflow checklist, pro tip, or pitfall to avoid) + Source: {domain}\\n\\n1 sharp discussion question\\n\\n4-5 clean niche hashtags"
 }}"""
 
     raw = call_gpt62(system_msg, user_msg, model="gpt-6.2-sol", expect_json=True)
