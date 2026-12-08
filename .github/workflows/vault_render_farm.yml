@@ -1,0 +1,150 @@
+name: Vault 10-Worker Cloud Render Farm (Zero-Colab)
+
+on:
+  workflow_dispatch:
+    inputs:
+      total_shards:
+        description: "Number of parallel cloud workers (max 10)"
+        required: false
+        default: "10"
+
+permissions:
+  contents: write
+
+jobs:
+  init-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure vault-rendered-mp4s release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view vault-rendered-mp4s --repo ${{ github.repository }} || \
+          gh release create vault-rendered-mp4s --repo ${{ github.repository }} \
+            --title "Vault Rendered Broadcast MP4s (Stockpile)" \
+            --notes "30fps / 12Mbps / bt709 / -14 LUFS broadcast Reels rendered in parallel on GitHub Actions."
+
+  render-shard:
+    needs: init-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Playwright Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright pillow
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Fetch staging zips branch (if present)
+        run: |
+          git fetch origin render-queue-staging:render-queue-staging 2>/dev/null || true
+          mkdir -p /tmp/staging_zips
+          if git rev-parse --verify render-queue-staging >/dev/null 2>&1; then
+            git archive render-queue-staging | tar -x -C /tmp/staging_zips
+          fi
+
+      - name: Render assigned shard of .zip bundles -> Broadcast MP4s
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHARD_ID: ${{ matrix.shard }}
+          TOTAL_SHARDS: 10
+          REPO: ${{ github.repository }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, shutil, subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("studio").resolve()))
+          import compositor
+
+          shard_id = int(os.environ["SHARD_ID"])
+          total_shards = int(os.environ["TOTAL_SHARDS"])
+          repo = os.environ["REPO"]
+
+          def list_release_assets(tag: str) -> list[dict]:
+              out = subprocess.check_output(
+                  ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+                  text=True,
+              )
+              return json.loads(out).get("assets", [])
+
+          # Combine Release zips + staging branch zips (deduplicated by filename)
+          queue_map: dict[str, tuple[str, str]] = {}
+          for zp in Path("/tmp/staging_zips").glob("*.zip"):
+              queue_map[zp.name] = ("local", str(zp))
+          for a in list_release_assets("vault-render-queue"):
+              if a["name"].endswith(".zip"):
+                  queue_map[a["name"]] = ("release", a["name"])
+
+          all_zips = sorted(queue_map.items(), key=lambda x: x[0])
+          done_names = {a["name"] for a in list_release_assets("vault-rendered-mp4s")}
+
+          my_zips = [item for idx, item in enumerate(all_zips) if idx % total_shards == shard_id]
+          print(f"[Shard {shard_id}/{total_shards}] Queue={len(all_zips)} total | Assigned={len(my_zips)} | Already rendered={len(done_names)}", flush=True)
+
+          rendered = 0
+          failed = 0
+          for zname, (src_type, src_val) in my_zips:
+              stem = zname[:-4]
+              mp4_name = f"{stem}.mp4"
+              if mp4_name in done_names:
+                  print(f"  [SKIP] {mp4_name} already rendered.", flush=True)
+                  continue
+
+              tmp = Path(tempfile.mkdtemp(prefix=f"s{shard_id}_"))
+              try:
+                  zpath = tmp / zname
+                  if src_type == "local":
+                      shutil.copy2(src_val, zpath)
+                  else:
+                      subprocess.run(
+                          ["gh", "release", "download", "vault-render-queue", "--repo", repo, "-p", zname, "-D", str(tmp)],
+                          check=True,
+                      )
+                  with zipfile.ZipFile(zpath, "r") as zf:
+                      zf.extractall(tmp)
+                  meta = json.loads((tmp / "render_meta.json").read_text(encoding="utf-8"))
+                  out_mp4 = tmp / meta["mp4_filename"]
+                  print(f"  [RENDER] {meta['mp4_filename']} ({meta['duration']:.2f}s @ {meta.get('fps',30)}fps)...", flush=True)
+                  compositor.render_composite_video(
+                      tmp / "l4_stage_v40.html",
+                      out_mp4,
+                      tmp / "voiceover_v40.mp3",
+                      float(meta["duration"]),
+                      fps=int(meta.get("fps", 30)),
+                      width=int(meta.get("width", 1080)),
+                      height=int(meta.get("height", 1920)),
+                      beat_times=meta.get("transition_times", []),
+                  )
+                  upload_files = [str(out_mp4)]
+                  cap_fp = tmp / meta["cap_filename"]
+                  if cap_fp.exists():
+                      upload_files.append(str(cap_fp))
+                  subprocess.run(
+                      ["gh", "release", "upload", "vault-rendered-mp4s", "--repo", repo, "--clobber"] + upload_files,
+                      check=True,
+                  )
+                  rendered += 1
+                  print(f"  [DONE] {meta['mp4_filename']} uploaded to vault-rendered-mp4s! (shard count={rendered})", flush=True)
+              except Exception as e:
+                  failed += 1
+                  print(f"  [ERROR] {zname}: {e}", flush=True)
+              finally:
+                  shutil.rmtree(tmp, ignore_errors=True)
+
+          print(f"\n=== SHARD {shard_id} FINISHED: {rendered} rendered, {failed} failed ===", flush=True)
+          PY
