@@ -268,9 +268,17 @@ def generate_v40_creative_bundle(
         })
 
     has_app_ui = (work_dir / "l1_app_ui.jpg").exists()
+    has_news_photo = (work_dir / "real_news_photo.jpg").exists()
+    has_news_card = (work_dir / "real_article_card.jpg").exists()
+    news_assets_note = ""
+    if has_news_photo:
+        news_assets_note += f"\n- `real_news_photo.jpg` (REAL press photo from `{source_domain}` — MANDATORY: prominently frame this real image in Beat 1 or Beat 2 with a crisp bottom-right badge `Source: {source_domain}` for authentic news credibility!)"
+    if has_news_card:
+        news_assets_note += f"\n- `real_article_card.jpg` (REAL live screenshot of the published article on `{source_domain}` — MANDATORY: showcase this real article card in Beat 1 or Beat 2 inside a clean rounded news frame with a visible bottom-right badge `Source: {source_domain}`!)"
     assets_note = (
         f"- `l2_scene_1.jpg` and `l2_scene_2.jpg` (already animated smoothly as full-bleed ambient backdrops by the Iron Shell; you may ALSO frame either inside a crisp hero panel if desired!)\n"
         + (f"- `l1_app_ui.jpg` (clean, popup-free real screenshot of `{source_domain}` — use ONLY if showing the live web app/page clearly strengthens a beat; NEVER force it if an animated SVG diagram or interactive UI demo is cleaner and sharper!)" if has_app_ui else "")
+        + news_assets_note
     )
 
     system_msg = (
