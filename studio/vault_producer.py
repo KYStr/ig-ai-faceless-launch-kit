@@ -202,7 +202,7 @@ import threading
 _STATE_LOCK = threading.Lock()
 
 
-def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str, state: dict, prep_only: bool = False) -> None:
+def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str, state: dict, prep_only: bool = False, github_release: bool = False) -> None:
     mode = "glossquote-bonus" if line == "glossquote" else "evergreen-reel"
     drive_folder = DRIVE_LINE1_GQ if line == "glossquote" else DRIVE_LINE2_AI
     target_subfolder = "01_glossquote_50" if line == "glossquote" else "02_ai_tools_50"
@@ -299,8 +299,18 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
                 fp = work_dir / fn
                 if fp.exists():
                     zf.write(fp, arcname=fn)
-        zip_id = gdrive_upload(zip_path, DRIVE_RENDER_QUEUE)
-        cap_id = gdrive_upload(out_cap, drive_folder)
+        if github_release:
+            subprocess.run(
+                ["gh", "release", "upload", "vault-render-queue", str(zip_path), "--clobber"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            zip_id = f"gh-release:vault-render-queue/{zip_name}"
+            cap_id = ""
+        else:
+            zip_id = gdrive_upload(zip_path, DRIVE_RENDER_QUEUE)
+            cap_id = gdrive_upload(out_cap, drive_folder)
         with _STATE_LOCK:
             state.setdefault("prepped", {})[item_id] = {
                 "item_id": item_id,
@@ -319,7 +329,8 @@ def produce_vault_item(item_id: str, line: str, slug: str, title: str, url: str,
             save_state(state)
             total_ready = len(state["completed"]) + len(state["prepped"])
         shutil.rmtree(work_dir, ignore_errors=True)
-        print(f"  [PREPPED {item_id}] {zip_name} ({zip_id}) -> render_queue_zips/ ({total_ready}/100 total)", flush=True)
+        dest = "GitHub Release vault-render-queue" if github_release else "Drive render_queue_zips/"
+        print(f"  [PREPPED {item_id}] {zip_name} ({zip_id}) -> {dest} ({total_ready}/100 total)", flush=True)
         return
 
     # 6. Full Local Broadcast 30fps Mastering + Automated QA Gate
@@ -358,6 +369,7 @@ def main() -> None:
     ap.add_argument("--line", choices=["glossquote", "ai-tools", "all"], default="all")
     ap.add_argument("--limit", type=int, default=100, help="Max items to produce in this run")
     ap.add_argument("--prep-only", action="store_true", help="Fast packager mode: generate all assets & upload .zip to Drive render_queue_zips/")
+    ap.add_argument("--github-release", action="store_true", help="Upload prepped .zip bundles to GitHub Release vault-render-queue instead of Google Drive (for GitHub Actions)")
     ap.add_argument("--workers", type=int, default=4, help="Parallel worker threads in --prep-only mode (default 4)")
     args = ap.parse_args()
 
@@ -384,12 +396,12 @@ def main() -> None:
     ][: args.limit]
 
     workers = max(1, args.workers) if args.prep_only else 1
-    print(f"=== VAULT PRODUCER STARTING: {len(pending)} pending items | prep_only={args.prep_only} | workers={workers} ===", flush=True)
+    print(f"=== VAULT PRODUCER STARTING: {len(pending)} pending items | prep_only={args.prep_only} | github_release={args.github_release} | workers={workers} ===", flush=True)
 
     def _run_one(item: tuple[str, str, str, str, str]) -> None:
         item_id, line, slug, title, url = item
         try:
-            produce_vault_item(item_id, line, slug, title, url, state, prep_only=args.prep_only)
+            produce_vault_item(item_id, line, slug, title, url, state, prep_only=args.prep_only, github_release=args.github_release)
         except Exception as e:
             print(f"  [ERROR {item_id}] failed: {e}", flush=True)
             with _STATE_LOCK:
