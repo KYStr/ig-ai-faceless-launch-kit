@@ -1,8 +1,10 @@
 {
-  "published": {},
-  "pending": {
+  "published": {
     "GQ01": {
-      "reserved_at": "2026-12-07T22:11:35.887784-05:00"
+      "ig_media_id": "18108011774042099",
+      "published_at_est": "2026-12-07T22:11:37.599335-05:00",
+      "format": "reel"
     }
-  }
+  },
+  "pending": {}
 }
