@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""
+AgentKystr — 3+2 Daily Auto-Publisher (5 Posts/Day Zero-Touch Engine)
+Publishes directly via Official Meta Instagram Graph API:
+  - Slot `gq-reel`                (09:00 EST): Next unpublished Line 1 GlossQuote Reel from `vault-rendered-mp4s`
+  - Slot `ppt-carousel`           (12:00 EST): Next unpublished 5-slide PPT Carousel from `carousels-vault-50`
+  - Slot `ai-reel`                (15:00 EST): Next unpublished Line 2 AI Tool Reel from `vault-rendered-mp4s`
+  - Slot `news-prep-and-carousel` (17:45 EST): Auto-fetches today's #1 fresh AI news story with REAL press photo +
+                                               publisher screenshot + mandatory `Source:` badge, builds BOTH
+                                               News Carousel + Broadcast News Reel, uploads to `daily-news-media`,
+                                               publishes the 5-slide News Carousel immediately, and queues the
+                                               News Reel for the 20:00 EST slot!
+  - Slot `news-reel`              (20:00 EST): Publishes today's pre-rendered Real-Source AI News Reel ON THE DOT!
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+sys.path.insert(0, str(BASE_DIR / "studio"))
+
+from ig_autopublisher import graph_request, wait_for_container
+
+EST = ZoneInfo("America/New_York")
+REPO = os.environ.get("GITHUB_REPOSITORY", "KYStr/ig-ai-faceless-launch-kit")
+STATE_FILE = BASE_DIR / "studio" / "vault_publish_state.json"
+NEWS_HISTORY_FILE = BASE_DIR / "studio" / "news_history.json"
+
+
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    return {
+        "published_gq": [],
+        "published_ai": [],
+        "published_carousels": [],
+        "published_news": [],
+        "pending_news_reel": None,
+        "history": [],
+    }
+
+
+def save_state(state: dict) -> None:
+    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def ig_creds() -> tuple[str, str, str]:
+    api_ver = os.environ.get("IG_GRAPH_API_VERSION", "v22.0")
+    ig_user_id = os.environ["IG_USER_ID"].strip()
+    token = os.environ["IG_ACCESS_TOKEN"].strip()
+    return f"https://graph.facebook.com/{api_ver}", ig_user_id, token
+
+
+def publish_reel_url(video_url: str, caption: str, dry_run: bool = False) -> str:
+    print(f"  [IG REEL] video_url={video_url}", flush=True)
+    if dry_run:
+        print(f"  [DRY-RUN] Caption preview: {caption[:120]}...", flush=True)
+        return "DRY_RUN_REEL_ID"
+    api_base, ig_user_id, token = ig_creds()
+    created = graph_request(
+        "POST",
+        f"{api_base}/{ig_user_id}/media",
+        {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+            "share_to_feed": "true",
+            "access_token": token,
+        },
+    )
+    cid = created["id"]
+    print(f"  [IG REEL] Container {cid} created; waiting for Meta processing...", flush=True)
+    wait_for_container(api_base, cid, token, timeout_sec=300)
+    pub = graph_request(
+        "POST",
+        f"{api_base}/{ig_user_id}/media_publish",
+        {"creation_id": cid, "access_token": token},
+    )
+    mid = pub["id"]
+    print(f"  [IG REEL] PUBLISHED LIVE -> media_id={mid}", flush=True)
+    return mid
+
+
+def publish_carousel_urls(image_urls: list[str], caption: str, dry_run: bool = False) -> str:
+    print(f"  [IG CAROUSEL] {len(image_urls)} slides: {image_urls[0]} ...", flush=True)
+    if dry_run:
+        print(f"  [DRY-RUN] Caption preview: {caption[:120]}...", flush=True)
+        return "DRY_RUN_CAROUSEL_ID"
+    api_base, ig_user_id, token = ig_creds()
+    child_ids: list[str] = []
+    for url in image_urls:
+        c = graph_request(
+            "POST",
+            f"{api_base}/{ig_user_id}/media",
+            {
+                "image_url": url,
+                "is_carousel_item": "true",
+                "access_token": token,
+            },
+        )
+        wait_for_container(api_base, c["id"], token, timeout_sec=120)
+        child_ids.append(c["id"])
+
+    parent = graph_request(
+        "POST",
+        f"{api_base}/{ig_user_id}/media",
+        {
+            "media_type": "CAROUSEL",
+            "children": ",".join(child_ids),
+            "caption": caption,
+            "access_token": token,
+        },
+    )
+    wait_for_container(api_base, parent["id"], token, timeout_sec=180)
+    pub = graph_request(
+        "POST",
+        f"{api_base}/{ig_user_id}/media_publish",
+        {"creation_id": parent["id"], "access_token": token},
+    )
+    mid = pub["id"]
+    print(f"  [IG CAROUSEL] PUBLISHED LIVE -> media_id={mid}", flush=True)
+    return mid
+
+
+def list_release_assets(tag: str) -> list[dict]:
+    out = subprocess.check_output(
+        ["gh", "release", "view", tag, "--repo", REPO, "--json", "assets"],
+        text=True,
+    )
+    return json.loads(out).get("assets", [])
+
+
+def run_vault_reel_slot(prefix: str, state_key: str, state: dict, dry_run: bool) -> None:
+    assets = list_release_assets("vault-rendered-mp4s")
+    asset_map = {a["name"]: a["url"] for a in assets}
+    mp4s = sorted([name for name in asset_map if name.startswith(prefix) and name.endswith(".mp4")])
+    published = set(state.get(state_key, []))
+
+    pick = next((m for m in mp4s if m not in published), None)
+    if not pick:
+        print(f"No unpublished {prefix}* MP4s remaining in vault-rendered-mp4s.", flush=True)
+        return
+
+    stem = pick[:-4]
+    cap_name = f"{stem}_caption.txt"
+    video_url = f"https://github.com/{REPO}/releases/download/vault-rendered-mp4s/{pick}"
+    caption = f"Daily AI & browser leverage — save this tool and follow @agentkystr.\n\n#AITools #Productivity #Automation"
+    if cap_name in asset_map:
+        cap_url = f"https://github.com/{REPO}/releases/download/vault-rendered-mp4s/{cap_name}"
+        caption = urllib.request.urlopen(cap_url, timeout=20).read().decode("utf-8").strip()
+
+    print(f"\n=== [SLOT {prefix} REEL] Publishing {pick} ===", flush=True)
+    mid = publish_reel_url(video_url, caption, dry_run=dry_run)
+    if not dry_run:
+        state.setdefault(state_key, []).append(pick)
+        state.setdefault("history", []).append({
+            "slot": state_key,
+            "item": pick,
+            "ig_media_id": mid,
+            "published_at_est": datetime.now(EST).isoformat(),
+        })
+        save_state(state)
+
+
+def run_ppt_carousel_slot(state: dict, dry_run: bool) -> None:
+    raw_base = f"https://raw.githubusercontent.com/{REPO}/carousels-vault-50"
+    manifest = json.loads(urllib.request.urlopen(f"{raw_base}/manifest.json", timeout=20).read().decode("utf-8"))
+    published = set(state.get("published_carousels", []))
+
+    pick = next((item for item in manifest if item["id"] not in published), None)
+    if not pick:
+        print("No unpublished PPT carousels remaining in carousels-vault-50.", flush=True)
+        return
+
+    folder = pick["folder"]
+    image_urls = [f"{raw_base}/{folder}/{s}" for s in pick["slides"]]
+    caption = urllib.request.urlopen(f"{raw_base}/{folder}/{pick['caption_file']}", timeout=20).read().decode("utf-8").strip()
+
+    print(f"\n=== [SLOT PPT CAROUSEL] Publishing {folder} ===", flush=True)
+    mid = publish_carousel_urls(image_urls, caption, dry_run=dry_run)
+    if not dry_run:
+        state.setdefault("published_carousels", []).append(pick["id"])
+        state.setdefault("history", []).append({
+            "slot": "ppt-carousel",
+            "item": folder,
+            "ig_media_id": mid,
+            "published_at_est": datetime.now(EST).isoformat(),
+        })
+        save_state(state)
+
+
+def run_news_prep_and_carousel(state: dict, dry_run: bool) -> None:
+    from media_fetcher import fetch_trending_ai_topics
+    from news_producer import produce_news_pair
+
+    topics = fetch_trending_ai_topics(NEWS_HISTORY_FILE, limit=5)
+    if not topics:
+        raise RuntimeError("No fresh trending AI news stories found today.")
+    pick = topics[0]
+    url = pick["url"]
+    title = pick["title"]
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:28] or "ai-news"
+    ts_tag = datetime.now(EST).strftime("%Y%m%d")
+    prefix = f"news_{ts_tag}_{slug}"
+
+    print(f"\n=== [SLOT NEWS PREP + CAROUSEL] Story: {title} ({url}) ===", flush=True)
+    res = produce_news_pair(title, url, slug, render_video=not dry_run)
+    work_dir = Path(res["work_dir"])
+
+    # Ensure daily-news-media release exists
+    subprocess.run(
+        ["gh", "release", "view", "daily-news-media", "--repo", REPO],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if subprocess.run(
+        ["gh", "release", "view", "daily-news-media", "--repo", REPO],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ).returncode != 0:
+        subprocess.run(
+            [
+                "gh", "release", "create", "daily-news-media", "--repo", REPO,
+                "--title", "Daily Real-Source AI News Media",
+                "--notes", "Auto-generated daily AI news Carousels & broadcast Reels with real source photos.",
+            ],
+            check=True,
+        )
+
+    # Rename slides & mp4 with unique date prefix before uploading to release
+    slide_urls: list[str] = []
+    upload_paths: list[str] = []
+    for idx, sp in enumerate(res["slides"], 1):
+        dst = work_dir / f"{prefix}_slide_{idx}.jpg"
+        Path(sp).rename(dst)
+        upload_paths.append(str(dst))
+        slide_urls.append(f"https://github.com/{REPO}/releases/download/daily-news-media/{dst.name}")
+
+    mp4_url = ""
+    if res.get("mp4") and Path(res["mp4"]).exists():
+        dst_mp4 = work_dir / f"{prefix}.mp4"
+        Path(res["mp4"]).rename(dst_mp4)
+        upload_paths.append(str(dst_mp4))
+        mp4_url = f"https://github.com/{REPO}/releases/download/daily-news-media/{dst_mp4.name}"
+
+    if not dry_run:
+        subprocess.run(
+            ["gh", "release", "upload", "daily-news-media", "--repo", REPO, "--clobber"] + upload_paths,
+            check=True,
+        )
+
+    car_caption = (work_dir / "carousel_caption.txt").read_text(encoding="utf-8").strip()
+    reel_caption = (work_dir / "reel_caption.txt").read_text(encoding="utf-8").strip()
+
+    # Publish 5-Slide News PPT Carousel NOW!
+    mid = publish_carousel_urls(slide_urls, car_caption, dry_run=dry_run)
+
+    # Save ready News Reel for the 20:00 EST slot + record URL in news_history.json
+    if not dry_run:
+        hist = {"used_urls": []}
+        if NEWS_HISTORY_FILE.exists():
+            hist = json.loads(NEWS_HISTORY_FILE.read_text(encoding="utf-8"))
+        if url not in hist["used_urls"]:
+            hist["used_urls"].append(url)
+        NEWS_HISTORY_FILE.write_text(json.dumps(hist, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        state["pending_news_reel"] = {
+            "prefix": prefix,
+            "title": title,
+            "url": url,
+            "video_url": mp4_url,
+            "caption": reel_caption,
+            "prepared_at_est": datetime.now(EST).isoformat(),
+        }
+        state.setdefault("published_news", []).append(f"{prefix}_carousel")
+        state.setdefault("history", []).append({
+            "slot": "news-carousel",
+            "item": title,
+            "ig_media_id": mid,
+            "published_at_est": datetime.now(EST).isoformat(),
+        })
+        save_state(state)
+        print(f"  [NEWS REEL QUEUED] Ready for 20:00 EST slot -> {mp4_url}", flush=True)
+
+
+def run_news_reel_slot(state: dict, dry_run: bool) -> None:
+    pending = state.get("pending_news_reel")
+    if not pending or not pending.get("video_url"):
+        print("No pre-rendered pending_news_reel found; skipping.", flush=True)
+        return
+
+    print(f"\n=== [SLOT NEWS REEL] Publishing {pending['title']} ===", flush=True)
+    mid = publish_reel_url(pending["video_url"], pending["caption"], dry_run=dry_run)
+    if not dry_run:
+        state.setdefault("published_news", []).append(f"{pending['prefix']}_reel")
+        state.setdefault("history", []).append({
+            "slot": "news-reel",
+            "item": pending["title"],
+            "ig_media_id": mid,
+            "published_at_est": datetime.now(EST).isoformat(),
+        })
+        state["pending_news_reel"] = None
+        save_state(state)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="AgentKystr 3+2 Daily Auto-Publisher")
+    ap.add_argument(
+        "--slot",
+        required=True,
+        choices=["gq-reel", "ppt-carousel", "ai-reel", "news-prep-and-carousel", "news-reel"],
+    )
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    state = load_state()
+    if args.slot == "gq-reel":
+        run_vault_reel_slot("GQ_", "published_gq", state, args.dry_run)
+    elif args.slot == "ai-reel":
+        run_vault_reel_slot("AI_", "published_ai", state, args.dry_run)
+    elif args.slot == "ppt-carousel":
+        run_ppt_carousel_slot(state, args.dry_run)
+    elif args.slot == "news-prep-and-carousel":
+        run_news_prep_and_carousel(state, args.dry_run)
+    elif args.slot == "news-reel":
+        run_news_reel_slot(state, args.dry_run)
+
+
+if __name__ == "__main__":
+    main()
