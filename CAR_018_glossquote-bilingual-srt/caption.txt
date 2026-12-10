@@ -1,0 +1,9 @@
+The real test isn’t your desktop preview. It’s whether both lines survive the phone screen.
+
+1. If your video tool needs audio-only input: `ffmpeg -i clip.mp4 -vn -ac 1 -ar 16000 speech.wav`
+2. For Arabic or Hebrew, preview punctuation and mixed-language text in the actual export. A clean editor preview doesn’t guarantee a clean render.
+3. Posting to Reels? Burn in the captions so both languages stay visible, then check that the app’s buttons don’t cover them.
+
+What’s your toughest language pair to fit on a vertical video?
+
+#BilingualSubtitles #OfflineWorkflow #VideoEditing #CreatorTools #Glossquote

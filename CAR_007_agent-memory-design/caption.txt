@@ -1,0 +1,9 @@
+A memory demo is easy. Shipping memory users can trust is harder.
+
+1. Test recall in a fresh chat with no transcript attached. Ask the same question in three different ways.
+2. Add a “forget this” control. Verify the deleted item disappears from search results and caches.
+3. Log which memory IDs influenced an answer—not the raw text—so you can debug without exposing private details.
+
+What would earn your trust faster: seeing what the agent used or being able to delete it in one click? Tell @agentkystr below.
+
+#AITools #AIAgents #AgentMemory #Mem0 #Letta

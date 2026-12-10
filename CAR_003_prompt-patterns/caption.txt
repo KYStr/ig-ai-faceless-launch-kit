@@ -1,0 +1,9 @@
+Save this for your next prompt release: a slick demo is not a regression test.
+
+1. Build a 12-case test set from real failures. Include stale docs, near-identical product names, and tables with tricky units.
+2. Change one prompt rule at a time. Keep the model version, inputs, and settings fixed so you can tell what helped.
+3. Track two scores: factual error rate and useful answer rate. A prompt that refuses everything can look great on the first metric alone.
+
+What real-world failure would you add to your test set first?
+
+#AITools #PromptEngineering #LLMEvaluation #GenerativeAI #AgentKystr

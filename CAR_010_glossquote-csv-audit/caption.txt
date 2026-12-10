@@ -1,0 +1,9 @@
+A fast audit is only useful if it checks the right file. Save these three DuckDB preflight checks:
+
+1. Inspect a messy export with `SELECT * FROM sniff_csv('orders.csv');` to see what DuckDB inferred about delimiters, quotes, and headers.
+2. Reconcile `SELECT COUNT(*) FROM orders;` with the source’s data-row count, excluding the header.
+3. Run `.timer on` in the DuckDB CLI before executing the audit. Five seconds is a benchmark to test, not a promise—and query time doesn’t include the spreadsheet export.
+
+Which slows down your audits more: messy exports or unclear rules?
+
+#DuckDB #DataQuality #SpreadsheetTips #SQLTips #AgentKystr

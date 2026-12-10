@@ -1,0 +1,602 @@
+[
+  {
+    "id": "CAR_001",
+    "folder": "CAR_001_mcp-explained",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_002",
+    "folder": "CAR_002_local-llm-stack",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_003",
+    "folder": "CAR_003_prompt-patterns",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_004",
+    "folder": "CAR_004_context-engineering",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_005",
+    "folder": "CAR_005_rag-vs-long-context",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_006",
+    "folder": "CAR_006_glossquote-pdf-privacy",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_007",
+    "folder": "CAR_007_agent-memory-design",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_008",
+    "folder": "CAR_008_structured-json-llms",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_009",
+    "folder": "CAR_009_n8n-vs-zapier",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_010",
+    "folder": "CAR_010_glossquote-csv-audit",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_011",
+    "folder": "CAR_011_browser-agents-101",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_012",
+    "folder": "CAR_012_ollama-cheat-sheet",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_013",
+    "folder": "CAR_013_evals-before-shipping",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_014",
+    "folder": "CAR_014_glossquote-redact-guide",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_015",
+    "folder": "CAR_015_llm-routing-save-80pct",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_016",
+    "folder": "CAR_016_whisper-ffmpeg-subtitles",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_017",
+    "folder": "CAR_017_pdf-to-markdown-rag",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_018",
+    "folder": "CAR_018_glossquote-bilingual-srt",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_019",
+    "folder": "CAR_019_coding-agents-compared",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_020",
+    "folder": "CAR_020_vector-db-guide",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_021",
+    "folder": "CAR_021_multi-agent-patterns",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_022",
+    "folder": "CAR_022_glossquote-quick-quotes",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_023",
+    "folder": "CAR_023_crawl4ai-scraping",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_024",
+    "folder": "CAR_024_sandbox-ai-code",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_025",
+    "folder": "CAR_025_dspy-programmatic-prompts",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_026",
+    "folder": "CAR_026_glossquote-checksum-safety",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_027",
+    "folder": "CAR_027_quantization-explained",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_028",
+    "folder": "CAR_028_vllm-production-serving",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_029",
+    "folder": "CAR_029_fastmcp-15-lines",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_030",
+    "folder": "CAR_030_glossquote-json-privacy",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_031",
+    "folder": "CAR_031_langfuse-cost-tracking",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_032",
+    "folder": "CAR_032_local-tts-kokoro",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_033",
+    "folder": "CAR_033_apple-silicon-mlx",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_034",
+    "folder": "CAR_034_glossquote-chunk-prompts",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_035",
+    "folder": "CAR_035_uv-python-speed",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_036",
+    "folder": "CAR_036_marimo-reactive-notebooks",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_037",
+    "folder": "CAR_037_post-quantum-basics",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_038",
+    "folder": "CAR_038_glossquote-diff-drafts",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_039",
+    "folder": "CAR_039_ai-workflow-debugging",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_040",
+    "folder": "CAR_040_open-webui-team-setup",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_041",
+    "folder": "CAR_041_pydantic-ai-schemas",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_042",
+    "folder": "CAR_042_glossquote-subtitles-sync",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_043",
+    "folder": "CAR_043_comfyui-node-workflows",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_044",
+    "folder": "CAR_044_prompt-injection-defense",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_045",
+    "folder": "CAR_045_whisperx-diarization",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_046",
+    "folder": "CAR_046_glossquote-utm-cleaner",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_047",
+    "folder": "CAR_047_ai-cost-audit-checklist",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_048",
+    "folder": "CAR_048_playwright-zero-api",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_049",
+    "folder": "CAR_049_glossquote-45-utilities",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  },
+  {
+    "id": "CAR_050",
+    "folder": "CAR_050_solo-ai-creator-stack",
+    "slides": [
+      "slide_1.jpg",
+      "slide_2.jpg",
+      "slide_3.jpg",
+      "slide_4.jpg",
+      "slide_5.jpg"
+    ],
+    "caption_file": "caption.txt"
+  }
+]

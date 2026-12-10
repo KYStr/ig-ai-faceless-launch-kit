@@ -1,0 +1,9 @@
+Before you swap out that parser, give yourself a way to catch regressions.
+
+1. Save 10 anonymized inputs that broke your old parser as test fixtures. Run them on every model upgrade.
+2. Version your schemas in Git. Adding an enum value can break a downstream switch that expects a fixed list.
+3. Canary the rollout on 5% of traffic and compare p95 latency and cost per successful result.
+
+What edge case would earn the first spot in your test suite?
+
+#StructuredOutputs #LLMEngineering #AITools #BuildInPublic #AgentKystr

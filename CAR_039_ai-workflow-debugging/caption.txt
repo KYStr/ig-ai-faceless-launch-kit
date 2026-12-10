@@ -1,0 +1,9 @@
+The worst alert is the one a customer sends before your dashboard does. Before tonight’s unattended run, add three safeguards:
+
+1. Run a synthetic job against test accounts 10 minutes before the main batch to catch expired credentials or broken permissions.
+2. Give the overnight worker its own API key and set a spend alert below your nightly budget.
+3. Put the run ID, owner, and pause link in every alert so the on-call person knows where to start.
+
+What’s the first thing you wish your overnight alerts told you?
+
+#AITools #AIAgents #WorkflowAutomation #AgentOps #AIEngineering

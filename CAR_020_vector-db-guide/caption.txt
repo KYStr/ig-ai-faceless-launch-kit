@@ -1,0 +1,9 @@
+Before you trust a vector DB benchmark, make it look like your app.
+
+1. Freeze the embedding model and distance metric so you’re comparing the databases, not the inputs.
+2. Build a small set of representative queries. Compare approximate top-10 results with exact search to measure recall@10.
+3. Track p95 latency while writes are running. A read-only benchmark can hide slowdowns during ingestion.
+
+What would rule out a database for you first: missed matches or slow responses?
+
+#VectorDatabase #Qdrant #ChromaDB #pgvector #AITools

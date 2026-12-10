@@ -1,0 +1,9 @@
+Save this for your first E2B setup. Test the plumbing before you hand it AI-generated code.
+
+1. Install the Python SDK: `pip install e2b-code-interpreter`.
+2. Smoke-test the connection with `sbx.run_code("print(2 + 2)")`. You should see `4` in stdout.
+3. Set a sandbox lifetime with `Sandbox.create(timeout=120)`. An SDK request timeout alone doesn’t cap the sandbox’s lifetime.
+
+What’s harder to get right in your stack: timeouts or reproducible dependencies?
+
+#AgentKystr #E2B #AITools #Sandboxing #DeveloperTools

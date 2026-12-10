@@ -1,0 +1,9 @@
+Opening a workflow six weeks later shouldn’t feel like debugging someone else’s project.
+
+1. Keep a README beside the workflow with exact checkpoint filenames and custom-node versions. The JSON doesn’t bundle those dependencies.
+2. Run new custom nodes in a separate test install first. They execute Python on your machine, so review the source before installing.
+3. On NVIDIA, run `nvidia-smi -l 1` during a test render to watch VRAM usage before committing to a batch.
+
+What trips you up most with local generation: missing models, custom nodes, or VRAM?
+
+#ComfyUI #LocalAI #NodeWorkflow #AITools #GenerativeArt

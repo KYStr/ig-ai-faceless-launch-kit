@@ -1,0 +1,9 @@
+Your first eval doesn’t need a dashboard. It needs a run you can debug next week.
+
+1. Run `mkdir -p evals/runs` to give run artifacts a home. Save outputs by case ID so you can trace surprises without rerunning everything.
+2. Keep a few cases out of prompt tuning. Use them as a holdout check when you’re ready to ship.
+3. Log latency and token usage alongside quality. A prompt can score better and still be too slow or expensive for production.
+
+What’s one metric besides quality that would make you reject a prompt update?
+
+#LLMEvals #PromptEngineering #AITools #LLMOps #AgentKystr

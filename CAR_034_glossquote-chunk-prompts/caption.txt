@@ -1,0 +1,9 @@
+The sneakiest PDF bug? Text that looks right on the page but comes out in the wrong order. Save this preflight checklist from @agentkystr:
+
+1. Inspect a dense stretch before processing the whole file: `pdftotext -f 12 -l 14 -layout report.pdf sample.txt`.
+2. If columns get interleaved, compare the same pages without `-layout`. Neither mode is guaranteed to preserve reading order.
+3. Strip recurring footers by position and repetition, not by deleting every matching phrase. A footer can share text with a real section heading.
+
+What’s your worst PDF offender: multicolumn reports, tables, or footnotes?
+
+#LocalAI #LLMWorkflows #PDFProcessing #PromptEngineering #AgentKystr

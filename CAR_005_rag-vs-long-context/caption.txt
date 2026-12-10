@@ -1,0 +1,9 @@
+Before you ship a demo that only works on clean PDFs, run these three checks:
+
+1. Take one scanned PDF and one table-heavy PDF. Compare the extracted text with the original, especially table headers, footnotes, and dates.
+2. Ask for a policy that doesn’t exist. Your app should say it can’t verify the answer rather than invent one.
+3. Run the same question from two roles. Confirm that restricted text never reaches the model from a search result, uploaded file, or cache.
+
+Which check would break your current setup first? Tell @agentkystr in the comments.
+
+#AITools #RAG #LongContext #LLMOps #AIEngineering

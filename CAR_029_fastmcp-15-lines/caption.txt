@@ -1,0 +1,9 @@
+Save this for your next build session: the setup commands are right here.
+
+1. In a new project folder, run `uv init` and then `uv add "mcp[cli]"` to install the SDK and CLI.
+2. Preview your tool without opening an AI app: `uv run mcp dev server.py` launches MCP Inspector. Have Node.js installed first.
+3. Debug to stderr, not stdout. A stray `print()` can corrupt stdio messages; use Python’s `logging` module instead.
+
+Which app would you want your tool to connect to next? Tell @agentkystr in the comments.
+
+#MCP #Python #AITools #ModelContextProtocol #AgentKystr

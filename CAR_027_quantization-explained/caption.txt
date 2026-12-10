@@ -1,0 +1,9 @@
+The download fits. So why are you still running out of memory?
+
+1. Control context: `llama-cli -m model.gguf -c 4096 -n 128 -p "Explain DNS in two sentences."` Long chats still need memory for the KV cache.
+2. Time both phases: `llama-bench -m model.gguf -p 512 -n 128` reports prompt processing and token generation separately.
+3. Check the startup log for GPU offload. If one run leaves more layers on the CPU, you’re comparing hardware placement too—not just quantization.
+
+What GPU and context length are you running? Drop both below.
+
+#AITools #LocalLLM #Quantization #LlamaCpp #GGUF

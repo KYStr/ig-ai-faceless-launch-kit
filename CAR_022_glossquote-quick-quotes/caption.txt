@@ -1,0 +1,10 @@
+The fastest quote is the one you don’t rebuild every time.
+
+Three one-time setup moves from @agentkystr:
+1. In Google Sheets, use Data → Protect sheets and ranges to keep template formulas from getting overwritten.
+2. Set up a service dropdown via Data → Data validation so repeat items keep consistent names.
+3. Save sent versions as Client_Project_Quote_v01.pdf. Bump the version for every revision so nobody approves the wrong file.
+
+What’s the one thing you’d lock down in your quote template first?
+
+#glossquote #ClientQuotes #GoogleSheets #FreelanceSystems #SmallBusinessOps

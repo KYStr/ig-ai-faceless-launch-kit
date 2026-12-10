@@ -1,0 +1,9 @@
+The comparison isn’t the only place sensitive text can leak. Save these three checks before reviewing a real contract or prompt.
+
+1. Check clipboard settings: turn off cross-device clipboard sync and history before copying sensitive excerpts.
+2. On macOS/Linux, run `umask 077` before creating scratch files from your shell. It won’t change permissions on existing files.
+3. Need a record of exactly what you reviewed? Run `shasum -a 256 old.txt new.txt` and save the hashes in your local review log.
+
+What privacy setting do you check first on a new machine?
+
+#LocalFirst #DataPrivacy #ContractReview #PromptEngineering #AgentKystr

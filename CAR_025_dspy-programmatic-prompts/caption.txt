@@ -1,0 +1,9 @@
+Before your first DSPy run, set yourself up to reproduce it.
+
+1. Install with `python -m pip install -U dspy`, then pin the version once your setup works.
+2. Export `OPENAI_API_KEY` in your shell and configure your model with `dspy.configure(lm=dspy.LM("openai/gpt-4o-mini"))`. Keep the key out of notebooks and repos.
+3. Save the compiled state with `optimized.save("optimized.json")`. Log the model ID and dataset version alongside it so you can trace the result later.
+
+What would make you roll back a new version first: higher latency, higher cost, or worse edge-case answers?
+
+#DSPy #AITools #LLMOps #LLMEvaluation #AgentKystr

@@ -1,0 +1,9 @@
+A post-quantum library can be ready while the rest of your stack isn't. Save these three preflight checks:
+
+1. On OpenSSL 3.5+, run `openssl list -kem-algorithms`. It shows what the loaded providers expose, not what your app uses.
+2. If you're testing post-quantum certificates, measure chain size through your actual load balancer. A direct connection won't reveal its limits.
+3. Ask your HSM vendor which firmware and client SDK versions support the algorithms you need. Get exact version numbers, not a roadmap promise.
+
+Which dependency is hardest to get a straight answer on: your CDN, VPN, or HSM?
+
+#PostQuantumCryptography #PQC #Cybersecurity #CryptoAgility #AITools

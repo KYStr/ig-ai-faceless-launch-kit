@@ -1,0 +1,9 @@
+Before you cancel anything, make sure your laptop can handle the work.
+
+1. Run `ollama ps` during a reply. The PROCESSOR column shows how much of the model is on the GPU versus the CPU.
+2. If your machine feels sluggish after a session, run `ollama stop qwen3:4b` to unload the model and free memory.
+3. Download your models first, then disconnect Wi‑Fi and try one task. That’s a quick way to spot a feature or integration that still needs the cloud.
+
+What’s your setup: Mac, Windows, or Linux? Drop your RAM in the comments.
+
+#LocalAI #AITools #Ollama #OpenSourceAI #AgentKystr

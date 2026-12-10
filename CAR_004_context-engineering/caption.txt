@@ -1,0 +1,10 @@
+Your AI workflow has a release process—even if it’s just you hitting Save.
+
+Three production checks worth stealing:
+1. Start with `git diff -- prompts/ context/` to catch accidental changes before shipping. Swap in your repo’s paths.
+2. Add a source ID and last-updated date to retrieved inputs so stale data is easy to trace.
+3. Log context IDs and token counts, not raw customer records. Debugging shouldn’t create a second copy of sensitive data.
+
+Which would save you more time this week: cleaner diffs, source tracing, or safer logs?
+
+#ContextEngineering #AITools #LLMOps #AIWorkflows #AgentKystr

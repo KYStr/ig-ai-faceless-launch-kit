@@ -1,0 +1,9 @@
+The easiest way to break a docs pipeline? Publish a fresh crawl that’s worse than yesterday’s.
+
+1. In a fresh virtual environment, install with `pip install -U crawl4ai`, then run `crawl4ai-setup`.
+2. Run `crawl4ai-doctor` before debugging your script. Rule out browser setup issues first.
+3. Keep the last good snapshot. If a refresh returns empty files or mostly error pages, don’t replace your live index.
+
+What would make you reject a crawl before it reaches your AI assistant?
+
+#Crawl4AI #AITools #RAG #WebScraping #DeveloperTools

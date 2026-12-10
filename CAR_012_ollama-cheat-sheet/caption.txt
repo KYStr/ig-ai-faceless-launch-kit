@@ -1,0 +1,9 @@
+Before you wire Ollama into an app, check these three things:
+
+1. Run `ollama --version` and note it in your README so teammates can match your setup.
+2. Run `ollama show llama3.2` to check the model’s quantization and context length before benchmarking.
+3. Hit `curl http://localhost:11434/api/tags` to verify the local API responds before debugging your app.
+
+Which matters most for your local setup: speed, memory, or answer quality?
+
+#Ollama #LocalLLM #AITools #DevTools #BuildInPublic

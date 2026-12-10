@@ -1,0 +1,9 @@
+Before your first production trace, make these three setup decisions:
+
+1. Set LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, and LANGFUSE_BASE_URL in your server environment. Keep the secret key out of browser bundles.
+2. Mask sensitive fields before telemetry leaves your app. Test the masking with a fake email and a dummy API key.
+3. For short-lived Python jobs, call langfuse.flush() before exit so buffered events have a chance to upload.
+
+What’s your biggest rollout blocker: privacy, instrumentation, or getting the team to use the data?
+
+#Langfuse #LLMObservability #AITools #LLMOps #OpenSourceAI

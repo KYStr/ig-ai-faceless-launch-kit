@@ -1,0 +1,9 @@
+A cheaper model won’t fix a pricey prompt. Before you roll out the proxy, check these three things:
+
+1. Boot it locally: run `pip install 'litellm[proxy]'`, then `litellm --config config.yaml` once your config and provider credentials are in place.
+2. Break usage down into input and output tokens. If every call resends a huge document, trim the context before paying to process it again.
+3. Keep provider keys server-side. Require authentication on the proxy before exposing it beyond your machine.
+
+What’s the biggest surprise on your API bill: long prompts, long answers, or traffic spikes?
+
+#AITools #LiteLLM #OpenAIAPI #LLMOps #AICostOptimization

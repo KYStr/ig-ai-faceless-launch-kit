@@ -1,0 +1,9 @@
+Try marimo on a five-example eval before moving your whole notebook stack.
+
+1. Install and launch: `uv add marimo` then `uv run marimo edit eval.py`.
+2. Share a read-only app view: `uv run marimo run eval.py` opens it without the editor.
+3. Keep API keys in environment variables. Never paste them into notebook cells or commit them to Git.
+
+What’s the first metric you’d put on a shared eval dashboard?
+
+#Marimo #AITools #LLMEvals #PythonNotebooks #AIEngineering

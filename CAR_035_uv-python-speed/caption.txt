@@ -1,0 +1,9 @@
+The migration gotchas show up when you move beyond your laptop. Save this preflight checklist from @agentkystr:
+
+1. Pin the interpreter: `uv python pin 3.12` writes a `.python-version` file. Pick the version your deployment actually runs.
+2. Test your accelerator stack on target hardware. For PyTorch, verify the wheel source and run a CUDA smoke test on the same GPU image you deploy.
+3. Keep one-off tools out of app dependencies: `uvx ruff check .` runs Ruff in an isolated environment. Pin its version if you need consistent lint results across machines.
+
+What tripped you up first: Python versions, GPU wheels, or private indexes?
+
+#AITools #AIEngineering #Python #uv #MLOps

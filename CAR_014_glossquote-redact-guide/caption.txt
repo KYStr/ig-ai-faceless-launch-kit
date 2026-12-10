@@ -1,0 +1,9 @@
+A black box over text isn’t redaction. The original words can still be hiding underneath.
+
+1. In your PDF editor, use Redact → Apply. Don’t draw a rectangle over the text.
+2. Strip comments, tracked changes, document properties, and embedded attachments from the upload copy.
+3. Reopen the exported file. Search for a removed phrase, then try copying text from the redacted area.
+
+Which file type makes your pre-upload check hardest: PDFs, decks, or spreadsheets?
+
+#AIPrivacy #DataRedaction #DocumentSecurity #AIWorkflow #AgentKystr

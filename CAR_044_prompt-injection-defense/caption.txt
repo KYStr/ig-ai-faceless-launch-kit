@@ -1,0 +1,9 @@
+A clean demo won’t tell you what happens when your agent reads messy real-world content. Before launch, run this checklist:
+
+1. Build a regression fixture with a mock inbox and verify that summarizing it produces zero send calls.
+2. Log tool names and policy decisions with a request ID. Keep credentials and raw document text out of traces.
+3. Add a kill switch for external actions and rehearse using it in staging.
+
+What’s the first regression test you’d add? Drop it in the comments.
+
+#AIAgents #PromptInjection #AISecurity #AITools #LLMSecurity

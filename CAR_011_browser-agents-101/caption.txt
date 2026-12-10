@@ -1,0 +1,9 @@
+The fastest way to debug a browser agent? Watch one run instead of rewriting the prompt.
+
+1. Run it in a visible browser on a test account so you can spot unexpected pop-ups or redirects.
+2. Use a separate browser profile so the agent never inherits your everyday login sessions.
+3. Cap the number of actions and save a trace on failure. You’ll see where it got stuck instead of paying for another loop.
+
+What would break first in your workflow: a pop-up, a timeout, or a login redirect?
+
+#AITools #BrowserAgents #BrowserUse #WorkflowAutomation #AgentKystr

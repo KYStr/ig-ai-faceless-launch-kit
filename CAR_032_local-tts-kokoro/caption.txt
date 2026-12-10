@@ -1,0 +1,9 @@
+Before you take Kokoro on a flight, make sure it actually works offline. 🎙️
+
+1️⃣ Start in a clean Python environment: `python -m venv .venv`. Activate it, then run `python -m pip install kokoro soundfile`.
+2️⃣ If you hit a phonemizer error on Ubuntu or Debian, install the fallback dependency: `sudo apt install espeak-ng`.
+3️⃣ Run your chosen voice once while connected so its files can download. Then disconnect Wi-Fi and rerun the same script to verify your offline setup.
+
+What laptop and OS should @agentkystr test next?
+
+#KokoroTTS #LocalAI #TextToSpeech #AITools #VoiceSynthesis

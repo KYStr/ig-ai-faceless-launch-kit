@@ -1,0 +1,9 @@
+Your first MCP demo can work perfectly while your real setup still breaks. Save this preflight checklist:
+
+1. Inspect before wiring it in: run `npx @modelcontextprotocol/inspector` to test the server outside your AI app.
+2. Check the transport: local subprocesses commonly use stdio; remote servers commonly use Streamable HTTP. Match the server’s documented configuration to what your host supports.
+3. Pin the server version and keep API keys out of checked-in config. Use your host’s secret storage when available.
+
+What slowed down your setup most: auth, transport, or debugging?
+
+#ModelContextProtocol #MCP #AITools #AIEngineering #AgentKystr

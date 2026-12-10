@@ -1,0 +1,9 @@
+Before you migrate: three setup details that save hours later.
+
+1. Pin your n8n Docker image to a tested version instead of using `latest`.
+2. Set a persistent `N8N_ENCRYPTION_KEY` and store a copy securely. A database restore without the matching key won’t recover usable credentials.
+3. If a reverse proxy fronts n8n, set `WEBHOOK_URL` to the external HTTPS base URL and test a production webhook from outside your network.
+
+Who gets the alert when your automations break: you, a teammate, or nobody yet?
+
+#n8n #Zapier #AIAutomation #SelfHosting #AITools

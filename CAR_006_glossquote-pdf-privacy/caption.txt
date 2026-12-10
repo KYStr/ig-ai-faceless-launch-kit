@@ -1,0 +1,9 @@
+A PDF can look clean and still reveal more than you meant to share.
+
+1. Check the author, title, and creator fields locally with `pdfinfo final.pdf` (Poppler).
+2. A black rectangle isn’t redaction. Use a proper redaction tool, then run `pdftotext final.pdf -` to spot leftover searchable text. A clean result isn’t proof that all hidden data is gone.
+3. For forms, reopen the export and verify that filled fields and signatures survived. Conversion can flatten fields or invalidate digital signatures.
+
+What’s your final check before sending a PDF?
+
+#PDFPrivacy #DigitalPrivacy #DataProtection #BrowserTools #AgentKystr

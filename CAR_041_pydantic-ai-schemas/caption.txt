@@ -1,0 +1,9 @@
+Before you migrate an entire workflow, make one agent easy to run, test, and debug.
+
+1. Bootstrap: `uv init` in a fresh folder, then `uv add pydantic-ai`. If you use OpenAI, supply `OPENAI_API_KEY` through your environment, not source control.
+2. Test offline: use `agent.override(model=TestModel())` for wiring tests without calling a live model. Keep a separate eval set for answer quality.
+3. Save regression cases: turn anonymized production misses into fixtures you can rerun after a prompt or model change.
+
+What agent failure would you turn into a regression test first?
+
+#PydanticAI #AIAgents #PythonDev #AITools #LLMOps

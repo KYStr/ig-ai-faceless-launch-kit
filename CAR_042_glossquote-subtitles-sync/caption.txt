@@ -1,0 +1,9 @@
+Before blaming the timestamps, make sure you’re fixing the right subtitle track. 🎬
+
+1. Check whether FFmpeg is already available: `ffmpeg -version`.
+2. Seeing two sets of captions? Toggle subtitles off. If one set stays visible, it’s likely burned into the video—changing an SRT won’t move it.
+3. Want your player to find the corrected file automatically? Give it the video’s base name (`movie.mp4` + `movie.srt`) and keep both in the same folder.
+
+What player do you use for local video?
+
+#SRT #Subtitles #FFmpeg #VideoWorkflow #AgentKystr

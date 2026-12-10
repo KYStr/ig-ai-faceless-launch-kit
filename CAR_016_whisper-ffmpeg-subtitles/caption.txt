@@ -1,0 +1,9 @@
+Save this before your first subtitle batch. Three setup details that are easy to miss:
+
+1. On macOS with Homebrew, run `brew install ffmpeg`. In an activated Python virtual environment, run `python -m pip install -U openai-whisper`. The first model run needs internet access to download the weights.
+2. If you know the audio is English, add `--language en` so Whisper skips language detection. Leave it off if your files span different languages.
+3. Spot-check names, numbers, and quiet sections before posting. Background noise can produce captions for words nobody said.
+
+What does auto-captioning always get wrong for you: names, numbers, or niche jargon?
+
+#AITools #WhisperAI #FFmpeg #VideoWorkflow #ClosedCaptions

@@ -1,0 +1,9 @@
+The formatter isn’t the only place a key can leak. Save this checklist for your next API debug session:
+
+1. Use a short-lived dev token with only the permissions your test needs. Keep production keys out of routine debugging.
+2. Skip putting literal keys in terminal commands. Shell history can preserve them long after the test ends.
+3. Enable secret scanning and push protection on your repo, if supported. A .gitignore rule won’t protect a file Git already tracks.
+
+Which guardrail should every dev team enable on day one?
+
+#APIKeys #SecretManagement #DevSecOps #DeveloperTips #AgentKystr

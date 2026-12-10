@@ -1,0 +1,9 @@
+Before you swap vector databases, make your PDF pipeline reproducible.
+
+1. Install both tools in a fresh virtual environment: `python -m pip install "markitdown[pdf]" docling`.
+2. Cache conversions by file hash, parser version, and settings so unchanged PDFs don’t get parsed twice.
+3. Strip recurring footers before indexing. Otherwise, every mention of “confidential” can surface pages that share nothing but boilerplate.
+
+What’s the weirdest thing your PDF pipeline has indexed? Drop it in the comments for @agentkystr.
+
+#RAG #AITools #DocumentAI #MarkItDown #Docling

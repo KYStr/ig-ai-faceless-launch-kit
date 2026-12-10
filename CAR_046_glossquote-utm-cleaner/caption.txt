@@ -1,0 +1,9 @@
+Your URL cleaner doesn’t need a server. Save this setup for the next messy export.
+
+1. Put the three snippets in slide order in a plain-text file named `clean-urls.html`, then double-click it to open. Check that your editor didn’t sneak on a `.txt` extension.
+2. Leave signed download links and password-reset URLs out of the batch. Even re-encoding a query string can invalidate a signature.
+3. Test before a big export: `https://example.com/shop?utm_source=email&variant=blue#sizes` should become `https://example.com/shop?variant=blue#sizes`.
+
+What would you clean first: a spreadsheet export, a bookmark dump, or a link roundup?
+
+#URLCleaning #DigitalPrivacy #BrowserTools #WorkflowTips #AgentKystr

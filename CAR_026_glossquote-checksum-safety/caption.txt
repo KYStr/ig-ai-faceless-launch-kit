@@ -1,0 +1,9 @@
+Downloading a sharded model? One green check doesn’t cover the whole folder.
+
+1. On Linux, verify a publisher-provided manifest in one go: `sha256sum -c SHA256SUMS`. Run it from the directory its paths are relative to.
+2. Watch the archive boundary: a hash for `model.zip` won’t match the extracted weights. An individual shard needs its own reference hash.
+3. In automation, check that every expected filename is listed in the manifest. A passing check only covers the files the manifest names.
+
+What’s your move when a model release has no checksum: ask the maintainer, wait, or use another source?
+
+#AgentKystr #SHA256 #ModelSecurity #AISupplyChain #FileIntegrity

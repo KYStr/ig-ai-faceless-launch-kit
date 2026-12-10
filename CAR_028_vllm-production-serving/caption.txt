@@ -1,0 +1,9 @@
+The easiest way to botch an Ollama → vLLM comparison? Change the model and the server at the same time.
+
+1. Start locally: `ollama run qwen2.5:7b`.
+2. On a compatible GPU host, try `vllm serve Qwen/Qwen2.5-7B-Instruct --host 127.0.0.1`. These commands are smoke tests, not a fair benchmark: match the checkpoint, precision or quantization, and sampling settings before comparing.
+3. Before exposing the endpoint, put it behind an authenticated gateway with per-client rate limits and request-size caps.
+
+What model and GPU are you serving today?
+
+#AITools #Ollama #vLLM #LLMOps #ModelServing

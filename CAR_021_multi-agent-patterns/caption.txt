@@ -1,0 +1,9 @@
+Before you add another agent, make the current workflow easy to debug.
+
+1️⃣ Keep 10 real requests as a regression set. Include one messy input and one tool failure.
+2️⃣ Tag every tool call and agent response with the same run_id so you can reconstruct what happened.
+3️⃣ Compare against a single-agent baseline: track cost per accepted result, not cost per call.
+
+What’s harder to debug in your stack: a bad decision or a missing trace?
+
+#AITools #MultiAgentSystems #AgentEngineering #LLMOps #AgentKystr

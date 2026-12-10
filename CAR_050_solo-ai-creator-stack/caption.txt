@@ -1,0 +1,9 @@
+The demo is easy. The second run is the real test.
+
+1. Add `python draft.py --dry-run`. Test with one sample note and print the output without writing to Drive.
+2. Using a personal Drive? Use user OAuth and keep the refresh token in GitHub Actions secrets. Don't assume a service account can own files there.
+3. Save each Drive file ID by note slug. On a retry, update that file instead of creating a duplicate.
+
+What would you test first: a flaky model response, an expired token, or a duplicate upload?
+
+#AITools #ContentAutomation #GitHubActions #PythonAutomation #SoloCreator

@@ -1,0 +1,9 @@
+Before you process a 90-minute meeting, run a 60-second setup test. 🎙️
+
+1️⃣ Check your install: `ffmpeg -version` and `whisperx --help` catch missing tools and version-specific flag changes.
+2️⃣ If diarization returns a 401 or 403, check that your Hugging Face account has accepted the terms for the model your WhisperX version uses and that your token can read it.
+3️⃣ No GPU? Add `--device cpu --compute_type int8` and time a short clip before committing to the full recording.
+
+What’s your setup: CPU laptop, desktop GPU, or dedicated box?
+
+#WhisperX #LocalAI #AITools #MeetingNotes #SpeakerDiarization

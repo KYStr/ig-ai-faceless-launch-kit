@@ -1,0 +1,9 @@
+The best time to test a web feed is before anyone builds a dashboard on it.
+
+1. If the server sends an ETag, reuse it in If-None-Match. A 304 means there’s no new page body to download.
+2. Save a permitted sample page as a test fixture. Run your parser against it in CI so you can test edits without hitting the live site.
+3. Start with one page. Check whether “next” changes the URL, advances a cursor, or silently returns the same results.
+
+What would you automate first: a public jobs board, an event calendar, or a product catalog?
+
+#AITools #DataEngineering #WebData #WorkflowAutomation #AgentKystr

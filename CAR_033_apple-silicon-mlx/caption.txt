@@ -1,0 +1,9 @@
+Save this for setup day: three Mac terminal tips that make MLX easier to live with.
+
+1. Isolate the install (use Python 3.11+): `python3 -m venv .mlx-venv && source .mlx-venv/bin/activate && python -m pip install -U mlx-lm`
+2. Low on internal storage? Before downloading models, point the Hugging Face cache at an external drive: `export HF_HOME="/Volumes/YourDrive/hf-cache"`. Replace `YourDrive` with the mounted drive’s name.
+3. Test offline before you travel: once the model is fully cached, run `export HF_HUB_OFFLINE=1` and try a reply. Run `unset HF_HUB_OFFLINE` before fetching new weights.
+
+Which Mac chip and memory config are you running? Drop it in the comments. — @agentkystr
+
+#AppleMLX #LocalAI #AppleSilicon #AITools #MacTips

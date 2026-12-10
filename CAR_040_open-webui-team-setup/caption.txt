@@ -1,0 +1,9 @@
+The first chat is the easy part. Here’s how to make the setup stick:
+
+1. Blank page? Run `docker logs --tail 80 team-chat` before reinstalling. Check whether startup is still in progress or reporting an error.
+2. Before rolling it out, pin the image to a tested release or digest so a redeploy won’t silently change versions.
+3. Back up the `webui` volume before upgrades. Treat that backup as sensitive: it can contain chat history and account data.
+
+What would slow your rollout down most: hardware, access approvals, or ongoing maintenance?
+
+#OpenWebUI #SelfHostedAI #LocalLLM #AITools #AgentKystr
