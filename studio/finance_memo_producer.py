@@ -288,18 +288,49 @@ p.body {
   color: #1A1F1C;
   margin-top: 8px;
 }
+.cover-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0F3D2E;
+  border: 2px solid rgba(15, 61, 46, 0.35);
+  padding: 8px 18px;
+  border-radius: 8px;
+}
+.branch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.branch-grid > * {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.hand-note-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 920px;
+}
 .circled-num {
   display: inline-block;
   position: relative;
-  padding: 2px 24px 6px 24px;
-  margin: 0 14px;
+  padding: 0;
+  margin: 0 3px;
 }
 .circled-num svg {
   position: absolute;
-  inset: -6px -4px -2px -4px;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
+  inset: -14px -22px -12px -22px;
+  width: calc(100% + 44px);
+  height: calc(100% + 26px);
   pointer-events: none;
+  overflow: visible;
 }
 .tiny-disclaimer {
   font-size: 17px;
@@ -447,41 +478,24 @@ STRICT V3.0 DESIGN & EDITORIAL RULES:
 4. **NO DUPLICATED HEADERS** — never repeat `{brand_handle}` (except Slide 7 CTA) or `{memo_number}` inside `.slide-stage`.
 5. **EXACT 7-SLIDE BLUEPRINT**:
    - **Slide 1 (COVER)**:
-     - Top tag badge `{audit_minutes}-MIN CASH AUDIT`
-     - Giant centered `h1.hero` (`84px`) wrapping `$10K` in `<span class="circled-num">$10K<svg viewBox="0 0 220 96" preserveAspectRatio="none"><ellipse cx="110" cy="48" rx="102" ry="40" fill="none" stroke="#B83B2B" stroke-width="4.5" transform="rotate(-2 110 48)"/></svg></span>` so there is generous breathing room between `"Your"`, the red oval, and `"is"`! Exact wording: `Your <circled>$10K</circled> is sitting in checking.`
-     - `p.lead`: `Here's the 4-step order before you move a dollar.`
-     - Clean horizontal 4-step preview strip (`01 Buffer → 02 Debt → 03 Timeline → 04 Invest`) with subtle divider & 1 red pen note `"Save before moving $1"` directly above the strip.
-   - **Slide 2 (STEP 01 · STARTER BUFFER)**:
-     - `STEP 01` kicker + `h2.slide-title` `"Build a starter buffer."`
-     - Tight flowchart: `.card-q` (`"Got 1 month of essential bills saved?"`) → 2 clean SVG arrows → LEFT `.card-alert` (`NO · HANDLE FIRST`: `"Park it in an insured HYSA first. Check current APY."`) + RIGHT `.card-action` (`YES · NEXT STEP`: `"Move to Step 02 →"`).
-     - Anchor red pen callout DIRECTLY beneath the LEFT `.card-alert` card with arrow pointing UP into it: `"Essentials = rent, food, utilities, minimums"`.
-   - **Slide 3 (STEP 02 · HIGH-APR DEBT)**:
-     - `STEP 02` kicker + `h2.slide-title` `"Clear debt above 7%."`
-     - Tight flowchart: `.card-q` (`"Any debt above 7% APR?"`) → 2 SVG arrows → LEFT `.card-alert` (`YES · HANDLE FIRST`: `"Pay highest APR first. Keep your 1-month buffer intact."`) + RIGHT `.card-action` (`NO · NEXT STEP`: `"Top up reserve to 3–6 months, then Step 03 →"`).
-     - Anchor red pen callout DIRECTLY beneath the LEFT `.card-alert` card with arrow pointing UP into it: `"Avg. US card APR ≈ 22% (Fed G.19)"`.
-   - **Slide 4 (STEP 03 · THE 5-YEAR RULE)**:
-     - `STEP 03` kicker + `h2.slide-title` `"The 5-year rule."`
-     - Tight flowchart: `.card-q` (`"Need this cash within 5 years?"`) → 2 SVG arrows → LEFT `.card-alert` (`YES · PROTECT PRINCIPAL`: `"Keep it safe: insured HYSA, CDs, or T-bills maturing before the due date."`) + RIGHT `.card-action` (`NO · 5+ YEARS`: `"Ready for Step 04 →"`).
-     - Anchor red pen callout DIRECTLY beneath the LEFT `.card-alert` card with arrow pointing UP into it: `"Check current APY or T-bill auction rates"`.
+     - Top tag badge using `.cover-badge` (`24px` readable on phone): `{audit_minutes}-MIN CASH AUDIT`
+     - Giant centered `h1.hero` (`86px`) wrapping key number in `<span class="circled-num">...<svg ...>...</svg></span>` so normal word spacing is preserved and the red oval overlaps cleanly without pushing adjacent words apart!
+     - `p.lead` subtitle + clean horizontal 4-step preview strip + 1 short red pen note directly above the strip.
+   - **Slides 2–4 (DECISION TREE STEPS)**:
+     - Wrap EVERY 2-column YES/NO branch inside `.branch-grid` (`align-items: stretch`) so left and right cards ALWAYS have identical height!
+     - Put every red pen `.hand` callout inside a wide `.hand-note-row` (<= 34 chars, single crisp line — NEVER awkward mid-phrase breaks like `Fed / G.19` or `utilities, / minimums`, and NEVER touching the right edge!).
+     - Slide 3 pen note example: `"Avg. US card APR ≈ 22% (Fed G.19)"` (single line, wide container).
    - **Slide 5 (STEP 04 · INVEST FOR 5+ YEARS)**:
-     - `STEP 04` kicker + EXACT `h2.slide-title` `"Invest what can wait 5+ years."` (NO redundant subtitle!).
-     - Clean 3-row `.card-action` stack:
-       - `01` **401(k) match first.** Capture the full employer match, if offered.
-       - `02` **2027 IRA next.** `$7,500` base limit (IRS 2027), if eligible.
-       - `03` **Taxable brokerage after that.** Consider a broad-market index ETF (`<0.10% ER`).
-     - Anchor red pen note directly beneath Row 02/03: `"ER = annual fund fee · 5+ yrs still carries risk"`.
-   - **Slide 6 (SAME $10,000 · THREE REAL SPLITS)**:
-     - `h2.slide-title` `"Same $10,000. Three real splits."`
-     - 3 clean cards using `.cond-line` (small muted gray `21px`) for the condition row and `.split-row` (bold dark `26px` + right-aligned `.mono` totals) for the allocation rows! Card A = `.card-alert`, Card B = `.card-q`, Card C = `.card-action`.
-     - **CRITICAL**: Do NOT put any red pen text INSIDE any card! Place ONE clean red pen note *outside* below Card C right-aligned with a small curved arrow pointing UP toward `$7,500`: `"2027 IRS IRA base cap"`.
+     - Concise 1-line `h2.slide-title` `"Invest what can wait 5+ years."` (NO redundant subtitle!).
+     - Short pen note safely away from right edge: `"ER = yearly fee · not risk-free"`.
+   - **Slide 6 (3 REAL SCENARIO SPLITS)**:
+     - Concise single-line `h2.slide-title` (NEVER wrap an orphan last word like `splits.` onto a second line — e.g. `"Same $10K. Three splits."`).
+     - ALL 3 cards MUST span **100% full width (`968px`)** aligned with all other slides (NEVER narrow the cards to make room for a side margin arrow — place any subtle callout neatly below Card C or omit side arrows!).
+     - Use `.cond-line` (small muted gray `21px`) for the condition row and `.split-row` (bold dark `26px` + right-aligned `.mono` totals) for allocation rows.
    - **Slide 7 (YOUR {audit_minutes}-MIN CHECKLIST + CTA)**:
      - `{audit_minutes}-MIN CHECKLIST` kicker + `h2.slide-title` `"Do one thing today. Not five."`
-     - 4 crisp hand-drawn SVG checkbox items wrapped in `.check-item` (`31px` big mobile type, `gap: 20px` between rows):
-       1. Total one month of essential bills.
-       2. List every debt balance above 7% APR.
-       3. Write a due date beside any 5-year cash goal.
-       4. Confirm your workplace 401(k) match and 2027 IRA room.
-     - Bold `.card-action` CTA card with: `{cta_box_spec}`
+     - 4 crisp hand-drawn SVG checkbox items wrapped in `.check-item` (`31px`, crystal-clear US phrasing — e.g., `"Date every goal you'll need within 5 years."`).
+     - Bold `.card-action` CTA card with: `{cta_box_spec}` (re-enable `--cta-mode dm` once free checklist/calculator + ManyChat are live!).
      - Very bottom: `.tiny-disclaimer` with `{SHORT_DISCLAIMER}` (DO NOT put sources in footer — sources go in `caption.txt`!).
    - NEVER shrink `.card-q` (33px) or `.hand` (36px) font sizes in `custom_css`!
 
