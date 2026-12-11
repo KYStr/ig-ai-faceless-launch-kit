@@ -1,0 +1,31 @@
+{
+  "published_gq": [
+    "GQ_003_bookmarks.mp4"
+  ],
+  "published_ai": [],
+  "published_carousels": [
+    "CAR_001"
+  ],
+  "published_news": [],
+  "pending_news_reel": null,
+  "daily_done": {
+    "2026-12-11": [
+      "gq-reel",
+      "ppt-carousel"
+    ]
+  },
+  "history": [
+    {
+      "slot": "published_gq",
+      "item": "GQ_003_bookmarks.mp4",
+      "ig_media_id": "17970774303079025",
+      "published_at_est": "2026-12-11T00:15:45-05:00"
+    },
+    {
+      "slot": "ppt-carousel",
+      "item": "CAR_001_mcp-explained",
+      "ig_media_id": "18110550854206123",
+      "published_at_est": "2026-12-11T00:18:19-05:00"
+    }
+  ]
+}

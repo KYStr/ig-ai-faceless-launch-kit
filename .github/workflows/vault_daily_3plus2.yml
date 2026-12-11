@@ -106,7 +106,9 @@ jobs:
         run: |
           git config user.name "AgentKystr Bot"
           git config user.email "bot@agentkystr.local"
-          git add studio/vault_publish_state.json studio/news_history.json 2>/dev/null || true
+          for f in studio/vault_publish_state.json studio/news_history.json; do
+            [ -f "$f" ] && git add "$f"
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(publish): record ${{ steps.pick.outputs.slot }} live IG publish"
             git pull --rebase origin main
