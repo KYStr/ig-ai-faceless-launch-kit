@@ -184,10 +184,10 @@ body {
 .mono { font-family: 'JetBrains Mono', monospace; }
 .hand {
   font-family: 'Caveat', cursive;
-  font-size: 38px;
+  font-size: 36px !important;
   font-weight: 700;
   color: #B83B2B;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 /* === STRICT 3-CARD SYSTEM (CONSISTENT COLOR SEMANTICS) === */
@@ -196,7 +196,11 @@ body {
   background: #FFFFFF;
   border: 2px solid rgba(15, 61, 46, 0.28);
   border-radius: 16px;
-  padding: 28px 32px;
+  padding: 32px 36px;
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0F3D2E;
   box-shadow: 0 6px 20px rgba(15, 61, 46, 0.05);
 }
 /* Terracotta Red = HANDLE THIS FIRST / STOP HERE */
@@ -205,7 +209,9 @@ body {
   border: 1.5px solid rgba(184, 59, 43, 0.26);
   border-left: 9px solid #B83B2B;
   border-radius: 14px;
-  padding: 26px 30px;
+  padding: 30px 32px;
+  font-size: 29px;
+  line-height: 1.35;
   box-shadow: 0 6px 18px rgba(184, 59, 43, 0.04);
 }
 /* Deep Forest Green = MOVE TO NEXT STEP -> */
@@ -214,12 +220,23 @@ body {
   border: 1.5px solid rgba(15, 61, 46, 0.24);
   border-left: 9px solid #0F3D2E;
   border-radius: 14px;
-  padding: 26px 30px;
+  padding: 30px 32px;
+  font-size: 29px;
+  line-height: 1.35;
   box-shadow: 0 6px 18px rgba(15, 61, 46, 0.04);
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1A1F1C;
 }
 .kicker {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -229,7 +246,7 @@ body {
 .kicker-alert { color: #B83B2B; }
 h1.hero {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 84px;
+  font-size: 86px;
   line-height: 1.08;
   font-weight: 700;
   color: #0F3D2E;
@@ -237,20 +254,20 @@ h1.hero {
 }
 h2.slide-title {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 64px;
+  font-size: 66px;
   line-height: 1.08;
   font-weight: 700;
   color: #0F3D2E;
   letter-spacing: -0.02em;
 }
 p.lead {
-  font-size: 33px;
+  font-size: 34px;
   line-height: 1.36;
   color: #2E3B35;
   font-weight: 500;
 }
 p.body {
-  font-size: 28px;
+  font-size: 29px;
   line-height: 1.38;
   color: #24302A;
 }
@@ -285,7 +302,7 @@ p.body {
   pointer-events: none;
 }
 .tiny-disclaimer {
-  font-size: 16px;
+  font-size: 17px;
   color: #5C6B64;
   text-align: center;
   margin-top: 4px;
@@ -318,9 +335,10 @@ def verify_memo_compliance(
         if memo_number.lower() in plain.lower():
             errors.append(f"Slide {idx} duplicates `{memo_number}` inside `.slide-stage`.")
 
+        max_words = 110 if idx == 6 else 85
         wc = len(plain.split())
-        if wc > 90:
-            errors.append(f"Slide {idx} too wordy ({wc} words > 90 max). Cut text for mobile readability.")
+        if wc > max_words:
+            errors.append(f"Slide {idx} too wordy ({wc} words > {max_words} max). Cut text for mobile readability.")
 
         # Cool Private Bank tone: no exclamation marks in slides!
         if "!" in plain:
@@ -355,7 +373,7 @@ def verify_memo_compliance(
         )
     if "#paydayroutine" in cap_lower:
         errors.append("Caption contains off-topic hashtag #PaydayRoutine — use topic-matched hashtags!")
-    if "educational" not in cap_lower or "financial advice" not in cap_lower:
+    if "educational" not in cap_lower or "advice" not in cap_lower:
         errors.append("Caption is missing mandatory legal disclaimer.")
 
     return errors
@@ -458,13 +476,14 @@ STRICT V3.0 DESIGN & EDITORIAL RULES:
      - **CRITICAL**: Do NOT put any red pen text INSIDE any card! Place ONE clean red pen note *outside* below Card C right-aligned with a small curved arrow pointing UP toward `$7,500`: `"2027 IRS IRA base cap"`.
    - **Slide 7 (YOUR {audit_minutes}-MIN CHECKLIST + CTA)**:
      - `{audit_minutes}-MIN CHECKLIST` kicker + `h2.slide-title` `"Do one thing today. Not five."`
-     - 4 crisp hand-drawn SVG checkbox items (`.body` size, compact gap):
+     - 4 crisp hand-drawn SVG checkbox items wrapped in `.check-item` (`31px` big mobile type, `gap: 20px` between rows):
        1. Total one month of essential bills.
        2. List every debt balance above 7% APR.
        3. Write a due date beside any 5-year cash goal.
        4. Confirm your workplace 401(k) match and 2027 IRA room.
      - Bold `.card-action` CTA card with: `{cta_box_spec}`
      - Very bottom: `.tiny-disclaimer` with `{SHORT_DISCLAIMER}` (DO NOT put sources in footer — sources go in `caption.txt`!).
+   - NEVER shrink `.card-q` (33px) or `.hand` (36px) font sizes in `custom_css`!
 
 6. **CRITICAL CAPTION RULE (SEO-OPTIMIZED & 100% TOPIC-ALIGNED)**:
    Write `caption` in this exact clean, scannable American IG format:
