@@ -2,24 +2,20 @@ name: AgentKystr 3+2 Daily Auto-Publisher (5 Posts/Day)
 
 on:
   schedule:
-    # Slot 1: 09:00 EST (Taipei 22:00) -> Line 1 GlossQuote Tool Reel
-    - cron: "0 14 * * *"
-    # Slot 2: 12:00 EST (Taipei 01:00) -> Line 2B PPT Knowledge Carousel
-    - cron: "0 17 * * *"
-    # Slot 3: 15:00 EST (Taipei 04:00) -> Line 2 AI Tool / Open-Source Reel
-    - cron: "0 20 * * *"
-    # Slot 4: 17:45 EST (Prep 15m early -> Publish ~18:00 EST / Taipei 07:00) -> Real-Source AI News Carousel + Prep News Reel
-    - cron: "45 22 * * *"
-    # Slot 5: 20:00 EST (Taipei 09:00) -> Publish Today's Pre-Rendered Real-Source AI News Reel
-    - cron: "0 1 * * *"
+    # Off-peak hourly heartbeat (:23 past every hour) so GitHub never drops top-of-hour crons.
+    # Auto-publishes due EST slots: 09:00 gq-reel, 12:00 ppt-carousel, 15:00 ai-reel,
+    # 17:00 news-prep-and-carousel, 20:00 news-reel (with automatic catch-up if any hour is delayed!).
+    - cron: "23 * * * *"
 
   workflow_dispatch:
     inputs:
       slot:
-        description: "Slot to publish"
+        description: "Slot to publish (or auto)"
         required: true
         type: choice
+        default: auto
         options:
+          - auto
           - gq-reel
           - ppt-carousel
           - ai-reel
@@ -42,26 +38,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Determine target slot
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Determine target slot & whether news deps are needed
         id: pick
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             SLOT="${{ github.event.inputs.slot }}"
           else
-            case "${{ github.event.schedule }}" in
-              "0 14 * * *")  SLOT="gq-reel" ;;
-              "0 17 * * *")  SLOT="ppt-carousel" ;;
-              "0 20 * * *")  SLOT="ai-reel" ;;
-              "45 22 * * *") SLOT="news-prep-and-carousel" ;;
-              "0 1 * * *")   SLOT="news-reel" ;;
-              *) echo "Unknown schedule: ${{ github.event.schedule }}"; exit 1 ;;
-            esac
+            SLOT="auto"
+          fi
+          NEED_NEWS="false"
+          if [ "$SLOT" = "news-prep-and-carousel" ]; then
+            NEED_NEWS="true"
+          elif [ "$SLOT" = "auto" ]; then
+            NEED_NEWS=$(python3 - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("America/New_York"))
+          today = now.strftime("%Y-%m-%d")
+          p = Path("studio/vault_publish_state.json")
+          state = json.loads(p.read_text()) if p.exists() else {}
+          daily = state.get("daily_done", {}).get(today, [])
+          plan = [(9,"gq-reel"),(12,"ppt-carousel"),(15,"ai-reel"),(17,"news-prep-and-carousel"),(20,"news-reel")]
+          due = next((s for h, s in plan if now.hour >= h and s not in daily), None)
+          print("true" if due == "news-prep-and-carousel" else "false")
+          PY
+            )
           fi
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
-          echo "Selected slot: $SLOT"
-
-      - name: Checkout repo
-        uses: actions/checkout@v4
+          echo "need_news=$NEED_NEWS" >> "$GITHUB_OUTPUT"
+          echo "Selected slot=$SLOT | need_news=$NEED_NEWS"
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -69,7 +79,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Playwright & FFmpeg (News Prep Slot Only)
-        if: steps.pick.outputs.slot == 'news-prep-and-carousel'
+        if: steps.pick.outputs.need_news == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg

@@ -312,18 +312,58 @@ def run_news_reel_slot(state: dict, dry_run: bool) -> None:
         save_state(state)
 
 
+def run_auto_slot(state: dict, dry_run: bool) -> None:
+    """Bulletproof hourly catch-up scheduler: checks today's EST date & hour and publishes the next due slot."""
+    now = datetime.now(EST)
+    today = now.strftime("%Y-%m-%d")
+    hour = now.hour
+    daily = state.setdefault("daily_done", {}).setdefault(today, [])
+
+    schedule_plan = [
+        (9, "gq-reel"),
+        (12, "ppt-carousel"),
+        (15, "ai-reel"),
+        (17, "news-prep-and-carousel"),
+        (20, "news-reel"),
+    ]
+    due = next((slot for h, slot in schedule_plan if hour >= h and slot not in daily), None)
+    if not due:
+        print(f"[AUTO {today} {now.strftime('%H:%M')} EST] All due slots already published ({daily}). Nothing to do.", flush=True)
+        return
+
+    print(f"[AUTO {today} {now.strftime('%H:%M')} EST] Next due slot -> {due}", flush=True)
+    if due == "gq-reel":
+        run_vault_reel_slot("GQ_", "published_gq", state, dry_run)
+    elif due == "ai-reel":
+        run_vault_reel_slot("AI_", "published_ai", state, dry_run)
+    elif due == "ppt-carousel":
+        run_ppt_carousel_slot(state, dry_run)
+    elif due == "news-prep-and-carousel":
+        run_news_prep_and_carousel(state, dry_run)
+    elif due == "news-reel":
+        run_news_reel_slot(state, dry_run)
+
+    if not dry_run:
+        state.setdefault("daily_done", {}).setdefault(today, [])
+        if due not in state["daily_done"][today]:
+            state["daily_done"][today].append(due)
+        save_state(state)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="AgentKystr 3+2 Daily Auto-Publisher")
     ap.add_argument(
         "--slot",
         required=True,
-        choices=["gq-reel", "ppt-carousel", "ai-reel", "news-prep-and-carousel", "news-reel"],
+        choices=["auto", "gq-reel", "ppt-carousel", "ai-reel", "news-prep-and-carousel", "news-reel"],
     )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     state = load_state()
-    if args.slot == "gq-reel":
+    if args.slot == "auto":
+        run_auto_slot(state, args.dry_run)
+    elif args.slot == "gq-reel":
         run_vault_reel_slot("GQ_", "published_gq", state, args.dry_run)
     elif args.slot == "ai-reel":
         run_vault_reel_slot("AI_", "published_ai", state, args.dry_run)
