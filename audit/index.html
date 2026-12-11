@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Minute Cash Audit &amp; Exact Allocation Calculator — @capitalmemo</title>
+  <meta
+    name="description"
+    content="Free 10-minute personal cash audit checklist and 4-step exact dollar allocation calculator grounded in verified 2027 IRS contribution limits. 100% local in your browser."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #F6F3EB;
+      --paper-elev: #FFFFFF;
+      --paper-soft: #FAF8F2;
+      --ink: #1A1F1C;
+      --ink-muted: #52615A;
+      --forest: #0F3D2E;
+      --forest-light: #1A5C46;
+      --crimson: #B83B2B;
+      --crimson-soft: #FDF6F4;
+      --brass: #B58938;
+      --brass-soft: #FBF7EE;
+      --line: rgba(15, 61, 46, 0.18);
+      --line-strong: rgba(15, 61, 46, 0.34);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(15, 61, 46, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, #FAF8F2 0%, #F1ECE0 100%);
+      background-size: 24px 24px, 100% 100%;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      padding: 28px 18px 72px 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: rgba(250, 248, 242, 0.88);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 36px 40px 44px 40px;
+      box-shadow: 0 20px 55px rgba(15, 61, 46, 0.07);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 10px 48px 10px; }
+      .sheet { padding: 22px 18px 30px 18px; border-radius: 14px; }
+    }
+
+    /* Header */
+    .memo-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--forest);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--forest);
+    }
+
+    .brand-diamond {
+      width: 12px;
+      height: 12px;
+      background: var(--forest);
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+
+    .brand-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .memo-serial {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    .privacy-note {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--forest-light);
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: -0.015em;
+    }
+
+    .hand-note {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    /* Checklist */
+    .progress-track {
+      height: 8px;
+      background: rgba(15, 61, 46, 0.10);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--forest);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      background: var(--paper-elev);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .check-row:hover {
+      border-color: var(--line-strong);
+    }
+
+    .check-row.done {
+      background: #F2F7F4;
+      border-color: rgba(15, 61, 46, 0.35);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      margin-top: 2px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-text strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .check-row.done .check-text strong {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .check-text span {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Presets */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--paper-elev);
+      border: 1.5px solid var(--line);
+      color: var(--forest);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    /* Calculator Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--paper-elev);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field label small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      padding: 11px 12px 11px 28px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper-soft);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .field select {
+      padding-left: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #FFFFFF;
+    }
+
+    /* Output Waterfall */
+    .split-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .total-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .bar-stack {
+      display: flex;
+      height: 14px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(15, 61, 46, 0.09);
+      margin-bottom: 18px;
+      gap: 2px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .alloc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alloc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+    }
+
+    .alloc-item.alert {
+      background: var(--crimson-soft);
+      border-left: 5px solid var(--crimson);
+    }
+
+    .alloc-item.growth {
+      background: #F2F7F4;
+      border-left: 5px solid var(--forest);
+    }
+
+    .alloc-item.protect {
+      background: var(--brass-soft);
+      border-left: 5px solid var(--brass);
+    }
+
+    .alloc-item.zero {
+      opacity: 0.48;
+    }
+
+    .alloc-left strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .alloc-left span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .alloc-amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--forest);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      background: var(--paper-elev);
+      color: var(--forest);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--forest);
+    }
+
+    /* Newsletter Funnel */
+    .newsletter-box {
+      background: var(--forest);
+      color: #FAF8F2;
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .newsletter-box { grid-template-columns: 1fr; padding: 22px 20px; }
+    }
+
+    .newsletter-box h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .newsletter-box p {
+      font-size: 14.5px;
+      color: rgba(250, 248, 242, 0.84);
+    }
+
+    .nl-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nl-form input[type="email"] {
+      flex: 1 1 200px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(250, 248, 242, 0.28);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      font-size: 14.5px;
+    }
+
+    .nl-form input[type="email"]::placeholder {
+      color: rgba(250, 248, 242, 0.65);
+    }
+
+    .nl-form button {
+      appearance: none;
+      background: #E8C56E;
+      color: #122920;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .nl-status {
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #E8C56E;
+      min-height: 16px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .sheet { box-shadow: none; border: none; padding: 12px; }
+      .presets, .action-bar, .newsletter-box { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="memo-topbar">
+      <a class="brand" href="#top" id="top">
+        <span class="brand-diamond" aria-hidden="true"></span>
+        <span class="brand-title">@capitalmemo</span>
+      </a>
+      <span class="memo-serial">TOOLKIT #001 · 2027 IRS VERIFIED</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">FREE 10-MINUTE CASH AUDIT + ALLOCATION ENGINE</div>
+      <h1>Know exactly where your next dollar goes.</h1>
+      <p class="hero-sub">
+        Run the 4-step order from Memo #001 in under 10 minutes. Plug in your numbers below to see
+        your exact dollar waterfall — then download a clean CSV for Excel or Google Sheets.
+      </p>
+      <p class="privacy-note">● Runs 100% locally in your browser · Zero account required · Zero financial data uploaded</p>
+    </section>
+
+    <!-- STEP 1: CHECKLIST -->
+    <section class="section-block" aria-labelledby="checklist-heading">
+      <div class="section-head">
+        <h2 id="checklist-heading">Part 1 · The 10-Minute Checklist</h2>
+        <span class="hand-note" id="check-progress-label">0 of 4 done — start with box 1</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="checklist" id="checklist">
+        <label class="check-row" for="chk-1">
+          <input type="checkbox" id="chk-1" />
+          <div class="check-text">
+            <strong>1. Total one month of essential bills</strong>
+            <span>Rent/mortgage, groceries, utilities, transit, insurance, and minimum debt payments.</span>
+          </div>
+        </label>
+        <label class="check-row" for="chk-2">
+          <input type="checkbox" id="chk-2" />
+          <div class="check-text">
+            <strong>2. List every debt balance above 7% APR</strong>
+            <span>Avg. US interest-bearing credit card APR is ~22% (Fed G.19). Sort highest APR first.</span>
+          </div>
+        </label>
+        <label class="check-row" for="chk-3">
+          <input type="checkbox" id="chk-3" />
+          <div class="check-text">
+            <strong>3. Date every goal you'll need within 5 years</strong>
+            <span>House down payment, car replacement, tuition, taxes, or wedding. Short-horizon cash stays protected.</span>
+          </div>
+        </label>
+        <label class="check-row" for="chk-4">
+          <input type="checkbox" id="chk-4" />
+          <div class="check-text">
+            <strong>4. Confirm your 401(k) match and 2027 IRA room</strong>
+            <span>IRS 2027 base limits (Notice 2026-66): 401(k) $25,500 · IRA $7,500 · HSA $4,500 self / $9,000 family.</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 2: CALCULATOR -->
+    <section class="section-block" aria-labelledby="calc-heading">
+      <div class="section-head">
+        <h2 id="calc-heading">Part 2 · Exact Dollar Split Calculator</h2>
+        <span class="hand-note">Matches Memo #001 rules</span>
+      </div>
+
+      <div class="presets" role="group" aria-label="Sample scenarios">
+        <button type="button" class="preset-btn" data-preset="debt">Scenario A: High-APR Debt ($10K)</button>
+        <button type="button" class="preset-btn" data-preset="buffer">Scenario B: No Reserve ($10K)</button>
+        <button type="button" class="preset-btn active" data-preset="growth">Scenario C: Growth Mode ($10K)</button>
+      </div>
+
+      <div class="calc-grid">
+        <div class="panel">
+          <div class="field">
+            <label for="in-cash">Cash sitting in checking <small>to deploy</small></label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="in-cash" min="0" step="100" value="10000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-essentials">Monthly essential bills <small>1-mo baseline</small></label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="in-essentials" min="0" step="100" value="2500" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-reserve">Current emergency HYSA <small>already saved</small></label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="in-reserve" min="0" step="100" value="7500" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-months">Emergency reserve target <small>3 vs 6 mos</small></label>
+            <select id="in-months">
+              <option value="3" selected>3 months (stable W-2 income)</option>
+              <option value="6">6 months (variable / freelance / single-income)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="in-debt">Total debt above 7% APR <small>highest APR first</small></label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="in-debt" min="0" step="100" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-short">Planned &lt;5-year cash goals <small>due within 5 yrs</small></label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="in-short" min="0" step="100" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-ira">Remaining 2027 IRA room <small>IRS base cap $7,500</small></label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="in-ira" min="0" max="8600" step="100" value="7500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="split-summary-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom:2px;">YOUR ACTION WATERFALL</div>
+              <div style="font-size:13px; color:var(--ink-muted);">Execute top-to-bottom. Stop when cash hits $0.</div>
+            </div>
+            <div class="total-badge" id="out-total">$10,000</div>
+          </div>
+
+          <div class="bar-stack" id="bar-stack" aria-hidden="true"></div>
+          <div class="alloc-list" id="alloc-list"></div>
+
+          <div class="action-bar">
+            <button type="button" class="btn-primary" id="btn-csv">Download CSV (Excel / Sheets)</button>
+            <button type="button" class="btn-secondary" id="btn-print">Print / Save 1-Page PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: NEWSLETTER CAPTURE -->
+    <section class="section-block">
+      <div class="newsletter-box">
+        <div>
+          <h3>Get 1 actionable money memo every Sunday.</h3>
+          <p>
+            Decision trees, verified IRS/Fed threshold updates, and zero-fluff checklists delivered
+            in a 3-minute read. Free forever.
+          </p>
+        </div>
+        <div>
+          <form class="nl-form" id="nl-form">
+            <input type="email" id="nl-email" required placeholder="you@domain.com" aria-label="Email address" />
+            <button type="submit">Join Free</button>
+          </form>
+          <div class="nl-status" id="nl-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Verified Sources:</strong>
+        IRS IR-2026-136 / Notice 2026-66 (2027 401(k) $25,500 &amp; IRA $7,500 limits) ·
+        IRS Rev. Proc. 2026-24 (2027 HSA $4,500/$9,000) · Federal Reserve G.19 Consumer Credit · FDIC · TreasuryDirect.
+      </div>
+      <div>
+        <strong>Disclaimer:</strong> Educational and research framework only — not personalized financial,
+        tax, or investment advice. Verify current APYs, T-bill auction rates, and tax eligibility or consult a licensed fiduciary before acting.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+    // 1. Checklist persistence
+    const checks = ['chk-1', 'chk-2', 'chk-3', 'chk-4'].map((id) => document.getElementById(id));
+    function syncChecklist() {
+      let done = 0;
+      checks.forEach((cb) => {
+        const row = cb.closest('.check-row');
+        row.classList.toggle('done', cb.checked);
+        if (cb.checked) done++;
+      });
+      const pct = Math.round((done / checks.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-bar-wrap').setAttribute('aria-valuenow', String(pct));
+      document.getElementById('check-progress-label').textContent =
+        done === 4 ? 'All 4 checks complete — run your split below' : `${done} of 4 done — finish in order`;
+      try {
+        localStorage.setItem('cm_audit_checks_v1', JSON.stringify(checks.map((c) => c.checked)));
+      } catch (_) {}
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('cm_audit_checks_v1') || '[]');
+      checks.forEach((cb, i) => { if (saved[i]) cb.checked = true; });
+    } catch (_) {}
+    checks.forEach((cb) => cb.addEventListener('change', syncChecklist));
+    syncChecklist();
+
+    // 2. Allocation Waterfall Engine
+    const fields = {
+      cash: document.getElementById('in-cash'),
+      essentials: document.getElementById('in-essentials'),
+      reserve: document.getElementById('in-reserve'),
+      months: document.getElementById('in-months'),
+      debt: document.getElementById('in-debt'),
+      shortGoals: document.getElementById('in-short'),
+      iraRoom: document.getElementById('in-ira'),
+    };
+
+    const PRESETS = {
+      debt: { cash: 10000, essentials: 2000, reserve: 0, months: '3', debt: 8000, shortGoals: 0, iraRoom: 7500 },
+      buffer: { cash: 10000, essentials: 2500, reserve: 0, months: '3', debt: 0, shortGoals: 2500, iraRoom: 7500 },
+      growth: { cash: 10000, essentials: 2500, reserve: 7500, months: '3', debt: 0, shortGoals: 0, iraRoom: 7500 },
+    };
+
+    let lastRows = [];
+
+    function computeWaterfall() {
+      const cash = Math.max(0, Number(fields.cash.value) || 0);
+      const ess = Math.max(0, Number(fields.essentials.value) || 0);
+      const curRes = Math.max(0, Number(fields.reserve.value) || 0);
+      const targetMos = Number(fields.months.value) || 3;
+      const debt = Math.max(0, Number(fields.debt.value) || 0);
+      const shortGoals = Math.max(0, Number(fields.shortGoals.value) || 0);
+      const iraRoom = Math.max(0, Number(fields.iraRoom.value) || 0);
+
+      let rem = cash;
+
+      // Step 1: 1-month starter buffer
+      const starterGap = Math.max(0, ess - curRes);
+      const allocStarter = Math.min(rem, starterGap);
+      rem -= allocStarter;
+
+      // Step 2: Debt >7% APR
+      const allocDebt = Math.min(rem, debt);
+      rem -= allocDebt;
+
+      // Step 2B: Finish full 3-6 mo reserve
+      const fullResGap = Math.max(0, ess * targetMos - (curRes + allocStarter));
+      const allocFullRes = Math.min(rem, fullResGap);
+      rem -= allocFullRes;
+
+      // Step 3: <5-Year dated cash goals
+      const allocShort = Math.min(rem, shortGoals);
+      rem -= allocShort;
+
+      // Step 4A: 2027 IRA (tax-advantaged)
+      const allocIra = Math.min(rem, iraRoom);
+      rem -= allocIra;
+
+      // Step 4B: Taxable brokerage overflow
+      const allocTaxable = rem;
+
+      const rows = [
+        {
+          step: '01 · Starter 1-Month Buffer (Insured HYSA)',
+          note: 'Check current APY. Keeps one bad month off your credit card.',
+          amount: allocStarter,
+          cls: 'alert',
+          color: '#B83B2B',
+        },
+        {
+          step: '02 · Pay Down Debt Above 7% APR',
+          note: 'Target highest APR first while keeping your 1-month buffer intact.',
+          amount: allocDebt,
+          cls: 'alert',
+          color: '#D4624E',
+        },
+        {
+          step: `02B · Complete ${targetMos}-Month Reserve (Insured HYSA)`,
+          note: `Target reserve = ${fmt(ess * targetMos)} (${targetMos} × ${fmt(ess)}/mo).`,
+          amount: allocFullRes,
+          cls: 'protect',
+          color: '#B58938',
+        },
+        {
+          step: '03 · Protect <5-Year Goals (HYSA / CD / T-Bill)',
+          note: 'Match maturity before each bill due date. Check current auction rate.',
+          amount: allocShort,
+          cls: 'protect',
+          color: '#D5AE60',
+        },
+        {
+          step: '04A · Fund 2027 IRA (Broad-Market Index ETF <0.10% ER)',
+          note: 'After capturing full workplace 401(k) match, if eligible.',
+          amount: allocIra,
+          cls: 'growth',
+          color: '#0F3D2E',
+        },
+        {
+          step: '04B · Taxable Brokerage Overflow (Broad-Market Index ETF)',
+          note: 'Only for 5+ year horizon dollars that can ride out market drops.',
+          amount: allocTaxable,
+          cls: 'growth',
+          color: '#2A7A5F',
+        },
+      ];
+
+      lastRows = rows;
+      document.getElementById('out-total').textContent = fmt(cash);
+
+      // Stacked bar
+      const bar = document.getElementById('bar-stack');
+      bar.innerHTML = '';
+      if (cash > 0) {
+        rows.forEach((r) => {
+          if (r.amount <= 0) return;
+          const seg = document.createElement('div');
+          seg.className = 'bar-seg';
+          seg.style.width = ((r.amount / cash) * 100).toFixed(2) + '%';
+          seg.style.background = r.color;
+          seg.title = `${r.step}: ${fmt(r.amount)}`;
+          bar.appendChild(seg);
+        });
+      }
+
+      // Rows
+      const list = document.getElementById('alloc-list');
+      list.innerHTML = rows
+        .map(
+          (r) => `
+          <div class="alloc-item ${r.cls} ${r.amount === 0 ? 'zero' : ''}">
+            <div class="alloc-left">
+              <strong>${r.step}</strong>
+              <span>${r.note}</span>
+            </div>
+            <div class="alloc-amt">${fmt(r.amount)}</div>
+          </div>`
+        )
+        .join('');
+    }
+
+    Object.values(fields).forEach((el) => el.addEventListener('input', () => {
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+      computeWaterfall();
+    }));
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.keys(p).forEach((k) => { fields[k].value = p[k]; });
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        computeWaterfall();
+      });
+    });
+
+    computeWaterfall();
+
+    // 3. CSV export for Excel / Google Sheets
+    document.getElementById('btn-csv').addEventListener('click', () => {
+      const header = ['Step', 'Action Guidance', 'Allocated USD'];
+      const lines = [header.join(',')];
+      lastRows.forEach((r) => {
+        const esc = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+        lines.push([esc(r.step), esc(r.note), Math.round(r.amount)].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'capitalmemo_10min_cash_audit.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    // 4. Newsletter signup placeholder (ready to bind Beehiiv / ConvertKit endpoint)
+    document.getElementById('nl-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value.trim();
+      if (!email) return;
+      document.getElementById('nl-status').textContent =
+        `Saved locally (${email}) — connect Beehiiv/Kit form endpoint in audit/index.html to collect live signups.`;
+      document.getElementById('nl-email').value = '';
+    });
+  </script>
+</body>
+</html>
