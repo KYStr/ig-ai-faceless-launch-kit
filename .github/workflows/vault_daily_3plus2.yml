@@ -2,10 +2,9 @@ name: AgentKystr 3+2 Daily Auto-Publisher (5 Posts/Day)
 
 on:
   schedule:
-    # Off-peak hourly heartbeat (:23 past every hour) so GitHub never drops top-of-hour crons.
-    # Auto-publishes due EST slots: 09:00 gq-reel, 12:00 ppt-carousel, 15:00 ai-reel,
-    # 17:00 news-prep-and-carousel, 20:00 news-reel (with automatic catch-up if any hour is delayed!).
-    - cron: "23 * * * *"
+    # 6 off-peak EST publishing & catch-up slots (09:17, 12:17, 15:17, 17:17, 20:17, 22:17 EST)
+    # Uses proven multi-hour single-quoted cron format to avoid GitHub public-repo hourly throttling.
+    - cron: '17 1,3,14,17,20,22 * * *'
 
   workflow_dispatch:
     inputs:
