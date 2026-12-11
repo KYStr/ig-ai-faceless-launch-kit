@@ -1,10 +1,20 @@
 {
-  "schema_version": "2.0",
-  "verified_at": "2026-12-08",
+  "schema_version": "3.0",
+  "verified_at": "2026-12-10",
   "expires_default": "2027-12-31",
   "sources": {
-    "irs_retirement_2027": "IRS IR-2026-136 / Notice 2026-66 (Nov 12, 2026)",
-    "irs_hsa_2027": "IRS Rev. Proc. 2026-24 (May 29, 2026)"
+    "irs_retirement_2027": {
+      "citation": "IRS IR-2026-136 / Notice 2026-66 (Nov 12, 2026)",
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500"
+    },
+    "irs_hsa_2027": {
+      "citation": "IRS Rev. Proc. 2026-24 (May 29, 2026)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf"
+    },
+    "fed_g19_credit_card_apr": {
+      "citation": "Federal Reserve G.19 Consumer Credit (Aug 2026 accounts assessed interest: 22.36%)",
+      "url": "https://www.federalreserve.gov/releases/g19/current/"
+    }
   },
   "irs_limits": {
     "2026": {
@@ -32,6 +42,10 @@
       "simple_ira": 17500
     }
   },
+  "benchmarks": {
+    "fed_g19_avg_cc_apr_pct": 22.36,
+    "fed_g19_as_of": "Aug 2026"
+  },
   "evergreen_rules": {
     "high_apr_debt_cutoff_pct": 7,
     "cash_horizon_cutoff_years": 5,
@@ -39,74 +53,141 @@
     "emergency_fund_months_stable": 3,
     "emergency_fund_months_variable": 6,
     "never_hardcode_rates": true,
-    "never_name_specific_tickers": true
+    "never_name_specific_tickers": true,
+    "no_exclamation_marks_in_memo": true
   },
-  "content_mix_targets": {
-    "personal_finance_pct": 70,
-    "investing_fundamentals_pct": 20,
-    "macro_to_wallet_news_pct": 10,
-    "cadence_per_week": "3-4 high-quality posts (EST 7-9 PM = Taipei next day 8-10 AM)"
+  "cadence_strategy": {
+    "posts_per_week": 3,
+    "weekly_mix": "2 Evergreen (Type A) + 1 Calendar/Macro (Type B/C)",
+    "buffer_target_posts": 18,
+    "publish_window_est": "Tue / Thu / Sun 19:00-21:00 EST (Taipei next day 08:00-10:00)"
   },
-  "three_layer_queue_sample": [
+  "six_week_18_post_calendar": [
     {
-      "memo_id": "MEMO #001",
-      "layer": "L3_evergreen",
-      "category": "personal_finance",
+      "memo_id": "MEMO #001", "week": 1, "slot": "Tue", "tier": "A_evergreen", "format": "decision_tree",
       "decision_core_key": "cash_deployment_order_above_ira_limit",
-      "cover_hook": "Your $10K is losing money in checking.",
-      "cover_sub": "Follow this 4-step order before you move a dollar.",
-      "audit_minutes": 10,
-      "cta_keyword": "AUDIT",
-      "next_memo_teaser": "MEMO #002: Fastest way to kill credit card debt",
+      "hook": "Your $10K is sitting in checking.",
+      "sub": "Here's the 4-step order before you move a dollar.",
       "expires": "2027-12-31"
     },
     {
-      "memo_id": "MEMO #002",
-      "layer": "L2_calendar",
-      "category": "personal_finance",
-      "decision_core_key": "2027_irs_contribution_limits_action_plan",
-      "cover_hook": "2027 IRS limits just changed.",
-      "cover_sub": "Update these 3 payroll numbers before Jan 1.",
-      "audit_minutes": 10,
-      "cta_keyword": "2027",
-      "next_memo_teaser": "MEMO #003: 5 year-end money moves before Dec 31",
-      "expires": "2027-03-31"
-    },
-    {
-      "memo_id": "MEMO #003",
-      "layer": "L2_calendar",
-      "category": "personal_finance",
-      "decision_core_key": "december_year_end_tax_checklist",
-      "cover_hook": "5 money moves before Dec 31.",
-      "cover_sub": "Miss these deadlines and you wait another year.",
-      "audit_minutes": 15,
-      "cta_keyword": "YEAREND",
-      "next_memo_teaser": "MEMO #004: Pay off 6% mortgage vs. invest?",
+      "memo_id": "MEMO #002", "week": 1, "slot": "Thu", "tier": "B_annual", "format": "calendar_checklist",
+      "decision_core_key": "year_end_dec31_tax_money_moves",
+      "hook": "5 money moves before Dec 31.",
+      "sub": "Miss these deadlines and you wait another 12 months.",
       "expires": "2026-12-31"
     },
     {
-      "memo_id": "MEMO #004",
-      "layer": "L3_evergreen",
-      "category": "personal_finance",
-      "decision_core_key": "pay_off_debt_vs_invest_breakeven",
-      "cover_hook": "Pay off your mortgage or invest?",
-      "cover_sub": "Use this exact rate-cutoff rule to decide in 2 minutes.",
-      "audit_minutes": 5,
-      "cta_keyword": "MATH",
-      "next_memo_teaser": "MEMO #005: 3 numbers to check before any earnings reaction",
-      "expires": "2027-12-31"
+      "memo_id": "MEMO #003", "week": 1, "slot": "Sun", "tier": "A_evergreen", "format": "script_template",
+      "decision_core_key": "credit_card_apr_negotiation_script",
+      "hook": "Call your card issuer. Read this.",
+      "sub": "Word-for-word script to ask for a lower APR or fee waiver.",
+      "expires": null
     },
     {
-      "memo_id": "MEMO #005",
-      "layer": "L3_evergreen",
-      "category": "investing_fundamentals",
-      "decision_core_key": "earnings_report_3_number_check",
-      "cover_hook": "Stop reacting to earnings headlines.",
-      "cover_sub": "Check these 3 numbers in any 10-Q first.",
-      "audit_minutes": 5,
-      "cta_keyword": "10Q",
-      "next_memo_teaser": "MEMO #006: Fed rate move — 3 wallet checks",
-      "expires": "2027-12-31"
+      "memo_id": "MEMO #004", "week": 2, "slot": "Tue", "tier": "A_evergreen", "format": "decision_tree",
+      "decision_core_key": "credit_card_avalanche_vs_snowball_order",
+      "hook": "Fastest way to kill card debt.",
+      "sub": "Avalanche vs. snowball — the exact math decides.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #005", "week": 2, "slot": "Thu", "tier": "B_annual", "format": "annual_limits_action",
+      "decision_core_key": "2027_irs_retirement_hsa_limits_payroll_update",
+      "hook": "2027 IRS limits just changed.",
+      "sub": "Update these 3 payroll numbers before Jan 1.",
+      "expires": "2027-03-31"
+    },
+    {
+      "memo_id": "MEMO #006", "week": 2, "slot": "Sun", "tier": "A_evergreen", "format": "term_plus_action",
+      "decision_core_key": "apy_vs_apr_30s_check",
+      "hook": "APY vs. APR in 30 seconds.",
+      "sub": "And which number to check first on every statement.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #007", "week": 3, "slot": "Tue", "tier": "A_evergreen", "format": "life_event_playbook",
+      "decision_core_key": "layoff_72_hour_cash_triage",
+      "hook": "Laid off today? Do this first.",
+      "sub": "Your 72-hour cash, Cobra, and severance checklist.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #008", "week": 3, "slot": "Thu", "tier": "B_annual", "format": "calendar_checklist",
+      "decision_core_key": "january_first_paycheck_2027_audit",
+      "hook": "Check your first 2027 paycheck.",
+      "sub": "4 payroll lines that quietly cost you thousands.",
+      "expires": "2027-02-28"
+    },
+    {
+      "memo_id": "MEMO #009", "week": 3, "slot": "Sun", "tier": "A_evergreen", "format": "formula_vs_matrix",
+      "decision_core_key": "pay_off_mortgage_vs_invest_cutoff_rule",
+      "hook": "Pay off your mortgage or invest?",
+      "sub": "Use this after-tax rate cutoff to decide in 2 minutes.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #010", "week": 4, "slot": "Tue", "tier": "A_evergreen", "format": "common_mistakes",
+      "decision_core_key": "five_401k_mistakes_long_term_drag",
+      "hook": "5 401(k) mistakes that cost $100K.",
+      "sub": "Check your plan settings in 10 minutes tonight.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #011", "week": 4, "slot": "Thu", "tier": "C_macro_template", "format": "macro_to_wallet",
+      "decision_core_key": "fed_rate_decision_wallet_moves_jan2027",
+      "hook": "Fed rate decision: 3 wallet moves.",
+      "sub": "What to check on your HYSA, T-bills, and debt this week.",
+      "expires": "2027-02-15"
+    },
+    {
+      "memo_id": "MEMO #012", "week": 4, "slot": "Sun", "tier": "A_evergreen", "format": "script_template",
+      "decision_core_key": "job_offer_hr_5_questions_script",
+      "hook": "5 questions before signing a job offer.",
+      "sub": "Don't leave $10K+ in benefits and match on the table.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #013", "week": 5, "slot": "Tue", "tier": "A_evergreen", "format": "decision_tree",
+      "decision_core_key": "roth_vs_traditional_3_question_tree",
+      "hook": "Roth or Traditional?",
+      "sub": "3 tax-bracket questions decide it cleanly.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #014", "week": 5, "slot": "Thu", "tier": "B_annual", "format": "calendar_checklist",
+      "decision_core_key": "tax_season_document_prep_checklist_2027",
+      "hook": "Tax season starts now. Get ready.",
+      "sub": "The 1-page folder checklist before W-2s & 1099s arrive.",
+      "expires": "2027-04-15"
+    },
+    {
+      "memo_id": "MEMO #015", "week": 5, "slot": "Sun", "tier": "A_evergreen", "format": "routine_checklist",
+      "decision_core_key": "sunday_10_minute_money_reset",
+      "hook": "The 10-minute Sunday money reset.",
+      "sub": "4 checks that keep your bills and cash on autopilot.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #016", "week": 6, "slot": "Tue", "tier": "A_evergreen", "format": "formula_vs_matrix",
+      "decision_core_key": "rent_vs_buy_5_percent_rule",
+      "hook": "Rent vs. buy: the 5% rule.",
+      "sub": "Run this 60-second formula before calling an agent.",
+      "expires": null
+    },
+    {
+      "memo_id": "MEMO #017", "week": 6, "slot": "Thu", "tier": "B_annual", "format": "calendar_checklist",
+      "decision_core_key": "prior_year_ira_contribution_before_apr15",
+      "hook": "Still haven't funded 2026 IRA?",
+      "sub": "You have until April 15. Follow this 3-step check.",
+      "expires": "2027-04-15"
+    },
+    {
+      "memo_id": "MEMO #018", "week": 6, "slot": "Sun", "tier": "A_evergreen", "format": "routine_checklist",
+      "decision_core_key": "annual_insurance_15min_audit",
+      "hook": "Overpaying for insurance?",
+      "sub": "The 15-minute annual policy audit checklist.",
+      "expires": null
     }
   ]
 }
