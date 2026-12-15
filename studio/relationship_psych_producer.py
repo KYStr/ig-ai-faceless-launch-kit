@@ -403,13 +403,172 @@ RETURN STRICT JSON ONLY:
     }
 
 
+def produce_relationship_reel(
+    topic: str,
+    slug: str,
+    brand: str = "@securepatterns",
+    voice_id: str = RELATIONSHIP_VOICE_ID,
+    speed: float = RELATIONSHIP_VOICE_SPEED,
+) -> dict:
+    """Produce a full 30fps broadcast Relationship Voiceover Reel MP4 using Voice ID e3cd384158934cc9a01029cd7d278634."""
+    import shutil
+    from autopilot_factory import smoke_test_v40_stage
+    from compositor import render_composite_video
+    from shell_v40 import assemble_v40_shell_html
+    from voice_engine import align_beats_and_captions, extract_word_timestamps
+
+    work_dir = OUT_ROOT / f"reel_{slug}"
+    work_dir.mkdir(parents=True, exist_ok=True)
+    img_model = os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare")
+
+    print(f"\n========== [ACCOUNT #4 RELATIONSHIP REEL] {topic} ==========", flush=True)
+    print(f"  Voice Profile: Fish Audio drama-3 | ID={voice_id} | Speed={speed}x", flush=True)
+
+    # 1. Storyboard & Spoken Script (calm, deeply empathetic, non-judgmental US voice)
+    sb_prompt = f"""You are the Lead Writer & Director for {brand}, a high-trust English relationship & attachment psychology Instagram Reel channel (inspired by @the.holistic.psychologist).
+Write a gripping, deeply empathetic 22-26 second voiceover Reel storyboard (5 beats, ~55-65 spoken words total).
+
+TOPIC: {topic}
+BRAND HANDLE: {brand}
+
+WRITING RULES:
+- Beat 1 opens immediately at t=0.00s with a gut-punch relatable hook (e.g. staring at 'Read 2 hours ago' while your chest tightens).
+- Beat 2 explains the hidden anxious-avoidant nervous system loop WITHOUT blaming either partner.
+- Beat 3 shows what BOTH partners are silently feeling inside.
+- Beat 4 delivers the exact word-for-word text rewrite (protest text crossed out -> calm secure text bubble).
+- Beat 5 closes with one resonant emotional truth + gentle save/send-to-your-partner CTA mentioning `{brand}` (write the spoken handle clearly as `Secure Patterns` or keep CTA natural like "Save this and follow for more").
+- Warm, calm, natural conversational English. NO robotic therapy jargon, NO hype, NO exclamation marks.
+
+RETURN STRICT JSON ONLY:
+{{
+  "theme": {{
+    "accent_hex": "#E8B88A",
+    "accent2_hex": "#7AB394",
+    "mood": "Warm candlelit evening linen shifting to serene morning sage"
+  }},
+  "image_prompt_1": "Minimalist warm editorial gouache illustration of two people sitting near a quiet evening apartment window holding phones in soft amber lamplight, deep espresso shadows, clean negative space, ZERO text",
+  "image_prompt_2": "Minimalist warm editorial gouache illustration of morning sunlight streaming across a quiet wooden table with two ceramic tea cups and soft sage leaves, calm peaceful atmosphere, ZERO text",
+  "highlight_keywords": ["Read", "loop", "silence", "safe", "feeling", "accusation", "secure"],
+  "beats": [
+    {{"id": "beat_1", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
+    {{"id": "beat_2", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
+    {{"id": "beat_3", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
+    {{"id": "beat_4", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}},
+    {{"id": "beat_5", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}}
+  ],
+  "caption": "Warm, resonant IG Reel caption (110-150 words) mirroring the anxious-avoidant texting trap & exact script rewrite, ending with 'Save this or send it to someone you love.' + educational psychology note + 5 hashtags (#attachmentstyles #relationshippsychology #healthycommunication #anxiousattachment #secureattachment)."
+}}"""
+
+    raw_sb = call_gpt62("You are an empathetic Relationship Psychology Reel Director. Return ONLY valid JSON.", sb_prompt, expect_json=True)
+    m_sb = re.search(r"\{.*\}", raw_sb, re.DOTALL)
+    sb = json.loads(m_sb.group(0) if m_sb else raw_sb)
+    (work_dir / "storyboard_rel.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # 2. Generate 2 Warm Editorial Gouache Backdrops (reuse sample_001 warm art if present!)
+    cached_bg1 = OUT_ROOT / "sample_001_anxious_avoidant" / "reel_bg_warm.jpg"
+    if cached_bg1.exists() and not (work_dir / "l2_scene_1.jpg").exists():
+        shutil.copy2(cached_bg1, work_dir / "l2_scene_1.jpg")
+    elif not (work_dir / "l2_scene_1.jpg").exists():
+        generate_l2_openai_image(sb["image_prompt_1"], work_dir / "l2_scene_1.jpg", model=img_model, orientation="portrait")
+    if not (work_dir / "l2_scene_2.jpg").exists():
+        generate_l2_openai_image(sb["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation="portrait")
+
+    # 3. Synthesize Warm Voiceover with Relationship Voice ID e3cd384158934cc9a01029cd7d278634 @ 1.08x
+    full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
+    vo_mp3 = work_dir / "voiceover_rel.mp3"
+    vo_info = synthesize_voiceover(full_script, vo_mp3, voice_id=voice_id, speed=speed, profile="relationship")
+    print(f"  [Voice] Synthesized -> {vo_info}", flush=True)
+
+    whisper_json = work_dir / "whisper_rel.json"
+    extract_word_timestamps(vo_mp3, whisper_json, handle_fix=brand)
+    al = align_beats_and_captions(sb["beats"], whisper_json, keywords=sb.get("highlight_keywords", []), handle_fix=brand)
+    (work_dir / "alignment_rel.json").write_text(json.dumps(al, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"  [Whisper] Total duration = {al['duration']:.2f}s | Beats = {al['beat_starts']}", flush=True)
+
+    # 4. Bespoke Warm Editorial Motion Graphics Stage inside V4.0 Iron Shell (#creative-stage 880x772)
+    beat_summary = [
+        {"i": i, "start": al["beat_starts"][i], "spoken": b["spoken"], "visual": b["visual_concept"]}
+        for i, b in enumerate(sb["beats"])
+    ]
+    stage_prompt_base = f"""Build a deeply warm, serene, emotionally gripping animated stage inside `#creative-stage` (`width: 880px; height: 772px; position: relative; overflow: hidden;`) for a Relationship Psychology Reel ({brand}).
+
+AESTHETIC MANDATE (CRITICAL — STRICTLY NON-TECH!):
+- Palette: Warm Linen cards (`rgba(247, 242, 234, 0.95)`), Espresso ink (`#2B211C`), Terracotta accent (`#A65038`), Calm Sage (`#486B5A`), Warm Sand (`#E8B88A`).
+- ZERO cyberpunk, ZERO neon cyan/purple, ZERO code/terminal UI! Think NYT Editorial + Apple Notes + serene therapy journal + realistic iMessage bubbles!
+- Typography: Use Georgia/serif for emotional headlines and clean sans-serif for crisp iMessage chat bubbles & labels (minimum 22px body, 26-30px chat bubbles).
+- LAYOUT SAFETY: Keep >= 16px margin inside `880x772`. Use HTML Flexbox for ALL cards, badges, chat bubbles, and buttons (NEVER fixed-width SVG `<rect>` pills!). Use SVG ONLY for delicate connecting arrows/loop arcs or strike-through lines.
+- ANIMATION CONTRACT:
+  - Define 5 `.scene` containers (`#scene-0` .. `#scene-4`) inside `#creative-stage` with `position: absolute; inset: 16px; display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none;`.
+  - Implement `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` deterministically from `(t, beatIdx, localT, prog)` ONLY (NO CSS animations/transitions/setInterval!).
+  - Smoothly show `#scene-${{beatIdx}}` (`opacity: 1`) and animate beat-specific micro-motion using `prog` (0..1):
+    - Beat 0: iMessage notification card `"Read 2 hours ago"` + typing dots pulsing gently + subtle tension meter
+    - Beat 1: Clean 4-node Anxious ↔ Avoidant cycle cards illuminating sequentially as `prog` advances
+    - Beat 2: Equal-height 2-column split card ("Anxious Nervous System" vs "Avoidant Nervous System") fading in left then right
+    - Beat 3: Realistic iMessage rewrite card — protest bubble (`"Why are you ignoring me?"`) gets a smooth terracotta strike-through line drawn across it (`prog` 0.15→0.45), then the calm sage secure text bubble slides smoothly up (`prog` 0.45→0.85)
+    - Beat 4: Serene warm linen takeaway card (`"Name the feeling, not the accusation."`) + gentle save/share cue for `{brand}`
+
+BEATS & EXACT TIMING:
+{json.dumps(beat_summary, indent=2, ensure_ascii=False)}
+
+RETURN STRICT JSON ONLY:
+{{"css": "...", "html": "...", "js": "..."}}"""
+
+    html_path = None
+    last_err = None
+    for attempt in range(1, 3):
+        p_full = stage_prompt_base + (f"\nPREVIOUS SMOKE TEST ERROR — FIX IMMEDIATELY:\n{last_err}" if last_err else "")
+        raw_b = call_gpt62(
+            "You are a warm editorial motion-graphics engineer crafting serene relationship psychology Reels. Return ONLY valid JSON with keys css, html, js.",
+            p_full,
+            expect_json=True,
+        )
+        m_b = re.search(r"\{.*\}", raw_b, re.DOTALL)
+        bundle = json.loads(m_b.group(0) if m_b else raw_b)
+        html_path = assemble_v40_shell_html(work_dir, sb, al, bundle, width=1080, height=1920)
+        try:
+            smoke_test_v40_stage(html_path, al["beat_starts"], al["duration"], 1080, 1920)
+            print(f"  [Relationship Reel QA] PASSED smoke test on attempt {attempt}!", flush=True)
+            break
+        except Exception as exc:
+            last_err = str(exc)
+            print(f"  [Relationship Reel QA] Attempt {attempt} caught: {last_err}", flush=True)
+            if attempt == 2:
+                raise
+
+    assert html_path is not None
+    cap_path = work_dir / "caption.txt"
+    cap_path.write_text(sb["caption"], encoding="utf-8")
+
+    # 5. Full Broadcast 30fps Render (12Mbps, bt709, 48kHz Stereo -14 LUFS)
+    out_mp4 = work_dir / f"REL_001_{slug}.mp4"
+    render_composite_video(
+        html_path, out_mp4, vo_mp3, al["duration"],
+        fps=30, width=1080, height=1920, beat_times=al["transition_times"],
+    )
+    print(f"  [DONE] Broadcast Relationship Reel rendered -> {out_mp4}", flush=True)
+    return {
+        "work_dir": str(work_dir),
+        "mp4": str(out_mp4),
+        "caption": str(cap_path),
+        "duration_s": al["duration"],
+        "voice_id": voice_id,
+        "speed": speed,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["carousel", "reel"], default="carousel")
     ap.add_argument("--topic", default="The Anxious-Avoidant Texting Loop (And the Text That Breaks It)")
     ap.add_argument("--slug", default="sample_001_anxious_avoidant")
     ap.add_argument("--brand", default="@securepatterns")
+    ap.add_argument("--voice-id", default=RELATIONSHIP_VOICE_ID)
+    ap.add_argument("--speed", type=float, default=RELATIONSHIP_VOICE_SPEED)
     args = ap.parse_args()
-    res = generate_relationship_sample(args.topic, args.slug, args.brand)
+    if args.mode == "reel":
+        res = produce_relationship_reel(args.topic, args.slug, args.brand, voice_id=args.voice_id, speed=args.speed)
+    else:
+        res = generate_relationship_sample(args.topic, args.slug, args.brand)
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
 
