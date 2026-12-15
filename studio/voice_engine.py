@@ -14,6 +14,12 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
+RELATIONSHIP_FISH_VOICE_ID = "e3cd384158934cc9a01029cd7d278634"
+
+VOICE_PROFILES = {
+    "ai_tech": {"voice_id": DEFAULT_FISH_VOICE_ID, "speed": 1.25},
+    "relationship": {"voice_id": RELATIONSHIP_FISH_VOICE_ID, "speed": 1.08},
+}
 
 
 def _apply_tempo(mp3_path: Path, speed: float) -> None:
@@ -38,13 +44,19 @@ def synthesize_voiceover(
     voice_id: str | None = None,
     fish_model: str = "drama-3",
     speed: float | None = None,
+    profile: str | None = None,
 ) -> dict:
-    """Generate MP3 voiceover using Fish Audio Drama 3 (or fallback OpenAI TTS) with default 1.25x Reel pacing."""
+    """Generate MP3 voiceover using Fish Audio Drama 3 (or fallback OpenAI TTS) with optional named voice profile."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     fish_key = os.environ.get("FISH_API_KEY", "").strip()
     openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    vid = (voice_id or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID).strip()
-    tempo = float(speed if speed is not None else os.environ.get("VOICE_SPEED", "1.25"))
+    prof = VOICE_PROFILES.get(profile or "", {})
+    vid = (voice_id or prof.get("voice_id") or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID).strip()
+    tempo = float(
+        speed
+        if speed is not None
+        else (prof["speed"] if "speed" in prof else os.environ.get("VOICE_SPEED", "1.25"))
+    )
 
     if fish_key:
         payload = {

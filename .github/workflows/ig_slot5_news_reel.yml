@@ -1,0 +1,40 @@
+name: "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
+
+on:
+  schedule:
+    - cron: '19 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentkystr-ig-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish Today's Pre-Rendered Real-Source AI News Reel
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -u studio/vault_autopublisher.py --slot news-reel
+      - name: Save publish state
+        if: always()
+        run: |
+          git config user.name "AgentKystr Bot"
+          git config user.email "bot@agentkystr.local"
+          [ -f studio/vault_publish_state.json ] && git add studio/vault_publish_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(publish): record Slot 5 news-reel live publish"
+            git pull --rebase origin main
+            git push origin main
+          fi

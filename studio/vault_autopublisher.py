@@ -313,25 +313,29 @@ def run_news_reel_slot(state: dict, dry_run: bool) -> None:
 
 
 def run_auto_slot(state: dict, dry_run: bool) -> None:
-    """Bulletproof hourly catch-up scheduler: checks today's EST date & hour and publishes the next due slot."""
+    """Delay-proof 5-slot rotation scheduler: NEVER deadlocks when GitHub Actions delays a cron past midnight EST."""
     now = datetime.now(EST)
-    today = now.strftime("%Y-%m-%d")
-    hour = now.hour
-    daily = state.setdefault("daily_done", {}).setdefault(today, [])
+    cycle_order = ["gq-reel", "ppt-carousel", "ai-reel", "news-prep-and-carousel", "news-reel"]
 
-    schedule_plan = [
-        (9, "gq-reel"),
-        (12, "ppt-carousel"),
-        (15, "ai-reel"),
-        (17, "news-prep-and-carousel"),
-        (20, "news-reel"),
-    ]
-    due = next((slot for h, slot in schedule_plan if hour >= h and slot not in daily), None)
-    if not due:
-        print(f"[AUTO {today} {now.strftime('%H:%M')} EST] All due slots already published ({daily}). Nothing to do.", flush=True)
-        return
+    # Check elapsed time since last publish (minimum 90-min spacing so delayed jobs never burst-spam)
+    hist = state.get("history", [])
+    if hist:
+        try:
+            last_ts = datetime.fromisoformat(hist[-1]["published_at_est"])
+            elapsed_min = (now - last_ts).total_seconds() / 60.0
+            if elapsed_min < 90:
+                print(f"[AUTO {now.strftime('%Y-%m-%d %H:%M')} EST] Last post was {elapsed_min:.1f}m ago (<90m spacing). Skipping.", flush=True)
+                return
+        except Exception:
+            pass
 
-    print(f"[AUTO {today} {now.strftime('%H:%M')} EST] Next due slot -> {due}", flush=True)
+    next_idx = int(state.get("cycle_index", 0)) % len(cycle_order)
+    due = cycle_order[next_idx]
+    # If news-reel is up next but no pending_news_reel exists, run news-prep-and-carousel instead
+    if due == "news-reel" and not state.get("pending_news_reel"):
+        due = "news-prep-and-carousel"
+
+    print(f"[AUTO {now.strftime('%Y-%m-%d %H:%M')} EST] Publishing next rotation slot -> {due} (idx={next_idx})", flush=True)
     if due == "gq-reel":
         run_vault_reel_slot("GQ_", "published_gq", state, dry_run)
     elif due == "ai-reel":
@@ -344,6 +348,8 @@ def run_auto_slot(state: dict, dry_run: bool) -> None:
         run_news_reel_slot(state, dry_run)
 
     if not dry_run:
+        state["cycle_index"] = (cycle_order.index(due) + 1) % len(cycle_order)
+        today = now.strftime("%Y-%m-%d")
         state.setdefault("daily_done", {}).setdefault(today, [])
         if due not in state["daily_done"][today]:
             state["daily_done"][today].append(due)

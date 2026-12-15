@@ -1,0 +1,40 @@
+name: "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
+
+on:
+  schedule:
+    - cron: '23 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentkystr-ig-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish next PPT Carousel
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -u studio/vault_autopublisher.py --slot ppt-carousel
+      - name: Save publish state
+        if: always()
+        run: |
+          git config user.name "AgentKystr Bot"
+          git config user.email "bot@agentkystr.local"
+          [ -f studio/vault_publish_state.json ] && git add studio/vault_publish_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(publish): record Slot 2 ppt-carousel live publish"
+            git pull --rebase origin main
+            git push origin main
+          fi

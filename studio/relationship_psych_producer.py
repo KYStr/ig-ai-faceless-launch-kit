@@ -26,6 +26,10 @@ sys.path.insert(0, str(BASE_DIR / "studio"))
 
 from autopilot_factory import call_gpt62
 from media_fetcher import generate_l2_openai_image
+from voice_engine import RELATIONSHIP_FISH_VOICE_ID, synthesize_voiceover
+
+RELATIONSHIP_VOICE_ID = RELATIONSHIP_FISH_VOICE_ID  # e3cd384158934cc9a01029cd7d278634
+RELATIONSHIP_VOICE_SPEED = 1.08  # Calm, empathetic pacing for relationship Reels
 
 OUT_ROOT = BASE_DIR / "studio" / "relationship_psych_output"
 
