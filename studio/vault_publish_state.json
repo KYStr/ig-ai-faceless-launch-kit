@@ -2,7 +2,9 @@
   "published_gq": [
     "GQ_003_bookmarks.mp4"
   ],
-  "published_ai": [],
+  "published_ai": [
+    "AI_003_open-webui.mp4"
+  ],
   "published_carousels": [
     "CAR_001"
   ],
@@ -26,6 +28,12 @@
       "item": "CAR_001_mcp-explained",
       "ig_media_id": "18110550854206123",
       "published_at_est": "2026-12-11T00:18:19-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_003_open-webui.mp4",
+      "ig_media_id": "18228701446352514",
+      "published_at_est": "2026-12-15T04:50:24.073383-05:00"
     }
   ]
 }
