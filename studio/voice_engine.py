@@ -14,11 +14,23 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
-RELATIONSHIP_FISH_VOICE_ID = "e3cd384158934cc9a01029cd7d278634"
+RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz)
 
 VOICE_PROFILES = {
-    "ai_tech": {"voice_id": DEFAULT_FISH_VOICE_ID, "speed": 1.25},
-    "relationship": {"voice_id": RELATIONSHIP_FISH_VOICE_ID, "speed": 1.08},
+    "ai_tech": {
+        "voice_id": DEFAULT_FISH_VOICE_ID,
+        "speed": 1.25,
+        "fish_model": "s3-pro",
+        "openai_voice": "onyx",
+        "openai_instructions": "Crisp, energetic tech creator tone for an Instagram Reel.",
+    },
+    "relationship": {
+        "voice_id": RELATIONSHIP_FISH_VOICE_ID,
+        "speed": 1.00,
+        "fish_model": "s3-pro",
+        "openai_voice": "sage",
+        "openai_instructions": "Warm, softly voiced, deeply grounded female relationship mentor telling an intimate late-night story.",
+    },
 }
 
 
@@ -42,16 +54,17 @@ def synthesize_voiceover(
     drama3_text: str,
     out_mp3: Path,
     voice_id: str | None = None,
-    fish_model: str = "drama-3",
+    fish_model: str | None = None,
     speed: float | None = None,
     profile: str | None = None,
 ) -> dict:
-    """Generate MP3 voiceover using Fish Audio Drama 3 (or fallback OpenAI TTS) with optional named voice profile."""
+    """Generate MP3 voiceover using Fish Audio S3 Pro (supports [bracket] cues; optional drama-3) with profile-aware OpenAI fallback."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     fish_key = os.environ.get("FISH_API_KEY", "").strip()
     openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
     prof = VOICE_PROFILES.get(profile or "", {})
     vid = (voice_id or prof.get("voice_id") or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID).strip()
+    model_hdr = (fish_model or prof.get("fish_model") or os.environ.get("FISH_MODEL") or "s3-pro").strip()
     tempo = float(
         speed
         if speed is not None
@@ -71,7 +84,7 @@ def synthesize_voiceover(
             headers={
                 "Authorization": f"Bearer {fish_key}",
                 "Content-Type": "application/json",
-                "model": fish_model,
+                "model": model_hdr,
             },
             method="POST",
         )
@@ -82,7 +95,7 @@ def synthesize_voiceover(
             _apply_tempo(out_mp3, tempo)
             return {
                 "provider": "fish_audio",
-                "model": fish_model,
+                "model": model_hdr,
                 "voice_id": vid,
                 "speed": tempo,
                 "utf8_bytes": len(drama3_text.encode("utf-8")),
@@ -98,11 +111,13 @@ def synthesize_voiceover(
     import re
     clean_text = re.sub(r"\[[^\]]+\]", "", drama3_text)
     clean_text = re.sub(r"</?[a-z]+>", "", clean_text).strip()
+    oa_voice = prof.get("openai_voice", "onyx")
+    oa_instr = prof.get("openai_instructions", "Crisp, energetic tech creator tone for an Instagram Reel.")
     payload = {
         "model": "gpt-4o-mini-tts",
-        "voice": "onyx",
+        "voice": oa_voice,
         "input": clean_text,
-        "instructions": "Crisp, energetic tech creator tone for an Instagram Reel.",
+        "instructions": oa_instr,
         "response_format": "mp3",
     }
     req = urllib.request.Request(
@@ -115,7 +130,13 @@ def synthesize_voiceover(
         audio_bytes = resp.read()
     out_mp3.write_bytes(audio_bytes)
     _apply_tempo(out_mp3, tempo)
-    return {"provider": "openai", "model": "gpt-4o-mini-tts", "speed": tempo, "file_bytes": out_mp3.stat().st_size}
+    return {
+        "provider": "openai",
+        "model": "gpt-4o-mini-tts",
+        "voice": oa_voice,
+        "speed": tempo,
+        "file_bytes": out_mp3.stat().st_size,
+    }
 
 
 def extract_word_timestamps(mp3_path: Path, out_json: Path, handle_fix: str = "@agentkystr") -> tuple[list[dict], float]:
