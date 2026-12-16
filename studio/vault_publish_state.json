@@ -5,7 +5,8 @@
     "GQ_005_cart.mp4"
   ],
   "published_ai": [
-    "AI_003_open-webui.mp4"
+    "AI_003_open-webui.mp4",
+    "AI_004_vllm.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -70,6 +71,12 @@
       "item": "CAR_002_local-llm-stack",
       "ig_media_id": "18033644441864144",
       "published_at_est": "2026-12-16T03:07:01.985332-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_004_vllm.mp4",
+      "ig_media_id": "18111326120198674",
+      "published_at_est": "2026-12-16T04:22:10.094074-05:00"
     }
   ]
 }
