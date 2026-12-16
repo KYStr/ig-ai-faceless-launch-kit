@@ -584,11 +584,11 @@ GIVE THIS REEL A GENUINE SOUL — YOU HAVE FULL CREATIVE FREEDOM on layout, visu
 Surprise the viewer with bespoke, poetic, cinema-grade visual storytelling (editorial typography, delicate hand-crafted SVG scenes/motifs, intimate journal notes, subtle chat fragments, memory timelines, warm light choreography — whatever best serves THIS exact story!). Avoid generic cookie-cutter boxes or tech/cyberpunk tropes.
 
 HARD REELS TECHNICAL LIMITS (ONLY THESE ARE FIXED):
-1. Canvas: `#creative-stage` is strictly `width: 880px; height: 772px; position: relative; overflow: hidden; background: transparent;` (it sits inside the Meta IG Safe Zone above a full-bleed animated background illustration + below a progress bar + above keyword-pop subtitles). Keep `#creative-stage` transparent so the full-bleed artwork glows behind your floating visual elements!
+1. Canvas: Your HTML is injected DIRECTLY INSIDE the outer shell's existing `#creative-stage` container (`880px x 772px`, transparent, sitting inside the Meta IG Safe Zone above a full-bleed animated background illustration + below a progress bar + above keyword-pop subtitles). Return ONLY the inner `.scene` elements — do NOT wrap them in `<div id="creative-stage">` and do NOT override `#creative-stage`'s `position`/`top`/`left` in CSS! Keep stage background transparent so the full-bleed artwork glows behind your floating visual elements.
 2. Safe Margin & Zero Overflow: Keep all text/elements >= 16px inside `880x772` so nothing clips. Use HTML Flexbox/Grid for text cards/pills (NEVER fixed-width SVG `<rect>` behind variable text); use SVG freely for bespoke illustrations, organic curves, line art, or motion metaphors.
 3. Mobile Legibility: Minimum body font size `22px`, strong contrast against warm linen or translucent dark-espresso glass surfaces.
 4. Deterministic Frame Clock (REQUIRED for 30fps headless capture):
-   - Define `{n_beats}` `.scene` elements (`#scene-0` .. `#scene-{n_beats - 1}`) inside `#creative-stage`.
+   - Define `{n_beats}` `.scene` elements (`#scene-0` .. `#scene-{n_beats - 1}`) positioned `position: absolute; inset: 0;` inside `#creative-stage`.
    - Implement `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` computed 100% deterministically from `(t, beatIdx, localT, prog)` — ZERO CSS animations, ZERO CSS transitions, ZERO `setInterval`/`requestAnimationFrame`.
    - `#scene-0` MUST be clearly visible and gripping right at `t = 0.00s` (Frame 0 = IG Reels cover!).
    - Cross-fade beats crisply in `<= 0.4s` using `localT` (NOT slow `prog` ramps that cause ghosting!), and make key elements arrive swiftly (`0.4–0.8s`) in sync with the narration.
@@ -630,7 +630,7 @@ RETURN STRICT JSON ONLY:
 
     # Compute exact cost ledger
     llm_usd = sum(c["cost_usd"] for c in cost_ledger["llm_calls"])
-    img_usd = cost_ledger["images"] * 0.045
+    img_usd = cost_ledger["images"] * 0.0348
     cost_ledger["llm_usd"] = round(llm_usd, 5)
     cost_ledger["img_usd_est"] = round(img_usd, 5)
     cost_ledger["openai_total_usd"] = round(llm_usd + img_usd + cost_ledger["whisper_usd"] + (cost_ledger["tts_usd"] if vo_info.get("provider") == "openai" else 0.0), 5)

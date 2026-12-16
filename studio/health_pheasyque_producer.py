@@ -423,11 +423,11 @@ You have a bespoke zero-text anatomical studio illustration saved locally right 
 BRAND DNA: Crisp clinical sports-science lab — clean off-white `#F8F9FB` floating cards (`border-radius: 26px`), deep charcoal ink `#141923`, target-muscle Crimson `#E63946`, synergist Amber `#E9963A`, optimal-form Teal `#2A9D8F`. Zero neon cyberpunk clutter.
 
 HARD REELS TECHNICAL LIMITS (ONLY THESE ARE FIXED):
-1. Canvas: `#creative-stage` is strictly `width: 880px; height: 772px; position: relative; overflow: hidden; background: transparent;` inside the Meta IG Safe Zone. Keep `#creative-stage` transparent so the dark moody studio backdrop frames your floating crisp lab cards!
+1. Canvas: Your HTML is injected DIRECTLY INSIDE the outer shell's existing `#creative-stage` container (`880px x 772px`, transparent, inside the Meta IG Safe Zone). Return ONLY the inner `.scene` elements — do NOT wrap them in `<div id="creative-stage">` and do NOT override `#creative-stage`'s `position`/`top`/`left` in CSS! Keep stage background transparent so the dark moody studio backdrop frames your floating crisp lab cards.
 2. Safe Margin & Zero Overflow: Keep all content >= 16px inside `880x772` so nothing clips. Use HTML Flexbox/Grid for text labels/pills (NEVER fixed-width SVG `<rect>` behind text); use SVG freely for animated biomechanics diagrams, angles, protractors, and force vectors.
 3. Mobile Legibility: Minimum body size `22px`, bold clear hierarchy, high contrast.
 4. Deterministic Frame Clock (REQUIRED for 30fps headless capture):
-   - Define `{n_beats}` `.scene` elements (`#scene-0` .. `#scene-{n_beats - 1}`) inside `#creative-stage`.
+   - Define `{n_beats}` `.scene` elements (`#scene-0` .. `#scene-{n_beats - 1}`) positioned `position: absolute; inset: 0;` inside `#creative-stage`.
    - Implement `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` computed 100% deterministically from `(t, beatIdx, localT, prog)` — ZERO CSS animations, ZERO CSS transitions, ZERO `setInterval`/`requestAnimationFrame`.
    - `#scene-0` MUST be immediately visible and visually arresting at `t = 0.00s` (Frame 0 = IG Reels cover!).
    - Cross-fade beats crisply in `<= 0.35s` using `localT` (zero ghosting!), with smooth, purposeful biomechanics motion driven by `prog`.
@@ -468,7 +468,7 @@ RETURN STRICT JSON ONLY:
     cap_path.write_text(sb["caption"], encoding="utf-8")
 
     llm_usd = sum(c["cost_usd"] for c in cost_ledger["llm_calls"])
-    img_usd = cost_ledger["images"] * 0.045
+    img_usd = cost_ledger["images"] * 0.0348
     cost_ledger["llm_usd"] = round(llm_usd, 5)
     cost_ledger["img_usd_est"] = round(img_usd, 5)
     cost_ledger["openai_total_usd"] = round(llm_usd + img_usd + cost_ledger["whisper_usd"] + cost_ledger["tts_usd"], 5)

@@ -54,7 +54,11 @@ def assemble_v40_shell_html(
 
     # Sanitize creative CSS (cap heavy blurs for fast 30fps CPU rendering)
     creative_css = re.sub(r"blur\(\s*(\d+)px\s*\)", lambda m: f"blur({min(int(m.group(1)), 6)}px)", creative_bundle.get("css", ""))
-    creative_html = creative_bundle.get("html", "")
+    creative_html = (creative_bundle.get("html", "") or "").strip()
+    # Guard against LLMs wrapping their output in a duplicate <div id="creative-stage">...</div>
+    m_wrap = re.match(r'^<div\b[^>]*\bid\s*=\s*["\']creative-stage["\'][^>]*>(.*)</div>\s*$', creative_html, flags=re.DOTALL | re.IGNORECASE)
+    if m_wrap:
+        creative_html = m_wrap.group(1).strip()
     creative_js = creative_bundle.get("js", "")
 
     progress_segs_html = "".join(
@@ -175,8 +179,19 @@ html, body {{
     color: #FFFFFF; text-shadow: 0 0 14px rgba(255,255,255,0.42);
 }}
 
-/* === BESPOKE CREATIVE CSS BY GPT-6.2-SOL === */
+/* === BESPOKE CREATIVE CSS === */
 {creative_css}
+
+/* Hard Shell Geometry Lock: LLM CSS may never shift or collapse #creative-stage */
+#shell-root > #creative-stage {{
+    position: absolute !important;
+    left: var(--safe-left) !important;
+    top: var(--stage-top) !important;
+    width: var(--safe-width) !important;
+    height: var(--stage-height) !important;
+    overflow: hidden !important;
+    z-index: 20 !important;
+}}
 </style>
 </head>
 <body>
