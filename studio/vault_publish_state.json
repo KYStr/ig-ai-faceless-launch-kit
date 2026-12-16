@@ -13,15 +13,16 @@
     "CAR_002"
   ],
   "published_news": [
-    "news_20261215_gpt-6-3-astra-is-a-beast-at-_carousel"
+    "news_20261215_gpt-6-3-astra-is-a-beast-at-_carousel",
+    "news_20261216_we-call-upon-congress-to-pro_carousel"
   ],
   "pending_news_reel": {
-    "prefix": "news_20261215_gpt-6-3-astra-is-a-beast-at-",
-    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-    "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-    "video_url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20261215_gpt-6-3-astra-is-a-beast-at-.mp4",
-    "caption": "GPT-6.3 Astra is pushing AI video creation and 3D modeling to a new tier.\n\nSource: https://simonwillison.net/2026/Dec/13/astra-is-a-beast/\n\nSave this update and follow @agentkystr for daily real-source AI news.\n\n#AINews #GenerativeVideo #3DModeling #AIModels #TechNews",
-    "prepared_at_est": "2026-12-15T21:54:05-05:00"
+    "prefix": "news_20261216_we-call-upon-congress-to-pro",
+    "title": "We call upon Congress to protect open source and open-weight A.I.",
+    "url": "https://openintelligence.foundation/protect-open-models/",
+    "video_url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20261216_we-call-upon-congress-to-pro.mp4",
+    "caption": "Save this before you share a screenshot of an AI bill 👇\n\n• On Congress.gov, check Latest Action for the bill’s status and Text for the version you’re reading.\n• Start with the definitions section. Note which terms the bill defines itself and which it borrows from another law.\n• When evaluating an “open” release, check the weights, code, and license separately. Downloadable weights don’t automatically mean you can redistribute them.\n• If you write your representative, cite one section and ask for one specific change.\n\nSource: openintelligence.foundation\n\nWhat term would you want lawmakers to define more precisely?\n\n#OpenWeight #OpenSourceAI #AIPolicy #TechPolicy #DigitalRights",
+    "prepared_at_est": "2026-12-16T05:03:56.188141-05:00"
   },
   "daily_done": {
     "2026-12-11": [
@@ -77,6 +78,12 @@
       "item": "AI_004_vllm.mp4",
       "ig_media_id": "18111326120198674",
       "published_at_est": "2026-12-16T04:22:10.094074-05:00"
+    },
+    {
+      "slot": "news-carousel",
+      "item": "We call upon Congress to protect open source and open-weight A.I.",
+      "ig_media_id": "18177358954496546",
+      "published_at_est": "2026-12-16T05:03:56.188168-05:00"
     }
   ]
 }
