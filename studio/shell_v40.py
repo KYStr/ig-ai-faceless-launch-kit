@@ -107,12 +107,11 @@ html, body {{
 .sh-bg-img {{
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; object-position: center center; display: block;
-    filter: brightness(0.86) contrast(1.12) saturate(1.08);
-    opacity: 0; will-change: transform, opacity;
+    opacity: 0;
 }}
 #sh-bg-scrim {{
     position: absolute; inset: 0; z-index: 2;
-    background: linear-gradient(180deg, rgba(4,8,16,0.80) 0%, rgba(4,8,16,0.58) 46%, rgba(4,8,16,0.88) 100%);
+    background: linear-gradient(180deg, rgba(4,8,16,0.82) 0%, rgba(4,8,16,0.62) 46%, rgba(4,8,16,0.90) 100%);
 }}
 
 /* Subtle Ambient Bokeh Particles */

@@ -269,13 +269,15 @@ def _render_video_chunk(
     width: int,
     height: int,
 ) -> Path:
-    """Render a deterministic frame slice [start_frame, end_frame) to a high-bitrate bt709 H.264 chunk."""
+    """Render a deterministic frame slice [start_frame, end_frame) to a high-bitrate bt709 H.264 chunk via fast CDP capture."""
+    import base64
+
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
         "-vf", "noise=alls=3:allf=t+u,format=yuv420p",
         "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
-        "-preset", "fast",
+        "-preset", "veryfast",
         "-b:v", "12M", "-maxrate", "15M", "-bufsize", "24M",
         "-pix_fmt", "yuv420p",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
@@ -298,11 +300,12 @@ def _render_video_chunk(
             proc.stdin.close()
             proc.kill()
             raise RuntimeError(f"Page missing window.setTime(t): {html_uri}")
+        cdp = page.context.new_cdp_session(page)
         for i in range(start_frame, end_frame):
             t = i / fps
             page.evaluate(f"window.setTime({t:.4f})")
-            frame = page.screenshot(type="jpeg", quality=93)
-            proc.stdin.write(frame)
+            shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 92})
+            proc.stdin.write(base64.b64decode(shot["data"]))
         browser.close()
     proc.stdin.close()
     if proc.wait() != 0:
