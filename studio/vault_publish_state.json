@@ -2,7 +2,8 @@
   "published_gq": [
     "GQ_003_bookmarks.mp4",
     "GQ_004_boxfit.mp4",
-    "GQ_005_cart.mp4"
+    "GQ_005_cart.mp4",
+    "GQ_006_checksum.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -84,6 +85,12 @@
       "item": "We call upon Congress to protect open source and open-weight A.I.",
       "ig_media_id": "18137086084763439",
       "published_at_est": "2026-12-16T07:32:20.991358-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_006_checksum.mp4",
+      "ig_media_id": "18138916999779677",
+      "published_at_est": "2026-12-16T17:12:27.543133-05:00"
     }
   ]
 }
