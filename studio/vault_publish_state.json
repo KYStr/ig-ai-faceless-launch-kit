@@ -1,7 +1,8 @@
 {
   "published_gq": [
     "GQ_003_bookmarks.mp4",
-    "GQ_004_boxfit.mp4"
+    "GQ_004_boxfit.mp4",
+    "GQ_005_cart.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4"
@@ -56,6 +57,12 @@
       "item": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
       "ig_media_id": "18152238619576143",
       "published_at_est": "2026-12-15T21:54:05-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_005_cart.mp4",
+      "ig_media_id": "18113634569190668",
+      "published_at_est": "2026-12-16T01:59:00.734492-05:00"
     }
   ]
 }
