@@ -260,6 +260,56 @@ def _export_safezone_overlay(frame_jpg: Path, out_jpg: Path) -> None:
     Image.alpha_composite(base, overlay).convert("RGB").save(out_jpg, quality=90)
 
 
+def _render_video_chunk(
+    html_uri: str,
+    chunk_mp4: Path,
+    start_frame: int,
+    end_frame: int,
+    fps: int,
+    width: int,
+    height: int,
+) -> Path:
+    """Render a deterministic frame slice [start_frame, end_frame) to a high-bitrate bt709 H.264 chunk."""
+    cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
+        "-vf", "noise=alls=3:allf=t+u,format=yuv420p",
+        "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
+        "-preset", "fast",
+        "-b:v", "12M", "-maxrate", "15M", "-bufsize", "24M",
+        "-pix_fmt", "yuv420p",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        str(chunk_mp4),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    assert proc.stdin is not None
+    with sync_playwright() as p:
+        launch_kw = {
+            "headless": True,
+            "args": ["--no-sandbox", "--disable-gpu-sandbox", "--disable-dev-shm-usage"],
+        }
+        if Path("/usr/bin/google-chrome").exists():
+            launch_kw["executable_path"] = "/usr/bin/google-chrome"
+        browser = p.chromium.launch(**launch_kw)
+        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+        page.goto(html_uri, wait_until="load")
+        if not page.evaluate("typeof window.setTime === 'function'"):
+            browser.close()
+            proc.stdin.close()
+            proc.kill()
+            raise RuntimeError(f"Page missing window.setTime(t): {html_uri}")
+        for i in range(start_frame, end_frame):
+            t = i / fps
+            page.evaluate(f"window.setTime({t:.4f})")
+            frame = page.screenshot(type="jpeg", quality=93)
+            proc.stdin.write(frame)
+        browser.close()
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"FFmpeg chunk encoding failed for frames [{start_frame}, {end_frame}).")
+    return chunk_mp4
+
+
 def render_composite_video(
     html_path: Path,
     out_mp4: Path,
@@ -275,11 +325,15 @@ def render_composite_video(
     sfx_style: str = "tech",
     sfx_volume: float | None = None,
     bgm_dir: Path | None = None,
+    workers: int | None = None,
 ) -> Path:
     """
     Renders V3.1 Broadcast-Mastered MP4 (30fps, 12Mbps H.264 High, bt709, 48kHz Stereo -14 LUFS / -1 dBTP)
-    and executes the full automated Broadcast QA Gate.
+    and executes the full automated Broadcast QA Gate. Uses parallel chunk workers automatically for long videos.
     """
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     total_frames = int(round(duration * fps))
 
@@ -287,6 +341,7 @@ def render_composite_video(
         bgm_mp3 = pick_bgm_track(out_mp4.stem, bgm_dir=bgm_dir)
 
     eff_sfx_vol = sfx_volume if sfx_volume is not None else (0.14 if sfx_style == "soft_paper" else 0.38)
+    n_workers = workers if workers is not None else (min(os.cpu_count() or 2, 4) if total_frames >= 600 else 1)
 
     with tempfile.TemporaryDirectory(prefix="comp_v31_") as tmpdir:
         tmp = Path(tmpdir)
@@ -299,63 +354,42 @@ def render_composite_video(
             tmp, duration, voiceover_mp3, bgm_mp3, sfx_wav,
             bgm_volume=bgm_volume, sfx_volume=eff_sfx_vol,
         )
+        html_uri = html_path.resolve().as_uri()
 
-        cmd = [
-            "ffmpeg", "-y", "-loglevel", "error",
-            "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
-        ]
-        if master_audio and master_audio.exists():
-            cmd += ["-i", str(master_audio)]
+        if n_workers > 1:
+            chunk_size = (total_frames + n_workers - 1) // n_workers
+            slices = [
+                (w_idx, w_idx * chunk_size, min(total_frames, (w_idx + 1) * chunk_size))
+                for w_idx in range(n_workers)
+                if w_idx * chunk_size < total_frames
+            ]
+            chunk_paths: list[Path] = []
+            with ProcessPoolExecutor(max_workers=len(slices)) as ex:
+                futs = [
+                    ex.submit(_render_video_chunk, html_uri, tmp / f"chunk_{idx:02d}.mp4", s_f, e_f, fps, width, height)
+                    for idx, s_f, e_f in slices
+                ]
+                for fut in futs:
+                    chunk_paths.append(fut.result())
 
-        # Subtle film grain (alls=3) eliminates dark gradient color banding after IG re-compression!
-        cmd += [
-            "-vf", "noise=alls=3:allf=t+u,format=yuv420p",
-            "-map", "0:v",
-        ]
-        if master_audio and master_audio.exists():
-            cmd += ["-map", "1:a", "-c:a", "copy"]
-
-        cmd += [
-            "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
-            "-preset", "fast",
-            "-b:v", "12M", "-maxrate", "15M", "-bufsize", "24M",
-            "-pix_fmt", "yuv420p",
-            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-            "-movflags", "+faststart",
-            "-t", f"{duration:.2f}",
-            str(out_mp4),
-        ]
-
-        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        assert proc.stdin is not None
-
-        with sync_playwright() as p:
-            launch_kw = {
-                "headless": True,
-                "args": ["--no-sandbox", "--disable-gpu-sandbox", "--disable-dev-shm-usage"],
-            }
-            if Path("/usr/bin/google-chrome").exists():
-                launch_kw["executable_path"] = "/usr/bin/google-chrome"
-            browser = p.chromium.launch(**launch_kw)
-            page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
-            page.goto(html_path.resolve().as_uri(), wait_until="load")
-            if not page.evaluate("typeof window.setTime === 'function'"):
-                browser.close()
-                proc.stdin.close()
-                proc.kill()
-                raise RuntimeError(f"{html_path.name} missing window.setTime(t)")
-
-            for i in range(total_frames):
-                t = i / fps
-                page.evaluate(f"window.setTime({t:.4f})")
-                frame = page.screenshot(type="jpeg", quality=93)
-                proc.stdin.write(frame)
-
-            browser.close()
-
-        proc.stdin.close()
-        if proc.wait() != 0:
-            raise RuntimeError("FFmpeg V3.1 broadcast encoding failed.")
+            concat_txt = tmp / "concat.txt"
+            concat_txt.write_text("\n".join(f"file '{p}'" for p in chunk_paths), encoding="utf-8")
+            mux_cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat_txt)]
+            if master_audio and master_audio.exists():
+                mux_cmd += ["-i", str(master_audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy"]
+            else:
+                mux_cmd += ["-map", "0:v", "-c:v", "copy"]
+            mux_cmd += ["-movflags", "+faststart", "-t", f"{duration:.2f}", str(out_mp4)]
+            subprocess.run(mux_cmd, check=True)
+        else:
+            chunk_mp4 = _render_video_chunk(html_uri, tmp / "chunk_00.mp4", 0, total_frames, fps, width, height)
+            mux_cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(chunk_mp4)]
+            if master_audio and master_audio.exists():
+                mux_cmd += ["-i", str(master_audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy"]
+            else:
+                mux_cmd += ["-map", "0:v", "-c:v", "copy"]
+            mux_cmd += ["-movflags", "+faststart", "-t", f"{duration:.2f}", str(out_mp4)]
+            subprocess.run(mux_cmd, check=True)
 
     # === AUTOMATED V3.1 BROADCAST QA GATE ===
     # 1. Zero decode errors

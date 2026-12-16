@@ -565,14 +565,15 @@ RETURN STRICT JSON ONLY:
     stage_prompt_base = f"""Build a deeply warm, serene, emotionally gripping animated stage inside `#creative-stage` (`width: 880px; height: 772px; position: relative; overflow: hidden;`) for a Relationship Storytelling Reel ({brand}).
 
 AESTHETIC MANDATE (CRITICAL — STRICTLY NON-TECH!):
-- Palette: Warm Linen cards (`rgba(247, 242, 234, 0.96)`, soft `border-radius: 26px` corners!), Espresso ink (`#2B211C`), Terracotta accent (`#A65038`), Calm Sage (`#486B5A`), Warm Sand (`#E8B88A`).
+- Palette: Warm Linen floating cards (`rgba(247, 242, 234, 0.96)`, soft `border-radius: 26px` corners, soft cinematic drop-shadow!), Espresso ink (`#2B211C`), Terracotta accent (`#A65038`), Calm Sage (`#486B5A`), Warm Sand (`#E8B88A`).
+- CRITICAL FLOATING STAGE RULE: Keep `#creative-stage` `background: transparent`! NEVER paint an opaque square box behind the rounded linen card — let the full-bleed evening/morning illustration glow cinematically behind the floating card!
 - ZERO cyberpunk, ZERO neon cyan/purple, ZERO code/terminal UI! Think A24 Film Journal + Apple Notes + realistic iMessage dialogue cards!
 - Typography: Use Georgia/serif for emotional headlines and clean sans-serif for crisp iMessage chat bubbles & speaker pills (`HER` / `HIM` / `THE PAUSE` / `SECURE SHIFT`) with minimum 22px body and 26-30px chat bubbles.
 - LAYOUT SAFETY: Keep >= 16px margin inside `880x772`. Use HTML Flexbox for ALL cards, badges, chat bubbles, and buttons (NEVER fixed-width SVG `<rect>` pills!). Use SVG ONLY for delicate connecting arrows/loop arcs or strike-through lines.
 - ANIMATION CONTRACT:
   - Define {n_beats} `.scene` containers (`#scene-0` .. `#scene-{n_beats - 1}`) inside `#creative-stage` with `position: absolute; inset: 16px; display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none;`.
   - Implement `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` deterministically from `(t, beatIdx, localT, prog)` ONLY (NO CSS animations/transitions/setInterval!).
-  - Smoothly cross-fade `#scene-${{beatIdx}}` (`opacity: 1`) with calm, unhurried ease-out motion driven by `prog` (0..1):
+  - Cross-fade scenes crisply in `0.38s` using `localT` (NOT slow `prog` ramps that cause ghosting!) and make element reveals reach 100% opacity swiftly within `0.5-0.8s` right as each speaker enters:
     - Beat 0: Late-night lock-screen / iMessage header `"11:14 PM · Read 2 hours ago"` + quiet breathing pulse
     - Beat 1: Two-person conflict dialogue card — `HER` anxious terracotta bubble appears first (`prog` 0.05→0.45), then `HIM` guarded slate-espresso bubble appears (`prog` 0.48→0.85)
     - Beat 2: Equal-height 2-column nervous-system breakdown ("Anxious Nervous System · Silence = Abandonment" vs "Avoidant Nervous System · Urgency = Failure") fading in calmly left then right
