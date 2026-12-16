@@ -1,0 +1,29 @@
+{
+  "root": "1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
+  "01_agentkystr": {
+    "folder_id": "1PPXh99NlwVTx4J9YDN1UfWnUPaK6I4KO",
+    "line1_glossquote_reels": "1s34g8rC8gTTx2Jv6ptrgSFycf67LEHcS",
+    "line2_ai_tools_reels": "1HYe1OpupL3oRAdqFZFXYJexQWCJfEpWK",
+    "line3_ppt_carousels": "1he6tr12zCGLIaFWdqxxFifHAYUGQjZbZ",
+    "line4_realtime_news": "1v60TS4eg7qeKWzEcuWeiHEfglhgT1okN",
+    "benchmark_reels": "1NQT-AblfzkWfYz_IIF4pQ0VX378H4rq7",
+    "system_archive": "1ZJcqRC7NtyXk-sv5RzLfHXrhZIgE1Slb"
+  },
+  "02_capitalmemo": {
+    "folder_id": "1g88P9rkapeWrPIS4EPrHbyQFkukK96df",
+    "line1_ppt_memos": "10YFMOqumqlS_ioSH_PQ4PuduV-CoIzHU",
+    "line2_reels": "1ew2C14HD9GlSDCEgSicHTMa6fyqMm24s",
+    "archive": "17ss3nziayyfycux3tBqADmuLlOtww7hC"
+  },
+  "03_biomechlab": {
+    "folder_id": "1ao5DjgHVZYcuHARFglAI657Zl-usoRpW",
+    "line1_anatomy_ppt": "1q0Cbs5d8VLHGTPxvOGOysGbVD_E1n8V8",
+    "line2_reels": "1X4DcA3po-cybWaUFcHoznO5TBurFmmSi"
+  },
+  "04_securepatterns": {
+    "folder_id": "1YnGTrrpzDhmSAhqkj1spvK3kM9QJrOQy",
+    "line1_psych_ppt": "185Cu9_lHbVW4qPyfTboZnmMBJt3JVX1U",
+    "line2_voiceover_reels": "1NQqibr4O2cLGhKT6_mRiYipaZSQ3y6Sy"
+  },
+  "99_docs": "1pvJHY0XKZZFB-PPaMVDDJIdkU6hWXtY6"
+}
