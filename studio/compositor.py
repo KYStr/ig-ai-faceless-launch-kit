@@ -31,20 +31,29 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 BGM_DIR = BASE_DIR / "assets" / "bgm"
 
 
-def pick_bgm_track(seed: str) -> Path | None:
-    if not BGM_DIR.exists():
+def pick_bgm_track(seed: str, bgm_dir: Path | None = None) -> Path | None:
+    target_dir = bgm_dir or BGM_DIR
+    if not target_dir.exists():
         return None
-    tracks = sorted(BGM_DIR.glob("*.mp3"))
+    tracks = sorted(target_dir.glob("*.mp3"))
     if not tracks:
         return None
     idx = int(hashlib.sha256(seed.encode("utf-8")).hexdigest(), 16) % len(tracks)
     return tracks[idx]
 
 
-def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[float], sr: int = 48000) -> Path:
+def synthesize_transition_sfx(
+    out_wav: Path,
+    duration: float,
+    beat_times: list[float],
+    sr: int = 48000,
+    sfx_style: str = "tech",
+) -> Path:
     """
-    Pure-Python ($0) 48kHz Stereo cinematic transition SFX track:
-    Filtered air-whoosh leading into each sentence-locked cut + soft 68Hz sub-bass hit + crisp tactile tick.
+    Pure-Python ($0) 48kHz Stereo transition SFX track:
+      - `tech`: Filtered air-whoosh + 68Hz sub-bass hit + crisp tactile tick (for AI/tech Reels).
+      - `soft_paper`: Whisper-soft organic linen page-turn brush (zero sub-bass thump, zero sharp click,
+        ultra-subtle for serene relationship storytelling Reels).
     """
     n_samples = int(round(duration * sr))
     buf_l = [0.0] * n_samples
@@ -54,11 +63,31 @@ def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[f
     for b_idx, bt in enumerate(beat_times):
         if bt < 0.08 or bt > duration - 0.15:
             continue
-        # Subtle L/R stereo width alternation on each transition
-        pan_l = 0.56 if (b_idx % 2 == 0) else 0.44
+        pan_l = 0.54 if (b_idx % 2 == 0) else 0.46
         pan_r = 1.0 - pan_l
 
-        # 0.22s air whoosh leading into the beat
+        if sfx_style == "soft_paper":
+            # Whisper-soft 0.16s velvety paper-turn brush (band-shaped low-level noise, zero boom/click)
+            brush_len = int(0.16 * sr)
+            start_idx = max(0, int((bt - 0.09) * sr))
+            lp1 = 0.0
+            lp2 = 0.0
+            for i in range(brush_len):
+                idx = start_idx + i
+                if idx >= n_samples:
+                    break
+                u = i / brush_len
+                env = (math.sin(math.pi * u) ** 2.2)
+                # Double low-pass minus very-low-pass => soft warm mid-air paper rustle (~500-1800Hz)
+                w = rng.uniform(-1.0, 1.0)
+                lp1 = lp1 + 0.16 * (w - lp1)
+                lp2 = lp2 + 0.035 * (lp1 - lp2)
+                val = (lp1 - lp2) * env * 0.11
+                buf_l[idx] += val * pan_l * 1.4
+                buf_r[idx] += val * pan_r * 1.4
+            continue
+
+        # Default `tech` SFX: 0.22s air whoosh + 0.18s soft sub-bass pulse + 0.025s crisp tick
         whoosh_len = int(0.22 * sr)
         start_idx = max(0, int((bt - 0.13) * sr))
         lp = 0.0
@@ -74,7 +103,6 @@ def synthesize_transition_sfx(out_wav: Path, duration: float, beat_times: list[f
             buf_l[idx] += val * pan_l * 1.6
             buf_r[idx] += val * pan_r * 1.6
 
-        # 0.18s soft sub-bass pulse + 0.025s clean high click right on beat cut
         hit_len = int(0.18 * sr)
         hit_start = int(bt * sr)
         for i in range(hit_len):
@@ -125,6 +153,7 @@ def _master_broadcast_audio(
     bgm_mp3: Path | None,
     sfx_wav: Path | None,
     bgm_volume: float = 0.16,
+    sfx_volume: float = 0.38,
 ) -> Path | None:
     """
     Mix Voiceover + Auto-Ducked Stereo BGM (~-20dB under voice) + Stereo Beat SFX at 48kHz Stereo,
@@ -169,7 +198,7 @@ def _master_broadcast_audio(
         if sfx_idx is not None:
             fc.append(
                 f"[{sfx_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
-                f"atrim=0:{duration:.2f},volume=0.38[sfx_clean]"
+                f"atrim=0:{duration:.2f},volume={sfx_volume:.2f}[sfx_clean]"
             )
             fc.append("[vo_out][bgm_duck][sfx_clean]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[aout]")
         else:
@@ -243,6 +272,9 @@ def render_composite_video(
     bgm_mp3: Path | None = None,
     bgm_volume: float = 0.16,
     beat_times: list[float] | None = None,
+    sfx_style: str = "tech",
+    sfx_volume: float | None = None,
+    bgm_dir: Path | None = None,
 ) -> Path:
     """
     Renders V3.1 Broadcast-Mastered MP4 (30fps, 12Mbps H.264 High, bt709, 48kHz Stereo -14 LUFS / -1 dBTP)
@@ -252,12 +284,21 @@ def render_composite_video(
     total_frames = int(round(duration * fps))
 
     if bgm_mp3 is None:
-        bgm_mp3 = pick_bgm_track(out_mp4.stem)
+        bgm_mp3 = pick_bgm_track(out_mp4.stem, bgm_dir=bgm_dir)
+
+    eff_sfx_vol = sfx_volume if sfx_volume is not None else (0.14 if sfx_style == "soft_paper" else 0.38)
 
     with tempfile.TemporaryDirectory(prefix="comp_v31_") as tmpdir:
         tmp = Path(tmpdir)
-        sfx_wav = synthesize_transition_sfx(tmp / "beat_sfx.wav", duration, beat_times, sr=48000) if beat_times else None
-        master_audio = _master_broadcast_audio(tmp, duration, voiceover_mp3, bgm_mp3, sfx_wav, bgm_volume=bgm_volume)
+        sfx_wav = (
+            synthesize_transition_sfx(tmp / "beat_sfx.wav", duration, beat_times, sr=48000, sfx_style=sfx_style)
+            if (beat_times and sfx_style != "none")
+            else None
+        )
+        master_audio = _master_broadcast_audio(
+            tmp, duration, voiceover_mp3, bgm_mp3, sfx_wav,
+            bgm_volume=bgm_volume, sfx_volume=eff_sfx_vol,
+        )
 
         cmd = [
             "ffmpeg", "-y", "-loglevel", "error",

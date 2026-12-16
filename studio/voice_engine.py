@@ -15,6 +15,7 @@ from pathlib import Path
 
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
 RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz)
+RELATIONSHIP_MALE_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm cinematic male (~95Hz)
 
 VOICE_PROFILES = {
     "ai_tech": {
@@ -30,6 +31,20 @@ VOICE_PROFILES = {
         "fish_model": "s3-pro",
         "openai_voice": "sage",
         "openai_instructions": "Warm, softly voiced, deeply grounded female relationship mentor telling an intimate late-night story.",
+    },
+    "relationship_male": {
+        "voice_id": RELATIONSHIP_MALE_FISH_VOICE_ID,
+        "speed": 1.00,
+        "fish_model": "s3-pro",
+        "openai_voice": "ash",
+        "openai_instructions": "Deep, warm, calm, grounded male voice speaking gently in a quiet late-night conversation.",
+    },
+    "relationship_duet": {
+        "voice_id": [RELATIONSHIP_FISH_VOICE_ID, RELATIONSHIP_MALE_FISH_VOICE_ID],
+        "speed": 1.00,
+        "fish_model": "s3-pro",
+        "openai_voice": "sage",
+        "openai_instructions": "Warm, calm, emotionally nuanced late-night relationship storytelling.",
     },
 }
 
@@ -53,17 +68,18 @@ def _apply_tempo(mp3_path: Path, speed: float) -> None:
 def synthesize_voiceover(
     drama3_text: str,
     out_mp3: Path,
-    voice_id: str | None = None,
+    voice_id: str | list[str] | None = None,
     fish_model: str | None = None,
     speed: float | None = None,
     profile: str | None = None,
 ) -> dict:
-    """Generate MP3 voiceover using Fish Audio S3 Pro (supports [bracket] cues; optional drama-3) with profile-aware OpenAI fallback."""
+    """Generate MP3 voiceover using Fish Audio S3 Pro (supports [bracket] cues & multi-speaker reference_id arrays) with profile-aware OpenAI fallback."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     fish_key = os.environ.get("FISH_API_KEY", "").strip()
     openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
     prof = VOICE_PROFILES.get(profile or "", {})
-    vid = (voice_id or prof.get("voice_id") or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID).strip()
+    raw_vid = voice_id if voice_id is not None else (prof.get("voice_id") or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID)
+    vid: str | list[str] = [v.strip() for v in raw_vid] if isinstance(raw_vid, list) else str(raw_vid).strip()
     model_hdr = (fish_model or prof.get("fish_model") or os.environ.get("FISH_MODEL") or "s3-pro").strip()
     tempo = float(
         speed
@@ -89,7 +105,7 @@ def synthesize_voiceover(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 audio_bytes = resp.read()
             out_mp3.write_bytes(audio_bytes)
             _apply_tempo(out_mp3, tempo)
@@ -107,9 +123,10 @@ def synthesize_voiceover(
     if not openai_key:
         raise RuntimeError("Neither FISH_API_KEY nor OPENAI_API_KEY is available for TTS.")
 
-    # Clean bracketed stage directions before fallback OpenAI TTS
+    # Clean speaker tags & bracketed stage directions before fallback OpenAI TTS
     import re
-    clean_text = re.sub(r"\[[^\]]+\]", "", drama3_text)
+    clean_text = re.sub(r"<\|[^|]+\|>", "", drama3_text)
+    clean_text = re.sub(r"\[[^\]]+\]", "", clean_text)
     clean_text = re.sub(r"</?[a-z]+>", "", clean_text).strip()
     oa_voice = prof.get("openai_voice", "onyx")
     oa_instr = prof.get("openai_instructions", "Crisp, energetic tech creator tone for an Instagram Reel.")
@@ -349,7 +366,8 @@ def align_beats_and_captions(
     last_e = 0.0
 
     for b_idx, beat in enumerate(beats):
-        clean_spoken = re.sub(r"\[[^\]]+\]", "", beat.get("spoken", ""))
+        clean_spoken = re.sub(r"<\|[^|]+\|>", "", beat.get("spoken", ""))
+        clean_spoken = re.sub(r"\[[^\]]+\]", "", clean_spoken)
         clean_spoken = re.sub(r"</?[a-z]+>", "", clean_spoken)
         # Collapse "Agent Kystr" into "@agentkystr" cleanly in display text while consuming 2 Whisper words
         clean_spoken = re.sub(r"\bAgent\s+Kystr\b", handle_fix, clean_spoken, flags=re.IGNORECASE)
