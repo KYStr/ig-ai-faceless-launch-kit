@@ -1,6 +1,7 @@
 {
   "published_gq": [
-    "GQ_003_bookmarks.mp4"
+    "GQ_003_bookmarks.mp4",
+    "GQ_004_boxfit.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4"
@@ -34,6 +35,12 @@
       "item": "AI_003_open-webui.mp4",
       "ig_media_id": "18228701446352514",
       "published_at_est": "2026-12-15T04:50:24.073383-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_004_boxfit.mp4",
+      "ig_media_id": "18199375651396848",
+      "published_at_est": "2026-12-15T21:46:55.051207-05:00"
     }
   ]
 }
