@@ -76,7 +76,20 @@ GLOSSQUOTE_FEATURED_TOOLS = [
 ]
 
 
-def call_gpt62(system: str, user: str, model: str = "gpt-6.2-sol", expect_json: bool = False) -> str:
+LLM_PRICING_PER_M = {
+    "gpt-6.3-astra": {"input": 8.00, "cached_input": 0.40, "output": 40.00},
+    "gpt-6.2-astra": {"input": 8.00, "cached_input": 0.40, "output": 40.00},
+    "gpt-6.2-sol":   {"input": 2.00, "cached_input": 0.10, "output": 10.00},
+}
+
+
+def call_llm_with_usage(
+    system: str,
+    user: str,
+    model: str = "gpt-6.3-astra",
+    expect_json: bool = False,
+) -> tuple[str, dict]:
+    """Call OpenAI Chat Completions and return (content, usage_cost_dict)."""
     api_key = os.environ["OPENAI_API_KEY"]
     payload: dict = {
         "model": model,
@@ -93,12 +106,40 @@ def call_gpt62(system: str, user: str, model: str = "gpt-6.2-sol", expect_json: 
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=240) as resp:
+    with urllib.request.urlopen(req, timeout=300) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     raw = data["choices"][0]["message"]["content"].strip()
     if raw.startswith("```"):
         raw = re.sub(r"^```[a-zA-Z]*\n", "", raw)
         raw = re.sub(r"\n```$", "", raw).strip()
+
+    u = data.get("usage") or {}
+    in_tok = int(u.get("prompt_tokens", 0))
+    cached_tok = int((u.get("prompt_tokens_details") or {}).get("cached_tokens", 0))
+    uncached_in = max(0, in_tok - cached_tok)
+    out_tok = int(u.get("completion_tokens", 0))
+    rates = LLM_PRICING_PER_M.get(model, LLM_PRICING_PER_M["gpt-6.3-astra"])
+    cost_usd = (
+        (uncached_in / 1e6) * rates["input"]
+        + (cached_tok / 1e6) * rates["cached_input"]
+        + (out_tok / 1e6) * rates["output"]
+    )
+    usage_info = {
+        "model": model,
+        "prompt_tokens": in_tok,
+        "cached_tokens": cached_tok,
+        "completion_tokens": out_tok,
+        "cost_usd": round(cost_usd, 5),
+    }
+    print(
+        f"  [LLM {model}] in={in_tok} (cached={cached_tok}) out={out_tok} | cost=${cost_usd:.4f}",
+        flush=True,
+    )
+    return raw, usage_info
+
+
+def call_gpt62(system: str, user: str, model: str = "gpt-6.2-sol", expect_json: bool = False) -> str:
+    raw, _ = call_llm_with_usage(system, user, model=model, expect_json=expect_json)
     return raw
 
 

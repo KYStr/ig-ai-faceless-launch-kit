@@ -643,10 +643,13 @@ def generate_l2_openai_image(
     out_jpg: Path,
     model: str = "gpt-image-2.6-flare",
     orientation: str = "portrait",
+    raw_prompt: bool = False,
+    quality: str = "medium",
 ) -> Path | None:
     """
-    Fast L2 Photorealistic Scene Image Generator (`gpt-image-2.6-flare` / `sunburst`).
+    Fast L2 Scene / Editorial Image Generator (`gpt-image-2.6-flare` / `sunburst`).
     Saves an optimized JPEG directly for deterministic HTML Ken Burns animation.
+    Set `raw_prompt=True` for non-tech channels (Health anatomy, Relationships gouache) so dark-tech emerald styling isn't injected.
     """
     import base64
     from PIL import Image
@@ -657,13 +660,16 @@ def generate_l2_openai_image(
         return None
 
     size = "1024x1536" if orientation == "portrait" else "1536x1024"
-    full_prompt = (
-        f"Photorealistic moody dark tech documentary cinematography, {scene_prompt}. "
-        "Shallow depth of field, subtle emerald (#00F0B5) and cool cyan ambient rim lighting, "
-        "cinematic composition with clean breathing room for typography, 35mm film aesthetic, "
-        "strictly no text, no letters, no logos, no watermarks, no faces."
-    )
-    payload = {"model": model, "prompt": full_prompt, "size": size, "quality": "medium"}
+    if raw_prompt:
+        full_prompt = scene_prompt
+    else:
+        full_prompt = (
+            f"Photorealistic moody dark tech documentary cinematography, {scene_prompt}. "
+            "Shallow depth of field, subtle emerald (#00F0B5) and cool cyan ambient rim lighting, "
+            "cinematic composition with clean breathing room for typography, 35mm film aesthetic, "
+            "strictly no text, no letters, no logos, no watermarks, no faces."
+        )
+    payload = {"model": model, "prompt": full_prompt, "size": size, "quality": quality}
     req = urllib.request.Request(
         "https://api.openai.com/v1/images/generations",
         data=json.dumps(payload).encode("utf-8"),
@@ -671,7 +677,7 @@ def generate_l2_openai_image(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=120) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except Exception as exc:
         print(f"[L2 {model}] Image generation failed: {exc}")
@@ -688,7 +694,11 @@ def generate_l2_openai_image(
 
     im = Image.open(io.BytesIO(raw)).convert("RGB")
     im.save(out_jpg, "JPEG", quality=90, optimize=True)
-    print(f"[L2 {model}] Saved {out_jpg.name} ({out_jpg.stat().st_size // 1024} KB)")
+    u = data.get("usage") or {}
+    out_t = int(u.get("output_tokens", 0))
+    in_t = int(u.get("input_tokens", 0))
+    est_cost = (in_t / 1e6) * 5.0 + (out_t / 1e6) * 30.0 if out_t else 0.045
+    print(f"[L2 {model}] Saved {out_jpg.name} ({out_jpg.stat().st_size // 1024} KB | tokens in={in_t} out={out_t} ~${est_cost:.4f})")
     return out_jpg
 
 

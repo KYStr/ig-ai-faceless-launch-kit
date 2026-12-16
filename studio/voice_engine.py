@@ -22,8 +22,16 @@ VOICE_PROFILES = {
         "voice_id": DEFAULT_FISH_VOICE_ID,
         "speed": 1.25,
         "fish_model": "s3-pro",
+        "provider": "openai",
         "openai_voice": "onyx",
         "openai_instructions": "Crisp, energetic tech creator tone for an Instagram Reel.",
+    },
+    "health_biomech": {
+        "voice_id": DEFAULT_FISH_VOICE_ID,
+        "speed": 1.06,
+        "provider": "openai",
+        "openai_voice": "onyx",
+        "openai_instructions": "Calm, crisp, authoritative sports-science and biomechanics coach explaining anatomy clearly for an Instagram Reel. Measured, confident pacing — articulate and never rushed.",
     },
     "relationship": {
         "voice_id": RELATIONSHIP_FISH_VOICE_ID,
@@ -73,11 +81,12 @@ def synthesize_voiceover(
     speed: float | None = None,
     profile: str | None = None,
 ) -> dict:
-    """Generate MP3 voiceover using Fish Audio S3 Pro (supports [bracket] cues & multi-speaker reference_id arrays) with profile-aware OpenAI fallback."""
+    """Generate MP3 voiceover using Fish Audio S3 Pro (supports [bracket] cues & multi-speaker reference_id arrays) or direct OpenAI TTS."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     fish_key = os.environ.get("FISH_API_KEY", "").strip()
     openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
     prof = VOICE_PROFILES.get(profile or "", {})
+    force_openai = (prof.get("provider") == "openai") and voice_id is None
     raw_vid = voice_id if voice_id is not None else (prof.get("voice_id") or os.environ.get("FISH_VOICE_ID") or DEFAULT_FISH_VOICE_ID)
     vid: str | list[str] = [v.strip() for v in raw_vid] if isinstance(raw_vid, list) else str(raw_vid).strip()
     model_hdr = (fish_model or prof.get("fish_model") or os.environ.get("FISH_MODEL") or "s3-pro").strip()
@@ -87,7 +96,7 @@ def synthesize_voiceover(
         else (prof["speed"] if "speed" in prof else os.environ.get("VOICE_SPEED", "1.25"))
     )
 
-    if fish_key:
+    if fish_key and not force_openai:
         payload = {
             "text": drama3_text,
             "reference_id": vid,

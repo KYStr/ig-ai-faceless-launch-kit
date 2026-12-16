@@ -439,13 +439,21 @@ def produce_relationship_reel(
     tone_style: str = "mentor_blend",
     reel_format: str = "duet",
     fish_model: str = "s3-pro",
+    llm_model: str = "gpt-6.3-astra",
     sfx_style: str = "soft_paper",
     sfx_volume: float = 0.11,
     bgm_volume: float = 0.11,
+    prep_only: bool = False,
 ) -> dict:
-    """Produce a full 30fps broadcast Relationship Storytelling Voiceover Reel MP4 (solo Naomi or native s3-pro Naomi+Male duet) with warm felt-piano BGM and ultra-subtle soft_paper page transitions."""
+    """
+    Produce a full 30fps broadcast Relationship Reel MP4:
+      - `duet`: Line 2 — Couple Dialogue Conflict -> Mentor Insight -> Secure Repair Replay
+      - `story`: Line 3 — Cinematic Late-Night Micro-Storytelling (unhurried narrative arc, vivid sensory details, quiet emotional punch — zero preachy checklist!)
+      - `solo`: Solo Naomi Storytelling + Advice
+    Uses `gpt-6.3-astra` (or `gpt-6.2-sol`) with ONLY hard Reels technical limits so the model has full visual & narrative freedom!
+    """
     import shutil
-    from autopilot_factory import smoke_test_v40_stage
+    from autopilot_factory import call_llm_with_usage, smoke_test_v40_stage
     from compositor import render_composite_video
     from shell_v40 import assemble_v40_shell_html
     from voice_engine import align_beats_and_captions, extract_word_timestamps
@@ -454,104 +462,112 @@ def produce_relationship_reel(
     work_dir.mkdir(parents=True, exist_ok=True)
     img_model = os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare")
     tone_guide = TONE_STYLE_GUIDES.get(tone_style, TONE_STYLE_GUIDES["mentor_blend"])
-    is_duet = reel_format == "duet"
+    use_multi_speaker = reel_format in ("duet", "story")
+    cost_ledger: dict = {"llm_calls": [], "images": 0, "tts_usd": 0.0, "whisper_usd": 0.0}
 
-    print(f"\n========== [ACCOUNT #4 RELATIONSHIP STORY REEL ({reel_format.upper()})] {topic} ==========", flush=True)
+    print(f"\n========== [ACCOUNT #4 RELATIONSHIP REEL ({reel_format.upper()} | {llm_model})] {topic} ==========", flush=True)
     print(
         f"  Voice: Fish Audio {fish_model} | Female={voice_id}"
-        + (f" + Male={male_voice_id}" if is_duet else "")
+        + (f" + Male={male_voice_id}" if use_multi_speaker else "")
         + f" | Speed={speed}x | Tone={tone_style} | SFX={sfx_style} ({sfx_volume})",
         flush=True,
     )
 
-    duet_instructions = (
-        f"""MULTI-SPEAKER DIALOGUE FORMAT (NATIVE FISH AUDIO S3 PRO):
+    if reel_format == "story":
+        format_instructions = """PURE CINEMATIC STORYTELLING FORMAT (LINE 3 — NOT AN ADVICE LISTICLE!):
+- Tell ONE unforgettable, specific, quiet real-life relationship micro-story from start to finish (~60–75 seconds, ~140–170 spoken words across 5–6 beats).
+- Think A24 short film / Modern Love column / late-night fireside storytelling. NO therapy buzzwords ("anxious-avoidant", "attachment style"), NO bullet-point checklist, NO preachy advice!
+- Let the emotional truth emerge organically from small, concrete human details (a cold cup of coffee, a jacket left on a chair, a quiet car ride home, the exact night someone stopped asking to be heard).
+- `<|speaker:0|>` = Naomi (primary intimate storyteller — dynamically shifting between `[Quiet, low, softly voiced, a little breathy, not whispering]` during tender sensory memories and `[warm, steady, grounded, resonant]` during moments of quiet realization).
+- `<|speaker:1|>` = Optional brief raw spoken line (1 short realistic line from the male partner at the emotional pivot, e.g. `"You're making a big deal out of nothing."` or `"I thought we were fine."`, so the story feels startlingly alive!).
+- End with ONE hauntingly memorable, warm final line that makes viewers sit in silence for 2 seconds and hit Save."""
+    elif reel_format == "duet":
+        format_instructions = """MULTI-SPEAKER DIALOGUE & REPAIR FORMAT (LINE 2 — ADVICE + REPLAY):
 - `<|speaker:0|>` = Naomi (warm female narrator, wise life mentor, and female partner).
 - `<|speaker:1|>` = Deep, grounded male partner voice.
-- Start EVERY beat's `spoken` text with `<|speaker:0|>` or `<|speaker:1|>` (and switch tags whenever the speaker changes inside a beat!).
-- Beat 1 (Scene Hook, `<|speaker:0|>`): Set the quiet late-night scene (e.g., `"It is eleven fourteen at night. Left on read, two hours ago. And when you finally pick up the phone, it goes like this."`).
-- Beat 2 (The Conflict Exchange, `<|speaker:0|>` THEN `<|speaker:1|>`): Realistic 2-line couple tension — anxious protest vs tired avoidant pullback!
-- Beat 3 (Mentor Freeze-Frame & The Loop, `<|speaker:0|>`): Naomi pauses the scene (`"Pause right there."`) with warm, grounded life-mentor clarity explaining BOTH nervous systems without blaming either partner.
-- Beat 4 (Vulnerable Emotional Truth, `<|speaker:0|>`): Naomi dips softly into a quiet, slightly breathy intimate tone (`"Neither of them is the villain. They are just protecting old wounds."`) then invites us to replay the exact same night.
-- Beat 5 (The Secure Repair Dialogue, `<|speaker:0|>` THEN `<|speaker:1|>`): Replay the couple exchange with calm vulnerability + warm male reassurance!
-- Beat 6 (Timeless Takeaway & Quiet Close, `<|speaker:0|>`): Grounded mentor truth + gentle save/send-to-your-partner close."""
-        if is_duet
-        else """SOLO STORYTELLING FORMAT (NAOMI):
-- Beat 1 (The Specific Moment, 0s): Vivid late-night scene hook (`"It is eleven fourteen at night. Left on read, two hours ago."`).
-- Beat 2 (The Inner Spiral & Impulse): Internal thought spiral + the protest text you almost send.
-- Beat 3 (The Mentor Pivot & Hidden Loop): Calmly pause the story and reveal the anxious-avoidant nervous-system loop WITHOUT blaming either partner.
-- Beat 4 (Inside Both People): Contrast what both partners are silently protecting underneath (dip briefly into soft breathy intimacy on the empathy line).
-- Beat 5 (The Exact Rewrite): Give the concrete, word-for-word secure text rewrite.
-- Beat 6 (Life-Mentor Takeaway & Quiet Close): One unforgettable emotional truth + gentle save/send-to-your-partner close."""
-    )
+- Start EVERY beat's `spoken` text with `<|speaker:0|>` or `<|speaker:1|>` (switch tags whenever the speaker changes).
+- Arc (6 beats, ~140–170 words): Late-night scene hook -> 2-line raw couple conflict exchange -> Naomi mentor freeze-frame explaining both nervous systems -> soft breathy empathy beat -> secure repair dialogue replay -> grounded takeaway."""
+    else:
+        format_instructions = """SOLO STORYTELLING & ADVICE FORMAT (NAOMI):
+- 6 beats (~135–165 words): Vivid late-night scene -> internal spiral -> mentor pause & hidden pattern -> soft breathy empathy -> concrete words to say instead -> grounded life-mentor closing truth."""
 
-    # 1. Longer Storytelling Script (~65-85s, 140-175 spoken words, 6 emotional beats)
-    sb_prompt = f"""You are the Lead Writer & Director for {brand}, a high-trust English relationship & attachment psychology Instagram Reel channel (blending @the.holistic.psychologist's clarity with cinematic late-night storytelling and grounded life-mentor warmth).
-Write a rich, immersive 65-85 second storytelling voiceover Reel storyboard (6 beats, ~140-175 spoken words total excluding speaker/bracket tags).
+    # 1. Storyboard & Script (Creative Freedom + Exact Technical Output Schema)
+    sb_prompt = f"""You are an acclaimed Creative Director & Storyteller for {brand}, a high-trust English relationship & human connection Instagram Reel channel.
+Craft an extraordinary 60–75 second vertical Reel storyboard (5–6 beats, ~140–170 spoken words total excluding speaker/bracket tags).
 
-TOPIC: {topic}
+TOPIC / SEED: {topic}
 BRAND HANDLE: {brand}
 
-{duet_instructions}
+{format_instructions}
 
-WRITING & PRONUNCIATION RULES:
-- PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"` (TTS reads `"reed"`). Always give clear context like `"Left on read, two hours ago"` or `"Marked as read"`.
-- Warm, unhurried, deeply human US English. NO robotic therapy jargon, NO hype, NO exclamation marks.
-- DYNAMIC VOCAL DIRECTION (`{tone_style}`):
-{tone_guide}
+ESSENTIAL TECHNICAL & CRAFT CONSTRAINTS ONLY (everything else is yours to invent freely):
+- PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"` (TTS reads `"reed"`). Always give clear context like `"Left on read, two hours ago"`.
+- Keep English deeply natural, literary yet conversational, zero clichés, zero exclamation marks.
+- Use Fish Audio S3 Pro `[bracket]` vocal direction shifts organically across beats so Naomi's voice breathes, softens, steadies, and lands like a master storyteller (blending `{tone_style}`: grounded warmth + occasional quiet breathy intimacy).
+- `image_prompt_1` and `image_prompt_2` must describe rich, atmospheric, painterly/cinematic vertical scenes with clean negative space and ZERO text, ZERO letters, ZERO watermarks.
 
 RETURN STRICT JSON ONLY:
 {{
   "theme": {{
     "accent_hex": "#E8B88A",
     "accent2_hex": "#7AB394",
-    "mood": "Warm candlelit evening linen shifting to serene morning sage"
+    "mood": "Short poetic mood description"
   }},
-  "image_prompt_1": "Minimalist warm editorial gouache illustration of two people sitting near a quiet evening apartment window holding phones in soft amber lamplight, deep espresso shadows, clean negative space, ZERO text",
-  "image_prompt_2": "Minimalist warm editorial gouache illustration of morning sunlight streaming across a quiet wooden table with two ceramic tea cups and soft sage leaves, calm peaceful atmosphere, ZERO text",
-  "highlight_keywords": ["read", "silence", "abandonment", "breathe", "villain", "wounds", "spiraling", "care", "safe", "love"],
+  "image_prompt_1": "Atmospheric painterly vertical scene 1 (warm evening light, deep shadows, generous negative space, ZERO text)",
+  "image_prompt_2": "Atmospheric painterly vertical scene 2 (quiet dawn/late-night shift, emotional resonance, ZERO text)",
+  "highlight_keywords": ["8-10 emotionally resonant single words from the script"],
   "beats": [
     {{"id": "beat_1", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
     {{"id": "beat_2", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
     {{"id": "beat_3", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
-    {{"id": "beat_4", "bg_slot": 1, "spoken": "...", "visual_concept": "..."}},
+    {{"id": "beat_4", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}},
     {{"id": "beat_5", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}},
     {{"id": "beat_6", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}}
   ],
-  "caption": "Warm, resonant storytelling IG Reel caption (110-150 words) mirroring the anxious-avoidant late-night conversation & exact secure rewrite, ending with 'Save this for the night you need it, or send it to someone you are building a safer love with.' + educational psychology note + 5 hashtags (#attachmentstyles #relationshippsychology #healthycommunication #anxiousattachment #secureattachment)."
+  "caption": "Resonant US English IG Reel caption (90–140 words) deepening the story without summarizing it clinically, ending with a gentle save/share line + 5 niche hashtags."
 }}"""
 
-    raw_sb = call_gpt62("You are an empathetic Relationship Storytelling Director. Return ONLY valid JSON.", sb_prompt, expect_json=True)
+    raw_sb, u_sb = call_llm_with_usage(
+        "You are an A24-caliber Relationship Storyteller & Creative Director. Return ONLY valid JSON.",
+        sb_prompt,
+        model=llm_model,
+        expect_json=True,
+    )
+    cost_ledger["llm_calls"].append({"step": "storyboard", **u_sb})
     m_sb = re.search(r"\{.*\}", raw_sb, re.DOTALL)
     sb = json.loads(m_sb.group(0) if m_sb else raw_sb)
     (work_dir / "storyboard_rel.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 2. Generate 2 Warm Editorial Gouache Backdrops (reuse sample_001 warm art if present!)
-    cached_bg1 = OUT_ROOT / "sample_001_anxious_avoidant" / "reel_bg_warm.jpg"
-    if cached_bg1.exists() and not (work_dir / "l2_scene_1.jpg").exists():
-        shutil.copy2(cached_bg1, work_dir / "l2_scene_1.jpg")
-    elif not (work_dir / "l2_scene_1.jpg").exists():
-        generate_l2_openai_image(sb["image_prompt_1"], work_dir / "l2_scene_1.jpg", model=img_model, orientation="portrait")
+    # 2. Generate 2 Pure Atmospheric Backdrops (raw_prompt=True so zero tech lighting is injected!)
+    if not (work_dir / "l2_scene_1.jpg").exists():
+        generate_l2_openai_image(sb["image_prompt_1"], work_dir / "l2_scene_1.jpg", model=img_model, orientation="portrait", raw_prompt=True)
+        cost_ledger["images"] += 1
     if not (work_dir / "l2_scene_2.jpg").exists():
-        generate_l2_openai_image(sb["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation="portrait")
+        generate_l2_openai_image(sb["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation="portrait", raw_prompt=True)
+        cost_ledger["images"] += 1
 
-    # 3. Synthesize Warm Storytelling Voiceover (Solo Naomi or Native s3-pro Naomi+Male Duet @ 1.00x)
+    # 3. Synthesize Warm Storytelling Voiceover (Naomi + Optional Male on s3-pro @ 1.00x)
     full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
     vo_mp3 = work_dir / "voiceover_rel.mp3"
-    vo_target = [voice_id, male_voice_id] if is_duet else voice_id
-    vo_profile = "relationship_duet" if is_duet else "relationship"
+    vo_target = [voice_id, male_voice_id] if use_multi_speaker else voice_id
+    vo_profile = "relationship_duet" if use_multi_speaker else "relationship"
     vo_info = synthesize_voiceover(
         full_script, vo_mp3, voice_id=vo_target, fish_model=fish_model, speed=speed, profile=vo_profile
     )
     print(f"  [Voice] Synthesized -> {vo_info}", flush=True)
+    if vo_info.get("provider") == "fish_audio":
+        cost_ledger["tts_usd"] = round((vo_info.get("utf8_bytes", 0) / 1e6) * 15.0, 5)
+    else:
+        cost_ledger["tts_usd"] = 0.006
 
     whisper_json = work_dir / "whisper_rel.json"
     extract_word_timestamps(vo_mp3, whisper_json, handle_fix=brand)
     al = align_beats_and_captions(sb["beats"], whisper_json, keywords=sb.get("highlight_keywords", []), handle_fix=brand)
+    cost_ledger["whisper_usd"] = round((al["duration"] / 60.0) * 0.006, 5)
     (work_dir / "alignment_rel.json").write_text(json.dumps(al, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"  [Whisper] Total duration = {al['duration']:.2f}s | Beats = {al['beat_starts']}", flush=True)
 
-    # 4. Bespoke Warm Editorial Motion Graphics Stage inside V4.0 Iron Shell (#creative-stage 880x772)
+    # 4. High-Freedom Creative Stage Design by GPT-6.3 Astra (ONLY Essential Reels Constraints!)
     beat_summary = [
         {
             "i": i,
@@ -562,26 +578,23 @@ RETURN STRICT JSON ONLY:
         for i, b in enumerate(sb["beats"])
     ]
     n_beats = len(sb["beats"])
-    stage_prompt_base = f"""Build a deeply warm, serene, emotionally gripping animated stage inside `#creative-stage` (`width: 880px; height: 772px; position: relative; overflow: hidden;`) for a Relationship Storytelling Reel ({brand}).
+    stage_prompt_base = f"""You are a world-class Motion Designer & Visual Storyteller creating the animated centerpiece for an Instagram Reel ({brand}) inside `#creative-stage`.
 
-AESTHETIC MANDATE (CRITICAL — STRICTLY NON-TECH!):
-- Palette: Warm Linen floating cards (`rgba(247, 242, 234, 0.96)`, soft `border-radius: 26px` corners, soft cinematic drop-shadow!), Espresso ink (`#2B211C`), Terracotta accent (`#A65038`), Calm Sage (`#486B5A`), Warm Sand (`#E8B88A`).
-- CRITICAL FLOATING STAGE RULE: Keep `#creative-stage` `background: transparent`! NEVER paint an opaque square box behind the rounded linen card — let the full-bleed evening/morning illustration glow cinematically behind the floating card!
-- ZERO cyberpunk, ZERO neon cyan/purple, ZERO code/terminal UI! Think A24 Film Journal + Apple Notes + realistic iMessage dialogue cards!
-- Typography: Use Georgia/serif for emotional headlines and clean sans-serif for crisp iMessage chat bubbles & speaker pills (`HER` / `HIM` / `THE PAUSE` / `SECURE SHIFT`) with minimum 22px body and 26-30px chat bubbles.
-- LAYOUT SAFETY: Keep >= 16px margin inside `880x772`. Use HTML Flexbox for ALL cards, badges, chat bubbles, and buttons (NEVER fixed-width SVG `<rect>` pills!). Use SVG ONLY for delicate connecting arrows/loop arcs or strike-through lines.
-- ANIMATION CONTRACT:
-  - Define {n_beats} `.scene` containers (`#scene-0` .. `#scene-{n_beats - 1}`) inside `#creative-stage` with `position: absolute; inset: 16px; display: flex; flex-direction: column; justify-content: center; opacity: 0; pointer-events: none;`.
-  - Implement `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` deterministically from `(t, beatIdx, localT, prog)` ONLY (NO CSS animations/transitions/setInterval!).
-  - Cross-fade scenes crisply in `0.38s` using `localT` (NOT slow `prog` ramps that cause ghosting!) and make element reveals reach 100% opacity swiftly within `0.5-0.8s` right as each speaker enters:
-    - Beat 0: Late-night lock-screen / iMessage header `"11:14 PM · Read 2 hours ago"` + quiet breathing pulse
-    - Beat 1: Two-person conflict dialogue card — `HER` anxious terracotta bubble appears first (`prog` 0.05→0.45), then `HIM` guarded slate-espresso bubble appears (`prog` 0.48→0.85)
-    - Beat 2: Equal-height 2-column nervous-system breakdown ("Anxious Nervous System · Silence = Abandonment" vs "Avoidant Nervous System · Urgency = Failure") fading in calmly left then right
-    - Beat 3: Serene full-width warm linen empathy card ("Neither of them is the villain. Two nervous systems protecting old wounds.") with gentle spotlight glow
-    - Beat 4: Secure repair dialogue card — `HER` calm sage vulnerable bubble slides in first (`prog` 0.05→0.45), followed by `HIM` warm reassuring reply bubble (`prog` 0.48→0.85)
-    - Beat 5: Quiet warm linen takeaway card + gentle save/send cue for `{brand}`
+GIVE THIS REEL A GENUINE SOUL — YOU HAVE FULL CREATIVE FREEDOM on layout, visual metaphors, typography, SVG craft, pacing, and mood!
+Surprise the viewer with bespoke, poetic, cinema-grade visual storytelling (editorial typography, delicate hand-crafted SVG scenes/motifs, intimate journal notes, subtle chat fragments, memory timelines, warm light choreography — whatever best serves THIS exact story!). Avoid generic cookie-cutter boxes or tech/cyberpunk tropes.
 
-BEATS & EXACT TIMING:
+HARD REELS TECHNICAL LIMITS (ONLY THESE ARE FIXED):
+1. Canvas: `#creative-stage` is strictly `width: 880px; height: 772px; position: relative; overflow: hidden; background: transparent;` (it sits inside the Meta IG Safe Zone above a full-bleed animated background illustration + below a progress bar + above keyword-pop subtitles). Keep `#creative-stage` transparent so the full-bleed artwork glows behind your floating visual elements!
+2. Safe Margin & Zero Overflow: Keep all text/elements >= 16px inside `880x772` so nothing clips. Use HTML Flexbox/Grid for text cards/pills (NEVER fixed-width SVG `<rect>` behind variable text); use SVG freely for bespoke illustrations, organic curves, line art, or motion metaphors.
+3. Mobile Legibility: Minimum body font size `22px`, strong contrast against warm linen or translucent dark-espresso glass surfaces.
+4. Deterministic Frame Clock (REQUIRED for 30fps headless capture):
+   - Define `{n_beats}` `.scene` elements (`#scene-0` .. `#scene-{n_beats - 1}`) inside `#creative-stage`.
+   - Implement `window.renderCreative = function(t, beatIdx, localT, prog, BEATS) {{ ... }}` computed 100% deterministically from `(t, beatIdx, localT, prog)` — ZERO CSS animations, ZERO CSS transitions, ZERO `setInterval`/`requestAnimationFrame`.
+   - `#scene-0` MUST be clearly visible and gripping right at `t = 0.00s` (Frame 0 = IG Reels cover!).
+   - Cross-fade beats crisply in `<= 0.4s` using `localT` (NOT slow `prog` ramps that cause ghosting!), and make key elements arrive swiftly (`0.4–0.8s`) in sync with the narration.
+   - Include `{brand}` tastefully on the final scene only.
+
+STORY BEATS & EXACT TIMING:
 {json.dumps(beat_summary, indent=2, ensure_ascii=False)}
 
 RETURN STRICT JSON ONLY:
@@ -591,11 +604,13 @@ RETURN STRICT JSON ONLY:
     last_err = None
     for attempt in range(1, 3):
         p_full = stage_prompt_base + (f"\nPREVIOUS SMOKE TEST ERROR — FIX IMMEDIATELY:\n{last_err}" if last_err else "")
-        raw_b = call_gpt62(
-            "You are a warm editorial motion-graphics engineer crafting serene relationship storytelling Reels. Return ONLY valid JSON with keys css, html, js.",
+        raw_b, u_stage = call_llm_with_usage(
+            "You are an A24 / NYT-caliber Motion Graphics Director. Return ONLY valid JSON with keys css, html, js.",
             p_full,
+            model=llm_model,
             expect_json=True,
         )
+        cost_ledger["llm_calls"].append({"step": f"stage_attempt_{attempt}", **u_stage})
         m_b = re.search(r"\{.*\}", raw_b, re.DOTALL)
         bundle = json.loads(m_b.group(0) if m_b else raw_b)
         html_path = assemble_v40_shell_html(work_dir, sb, al, bundle, width=1080, height=1920)
@@ -613,28 +628,39 @@ RETURN STRICT JSON ONLY:
     cap_path = work_dir / "caption.txt"
     cap_path.write_text(sb["caption"], encoding="utf-8")
 
-    # 5. Full Broadcast 30fps Render (Warm Felt-Piano BGM + Whisper-Soft Paper-Turn SFX)
-    out_mp4 = work_dir / f"REL_001_{slug}.mp4"
-    render_composite_video(
-        html_path, out_mp4, vo_mp3, al["duration"],
-        fps=30, width=1080, height=1920, beat_times=al["transition_times"],
-        bgm_dir=WARM_BGM_DIR, bgm_volume=bgm_volume,
-        sfx_style=sfx_style, sfx_volume=sfx_volume,
-    )
-    print(f"  [DONE] Broadcast Relationship Storytelling Reel rendered -> {out_mp4}", flush=True)
+    # Compute exact cost ledger
+    llm_usd = sum(c["cost_usd"] for c in cost_ledger["llm_calls"])
+    img_usd = cost_ledger["images"] * 0.045
+    cost_ledger["llm_usd"] = round(llm_usd, 5)
+    cost_ledger["img_usd_est"] = round(img_usd, 5)
+    cost_ledger["openai_total_usd"] = round(llm_usd + img_usd + cost_ledger["whisper_usd"] + (cost_ledger["tts_usd"] if vo_info.get("provider") == "openai" else 0.0), 5)
+    cost_ledger["grand_total_usd"] = round(llm_usd + img_usd + cost_ledger["whisper_usd"] + cost_ledger["tts_usd"], 5)
+    (work_dir / "cost_ledger.json").write_text(json.dumps(cost_ledger, indent=2), encoding="utf-8")
+    print(f"  [COST LEDGER] OpenAI=${cost_ledger['openai_total_usd']:.4f} | Fish=${cost_ledger['tts_usd']:.4f} | Total=${cost_ledger['grand_total_usd']:.4f}", flush=True)
+
+    out_mp4 = work_dir / f"REL_{slug}.mp4"
+    if not prep_only:
+        render_composite_video(
+            html_path, out_mp4, vo_mp3, al["duration"],
+            fps=30, width=1080, height=1920, beat_times=al["transition_times"],
+            bgm_dir=WARM_BGM_DIR, bgm_volume=bgm_volume,
+            sfx_style=sfx_style, sfx_volume=sfx_volume,
+        )
+        print(f"  [DONE] Broadcast Relationship Reel rendered -> {out_mp4}", flush=True)
+
     return {
         "work_dir": str(work_dir),
-        "mp4": str(out_mp4),
+        "html": str(html_path),
+        "mp4": str(out_mp4) if not prep_only else None,
         "caption": str(cap_path),
         "duration_s": al["duration"],
         "reel_format": reel_format,
+        "llm_model": llm_model,
         "voice_id": vo_target,
         "fish_model": fish_model,
         "tone_style": tone_style,
         "sfx_style": sfx_style,
-        "sfx_volume": sfx_volume,
-        "bgm_volume": bgm_volume,
-        "speed": speed,
+        "cost_ledger": cost_ledger,
     }
 
 
@@ -648,11 +674,13 @@ def main() -> None:
     ap.add_argument("--male-voice-id", default=RELATIONSHIP_MALE_VOICE_ID)
     ap.add_argument("--speed", type=float, default=RELATIONSHIP_VOICE_SPEED)
     ap.add_argument("--tone-style", choices=["mentor_blend", "quiet_breathy", "natural"], default="mentor_blend")
-    ap.add_argument("--reel-format", choices=["duet", "solo"], default="duet")
+    ap.add_argument("--reel-format", choices=["duet", "story", "solo"], default="duet")
     ap.add_argument("--fish-model", default="s3-pro")
+    ap.add_argument("--model", default="gpt-6.3-astra")
     ap.add_argument("--sfx-style", choices=["soft_paper", "none", "tech"], default="soft_paper")
     ap.add_argument("--sfx-volume", type=float, default=0.11)
     ap.add_argument("--bgm-volume", type=float, default=0.11)
+    ap.add_argument("--prep-only", action="store_true")
     args = ap.parse_args()
     if args.mode == "reel":
         res = produce_relationship_reel(
@@ -660,8 +688,9 @@ def main() -> None:
             voice_id=args.voice_id, male_voice_id=args.male_voice_id,
             speed=args.speed, tone_style=args.tone_style,
             reel_format=args.reel_format, fish_model=args.fish_model,
-            sfx_style=args.sfx_style, sfx_volume=args.sfx_volume,
-            bgm_volume=args.bgm_volume,
+            llm_model=args.model, sfx_style=args.sfx_style,
+            sfx_volume=args.sfx_volume, bgm_volume=args.bgm_volume,
+            prep_only=args.prep_only,
         )
     else:
         res = generate_relationship_sample(args.topic, args.slug, args.brand)
