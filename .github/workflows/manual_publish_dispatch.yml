@@ -1,0 +1,79 @@
+name: Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: "Target channel ID (01_agentkystr, 02_capitalmemo, 03_biomechlab, 04_securepatterns)"
+        required: true
+      pipeline_id:
+        description: "Target pipeline ID (ag_gq_reels, ag_ai_reels, ag_ppt, ag_news_ppt, ag_news_reels, fin_ppt, hlt_biomech, rel_advice, rel_story, etc.)"
+        required: true
+      item_id:
+        description: "NEXT (publish first in queue) or specific item ID"
+        required: false
+        default: "NEXT"
+      mode:
+        description: "publish (real IG API) or mark_published (manual transfer)"
+        required: false
+        default: "publish"
+
+concurrency:
+  group: console-instant-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  dispatch-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install runtime deps (FFmpeg + Playwright if building fresh news)
+        run: |
+          pip install -q requests pillow
+          if [[ "${{ inputs.pipeline_id }}" == ag_news_* ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+            pip install -q playwright
+            playwright install chromium
+            playwright install-deps chromium
+          fi
+
+      - name: Execute Instant Publish / Vault Transfer
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 -u studio/instant_dispatcher.py \
+            --channel "${{ inputs.channel_id }}" \
+            --pipeline "${{ inputs.pipeline_id }}" \
+            --item-id "${{ inputs.item_id || 'NEXT' }}" \
+            --mode "${{ inputs.mode || 'publish' }}"
+
+      - name: Commit updated publish states & live monitor snapshot
+        if: always()
+        run: |
+          git config user.name "AgentKystr Bot"
+          git config user.email "bot@agentkystr.local"
+          for f in studio/vault_publish_state.json studio/multi_channel_publish_state.json studio/news_history.json monitor/snapshot.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(console): instant publish ${{ inputs.pipeline_id }} (${{ inputs.item_id || 'NEXT' }}) [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

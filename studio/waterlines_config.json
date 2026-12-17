@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-17T12:00:00Z",
+  "auto_replenish_enabled": true,
+  "daily_budget_cap_usd": 15.0,
+  "monthly_budget_usd": 200.0,
+  "pipelines": {
+    "ag_gq_reels": {
+      "waterline": 50,
+      "max_cap": 100,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "ag_ai_reels": {
+      "waterline": 50,
+      "max_cap": 100,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "ag_ppt": {
+      "waterline": 50,
+      "max_cap": 100,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "ag_news_ppt": {
+      "waterline": 2,
+      "max_cap": 10,
+      "auto_replenish": true,
+      "stock_type": "fresh_cap10"
+    },
+    "ag_news_reels": {
+      "waterline": 2,
+      "max_cap": 10,
+      "auto_replenish": true,
+      "stock_type": "fresh_cap10"
+    },
+    "fin_ppt": {
+      "waterline": 24,
+      "max_cap": 50,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "fin_reels": {
+      "waterline": 3,
+      "max_cap": 10,
+      "auto_replenish": false,
+      "stock_type": "fresh_cap10"
+    },
+    "hlt_ppt": {
+      "waterline": 30,
+      "max_cap": 60,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "hlt_biomech": {
+      "waterline": 45,
+      "max_cap": 100,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "rel_ppt": {
+      "waterline": 30,
+      "max_cap": 60,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "rel_advice": {
+      "waterline": 40,
+      "max_cap": 100,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    },
+    "rel_story": {
+      "waterline": 40,
+      "max_cap": 100,
+      "auto_replenish": true,
+      "stock_type": "evergreen"
+    }
+  }
+}

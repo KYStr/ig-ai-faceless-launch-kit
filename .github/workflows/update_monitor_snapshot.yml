@@ -8,6 +8,8 @@ on:
       - 'studio/multi_channel_publish_state.json'
       - 'studio/batch_astra_state.json'
       - 'studio/vault_state.json'
+      - 'studio/waterlines_config.json'
+      - 'studio/waterline_keeper_report.json'
   schedule:
     - cron: '17 */4 * * *'
   workflow_dispatch:

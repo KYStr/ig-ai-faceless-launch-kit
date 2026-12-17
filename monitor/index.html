@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Content Factory Monitor｜四大頻道產線與庫存即時監控台</title>
-  <meta name="description" content="四大英文 IG 頻道 × 12 條自動化產線即時監控台：即時追蹤總產量、待發庫存、已發布移轉紀錄、新聞時效上限 10 支槽位與雲端算圖狀態。">
+  <title>Content Factory Console｜四大頻道水位與一鍵發文控制台</title>
+  <meta name="description" content="工廠經營控台風格的四大 IG 頻道自動化監控與操作台：流體水位油槽、可調自動停補水位線、10 格新聞彈匣槽、一鍵發排頭與指定選發移轉。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Sandbox / Live Operator Ribbon -->
+  <div class="mode-ribbon" id="mode-ribbon">
+    <span id="mode-ribbon-text">試玩模式啟動中：可自由拖拉水位、測試一鍵發射與彈匣動畫（僅本機模擬，不會真的發文或修改雲端）</span>
+    <button class="btn btn-mini" id="reset-sandbox-btn" type="button">重設試玩數據</button>
+  </div>
+
   <header class="studio-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">M</div>
+        <div class="brand-mark" aria-hidden="true">F</div>
         <div>
-          <h1 class="brand-title">Content Factory Monitor</h1>
-          <p class="brand-sub">四大頻道 × 12 條產線 · 庫存待發 ⟶ 已發布即時移轉監控台</p>
+          <h1 class="brand-title">Content Factory Console</h1>
+          <p class="brand-sub">四大頻道 × 12 產線 · 水位自動停補 · 一鍵順序發 / 指定選發</p>
         </div>
       </div>
 
@@ -26,68 +32,107 @@
           <span class="live-dot" id="live-dot"></span>
           <span id="sync-text">連線同步中…</span>
         </div>
-        <a class="btn" id="drive-root-btn" href="https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK" target="_blank" rel="noopener">
-          Google Drive 總目錄 ↗
-        </a>
-        <button class="btn btn-primary" id="refresh-btn" type="button">
-          即時更新
-        </button>
+        <button class="btn btn-mini" id="sound-btn" type="button" title="切換機台操作音效">🔊 音效開</button>
+        <button class="btn btn-sandbox" id="sandbox-btn" type="button">🧪 試玩模式</button>
+        <button class="btn btn-operator" id="operator-btn" type="button">🔒 操作員金鑰鎖</button>
+        <a class="btn btn-mini" id="drive-root-btn" href="https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK" target="_blank" rel="noopener">Drive ↗</a>
+        <button class="btn btn-dark btn-mini" id="refresh-btn" type="button">同步</button>
       </div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <!-- 4-Metric Executive Strip -->
-    <section class="kpi-strip" aria-label="核心庫存總覽">
-      <div class="kpi-cell">
-        <div class="kpi-label"><span>總產量 Produced</span><span class="mono" id="kpi-split-tag">—</span></div>
-        <div class="kpi-value" id="kpi-produced">—</div>
-        <div class="kpi-foot" id="kpi-produced-sub">載入各產線產量中…</div>
+    <!-- Top 4 Gamified Factory Telemetry Cards -->
+    <section class="kpi-strip" aria-label="工廠核心儀表">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>工廠總產量 Output</span>
+          <span class="mono" id="kpi-split-tag">—</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-value" id="kpi-produced">—</div>
+        </div>
+        <div class="kpi-foot">
+          <span id="kpi-produced-sub">載入各產線產量中…</span>
+        </div>
       </div>
-      <div class="kpi-cell">
-        <div class="kpi-label"><span>待發庫存 In Vault</span><span>可立即排程</span></div>
-        <div class="kpi-value vault" id="kpi-vault">—</div>
-        <div class="kpi-foot" id="kpi-vault-sub">點選任一產線查看完整待發清單</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>全域庫存水位 Tank Health</span>
+          <span class="mono" id="kpi-waterline-ratio">—</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-value vault" id="kpi-vault">—</div>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 52 52">
+              <circle class="ring-bg" cx="26" cy="26" r="21"></circle>
+              <circle class="ring-fg" id="global-ring" cx="26" cy="26" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"></circle>
+            </svg>
+            <div class="ring-pct" id="global-ring-pct">0%</div>
+          </div>
+        </div>
+        <div class="kpi-foot">
+          <span id="kpi-vault-sub">滿水線自動停機 · 低於水位自動補</span>
+        </div>
       </div>
-      <div class="kpi-cell">
-        <div class="kpi-label"><span>已發布移轉 Published</span><span>移出庫存區</span></div>
-        <div class="kpi-value published" id="kpi-published">—</div>
-        <div class="kpi-foot" id="kpi-published-sub">發文後自動由左側移轉至右側</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>已發射移轉 Published</span>
+          <span>Vault ⟶ Live</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-value published" id="kpi-published">—</div>
+        </div>
+        <div class="kpi-foot">
+          <span id="kpi-published-sub">發文後由左側待發槽飛往右側已發布區</span>
+        </div>
       </div>
-      <div class="kpi-cell">
-        <div class="kpi-label"><span>雲端產線與額度</span><span class="mono" id="kpi-batch-stage">—</span></div>
-        <div class="kpi-value" id="kpi-cost">—</div>
-        <div class="kpi-foot" id="kpi-cost-sub">方案一 5 折 LLM 累計實花 / $200 額度</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>OpenAI 預算油箱</span>
+          <span class="mono" id="kpi-batch-stage">—</span>
+        </div>
+        <div class="kpi-mid">
+          <div class="kpi-value" id="kpi-cost">—</div>
+        </div>
+        <div class="fuel-bar" id="fuel-bar" aria-label="剩餘 API 預算油箱"></div>
+        <div class="kpi-foot">
+          <span id="kpi-cost-sub">5 折 Batch 累計實花 / $200 額度</span>
+        </div>
       </div>
     </section>
 
-    <!-- Filter & Visual Legend Toolbar -->
-    <section class="toolbar" aria-label="篩選與圖例">
+    <!-- Master Switch & Channel Filter Deck -->
+    <section class="master-bar" aria-label="總控開關與篩選">
       <div class="filter-tabs" id="channel-filters">
         <button class="tab-btn active" data-filter="all" type="button">全部頻道 (4)</button>
         <button class="tab-btn" data-filter="01_agentkystr" type="button">#1 @agentkystr</button>
         <button class="tab-btn" data-filter="02_capitalmemo" type="button">#2 @capitalmemo</button>
         <button class="tab-btn" data-filter="03_biomechlab" type="button">#3 @biomechlab</button>
         <button class="tab-btn" data-filter="04_securepatterns" type="button">#4 @securepatterns</button>
-        <button class="tab-btn" data-filter="fresh_cap10" type="button">僅看時效上限 10 支線</button>
+        <button class="tab-btn" data-filter="fresh_cap10" type="button">僅看時效 ≤10 彈匣線</button>
       </div>
 
-      <div class="legend-row">
-        <span class="legend-item"><span class="swatch vault"></span>常青庫存待發</span>
-        <span class="legend-item"><span class="swatch fresh"></span>時效緩衝（最多 10 支）</span>
-        <span class="legend-item"><span class="swatch published"></span>已發布移轉</span>
-        <span class="legend-item"><span class="swatch queued"></span>佇列 / 待補修</span>
+      <div class="master-switches">
+        <label class="toggle-wrap" id="master-auto-toggle" title="總開關：達水位自動停機、低於水位自動補貨">
+          <span style="font-size:12.5px;font-weight:700;color:var(--ink-secondary)">自動停補總開關</span>
+          <span class="switch-track on" id="master-switch-track"><span class="switch-knob"></span></span>
+        </label>
+        <button class="btn btn-mini" id="run-keeper-btn" type="button">⚡ 立即巡檢補貨</button>
       </div>
     </section>
 
-    <!-- Main 4-Channel Pipeline Conveyor Wall -->
-    <section class="channels-stack" id="channels-container" aria-label="頻道產線庫存明細"></section>
+    <!-- 4-Channel Tactile Machine Stack -->
+    <section class="channels-stack" id="channels-container" aria-label="頻道產線控制台"></section>
 
-    <!-- Bottom Live Telemetry: Published Transfer Ledger + Cloud Workers -->
-    <section class="bottom-grid" aria-label="即時發布與雲端工廠紀錄">
+    <!-- Bottom Live Telemetry -->
+    <section class="bottom-grid" aria-label="即時發布與雲端紀錄">
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">最近發布移轉紀錄（Vault ⟶ Published）</h2>
+          <h2 class="panel-title">已發射移轉紀錄（Vault ⟶ Published）</h2>
           <span class="mono" style="font-size:12px;color:var(--ink-muted)" id="history-count">0 筆</span>
         </div>
         <div class="panel-body" id="publish-ledger"></div>
@@ -103,6 +148,13 @@
     </section>
   </main>
 
+  <!-- Floating Save Waterline Bar (appears when sliders change) -->
+  <div class="save-bar" id="save-bar">
+    <span id="save-bar-text">已調整 0 項水位設定</span>
+    <button class="btn btn-mini" id="discard-wl-btn" type="button" style="background:transparent;color:#FAF8F2;border-color:#606670;box-shadow:none;">還原</button>
+    <button class="btn btn-launch btn-mini" id="commit-wl-btn" type="button">💾 套用並鎖定水位</button>
+  </div>
+
   <!-- Two-Column Transfer Inspector Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="drawer" id="inspector-drawer" aria-hidden="true">
@@ -111,15 +163,16 @@
         <h2 class="drawer-title" id="drawer-title">產線明細</h2>
         <p class="drawer-sub" id="drawer-sub">—</p>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <a class="btn" id="drawer-drive-link" href="#" target="_blank" rel="noopener">開啟 Drive 資料夾 ↗</a>
-        <button class="btn" id="drawer-close" type="button">關閉 ✕</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-launch btn-mini" id="drawer-fire-next" type="button">▶ 立刻發排頭</button>
+        <a class="btn btn-mini" id="drawer-drive-link" href="#" target="_blank" rel="noopener">Drive ↗</a>
+        <button class="btn btn-mini" id="drawer-close" type="button">關閉 ✕</button>
       </div>
     </div>
     <div class="drawer-columns">
       <div class="drawer-col">
         <div class="col-head vault">
-          <span>庫存待發區（In Vault）</span>
+          <span>庫存待發區（照順序排隊）</span>
           <span class="mono" id="drawer-vault-count">0</span>
         </div>
         <div class="col-list" id="drawer-vault-list"></div>
@@ -133,6 +186,38 @@
       </div>
     </div>
   </aside>
+
+  <!-- Operator Key Unlock Modal -->
+  <div class="modal-backdrop" id="operator-modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="op-modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="modal-title" id="op-modal-title">🔓 操作員金鑰鎖（僅限本人操控）</h2>
+        <button class="btn btn-mini" id="op-modal-close" type="button">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--ink-secondary);line-height:1.6;">
+        你的金鑰只會保存在<strong>你自己的瀏覽器本機（localStorage）</strong>，絕不上傳到網站或 GitHub；沒有金鑰的訪客只能唯讀看數據，無法動到你的水位或發文按鈕。
+      </p>
+      <div class="modal-steps">
+        <div><strong>1. 建立單一 Repo 專用 Fine-Grained Token（30 秒）：</strong></div>
+        <div>前往 <a class="item-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-Grained Token 頁面 ↗</a></div>
+        <div><strong>2. Repository access：</strong>只勾選 <code>Only select repositories</code> → <code>ig-ai-faceless-launch-kit</code></div>
+        <div><strong>3. Repository permissions：</strong>只開 <code>Actions: Read and write</code> 與 <code>Contents: Read and write</code></div>
+      </div>
+      <input class="token-input" id="pat-input" type="password" placeholder="貼上 github_pat_...（僅存於本機瀏覽器）" autocomplete="off">
+      <div id="pat-msg" style="font-size:12px;color:var(--ink-muted);min-height:18px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-mini" id="pat-clear-btn" type="button" style="color:var(--alert);">登出並清除本機金鑰</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sandbox btn-mini" id="op-try-sandbox" type="button">先玩試玩模式</button>
+          <button class="btn btn-launch btn-mini" id="pat-verify-btn" type="button">驗證並解鎖實戰操控</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flying Ticket Animation & Toast Layers -->
+  <div id="fx-layer"></div>
+  <div class="toast-stack" id="toast-stack"></div>
 
   <script src="app.js"></script>
 </body>

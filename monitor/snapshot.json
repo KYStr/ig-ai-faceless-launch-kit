@@ -1,7 +1,89 @@
 {
-  "generated_at": "2026-12-17T11:23:16Z",
+  "generated_at": "2026-12-17T12:13:27Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
+  "waterlines_config": {
+    "schema_version": "1.0",
+    "updated_at": "2026-12-17T12:00:00Z",
+    "auto_replenish_enabled": true,
+    "daily_budget_cap_usd": 15.0,
+    "monthly_budget_usd": 200.0,
+    "pipelines": {
+      "ag_gq_reels": {
+        "waterline": 50,
+        "max_cap": 100,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "ag_ai_reels": {
+        "waterline": 50,
+        "max_cap": 100,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "ag_ppt": {
+        "waterline": 50,
+        "max_cap": 100,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "ag_news_ppt": {
+        "waterline": 2,
+        "max_cap": 10,
+        "auto_replenish": true,
+        "stock_type": "fresh_cap10"
+      },
+      "ag_news_reels": {
+        "waterline": 2,
+        "max_cap": 10,
+        "auto_replenish": true,
+        "stock_type": "fresh_cap10"
+      },
+      "fin_ppt": {
+        "waterline": 24,
+        "max_cap": 50,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "fin_reels": {
+        "waterline": 3,
+        "max_cap": 10,
+        "auto_replenish": false,
+        "stock_type": "fresh_cap10"
+      },
+      "hlt_ppt": {
+        "waterline": 30,
+        "max_cap": 60,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "hlt_biomech": {
+        "waterline": 45,
+        "max_cap": 100,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "rel_ppt": {
+        "waterline": 30,
+        "max_cap": 60,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "rel_advice": {
+        "waterline": 40,
+        "max_cap": 100,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      },
+      "rel_story": {
+        "waterline": 40,
+        "max_cap": 100,
+        "auto_replenish": true,
+        "stock_type": "evergreen"
+      }
+    }
+  },
+  "keeper_report": {},
   "astra_batch": {
     "stage": "render_farm_dispatched",
     "model": "gpt-6.3-astra",
@@ -317,7 +399,10 @@
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_006_checksum.mp4"
             }
           ],
-          "queued": []
+          "queued": [],
+          "waterline": 50,
+          "max_cap": 100,
+          "auto_replenish": true
         },
         {
           "id": "ag_ai_reels",
@@ -621,7 +706,10 @@
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_005_llama-cpp.mp4"
             }
           ],
-          "queued": []
+          "queued": [],
+          "waterline": 50,
+          "max_cap": 100,
+          "auto_replenish": true
         },
         {
           "id": "ag_ppt",
@@ -937,7 +1025,10 @@
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_003_prompt-patterns"
             }
           ],
-          "queued": []
+          "queued": [],
+          "waterline": 50,
+          "max_cap": 100,
+          "auto_replenish": true
         },
         {
           "id": "ag_news_ppt",
@@ -970,7 +1061,10 @@
               "url": ""
             }
           ],
-          "queued": []
+          "queued": [],
+          "waterline": 2,
+          "max_cap": 10,
+          "auto_replenish": true
         },
         {
           "id": "ag_news_reels",
@@ -997,7 +1091,10 @@
               "url": ""
             }
           ],
-          "queued": []
+          "queued": [],
+          "waterline": 2,
+          "max_cap": 10,
+          "auto_replenish": true
         }
       ]
     },
@@ -1149,7 +1246,10 @@
             }
           ],
           "published": [],
-          "queued": []
+          "queued": [],
+          "waterline": 24,
+          "max_cap": 50,
+          "auto_replenish": true
         },
         {
           "id": "fin_reels",
@@ -1163,7 +1263,10 @@
           "drive_url": "https://drive.google.com/drive/folders/1ew2C14HD9GlSDCEgSicHTMa6fyqMm24s",
           "in_vault": [],
           "published": [],
-          "queued": []
+          "queued": [],
+          "waterline": 3,
+          "max_cap": 10,
+          "auto_replenish": false
         }
       ]
     },
@@ -1315,7 +1418,10 @@
             }
           ],
           "published": [],
-          "queued": []
+          "queued": [],
+          "waterline": 30,
+          "max_cap": 60,
+          "auto_replenish": true
         },
         {
           "id": "hlt_biomech",
@@ -1576,7 +1682,10 @@
             }
           ],
           "published": [],
-          "queued": []
+          "queued": [],
+          "waterline": 45,
+          "max_cap": 100,
+          "auto_replenish": true
         }
       ]
     },
@@ -1728,7 +1837,10 @@
             }
           ],
           "published": [],
-          "queued": []
+          "queued": [],
+          "waterline": 30,
+          "max_cap": 60,
+          "auto_replenish": true
         },
         {
           "id": "rel_advice",
@@ -1929,7 +2041,10 @@
             }
           ],
           "published": [],
-          "queued": []
+          "queued": [],
+          "waterline": 40,
+          "max_cap": 100,
+          "auto_replenish": true
         },
         {
           "id": "rel_story",
@@ -2131,7 +2246,10 @@
               "status": "queued_render",
               "url": ""
             }
-          ]
+          ],
+          "waterline": 40,
+          "max_cap": 100,
+          "auto_replenish": true
         }
       ]
     }
@@ -2245,12 +2363,12 @@
   ],
   "recent_runs": [
     {
-      "conclusion": "",
+      "conclusion": "success",
       "createdAt": "2026-12-17T11:22:59Z",
       "databaseId": 50041378067,
       "event": "push",
-      "status": "in_progress",
-      "updatedAt": "2026-12-17T11:23:02Z",
+      "status": "completed",
+      "updatedAt": "2026-12-17T11:23:22Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50041378067",
       "workflowName": "Update Live Production Monitor Snapshot"
     },

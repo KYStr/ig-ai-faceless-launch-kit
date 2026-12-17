@@ -74,6 +74,8 @@ def build_snapshot() -> dict:
     pub_multi = _read_json(BASE_DIR / "studio" / "multi_channel_publish_state.json", {"channels": {}, "history": []})
     pub_legacy = _read_json(BASE_DIR / "published_state.json", {"published": {}})
     astra_state = _read_json(BASE_DIR / "studio" / "batch_astra_state.json", {})
+    waterlines_cfg = _read_json(BASE_DIR / "studio" / "waterlines_config.json", {"auto_replenish_enabled": True, "pipelines": {}})
+    keeper_report = _read_json(BASE_DIR / "studio" / "waterline_keeper_report.json", {})
     topics_160 = _read_json(BASE_DIR / "studio" / "batch_topics_160.json", {"items": []}).get("items", [])
     fmap = _read_json(BASE_DIR / "studio" / "drive_folder_map.json", {})
 
@@ -83,7 +85,6 @@ def build_snapshot() -> dict:
     vault_mp4_assets = [a["name"] for a in _gh_release_assets("vault-rendered-mp4s") if a["name"].endswith(".mp4")]
     astra_mp4_assets = [a["name"] for a in _gh_release_assets("astra-rendered-mp4s") if a["name"].endswith(".mp4")]
     astra_q_assets = [a["name"] for a in _gh_release_assets("astra-render-queue") if a["name"].endswith(".zip")]
-    astra_sp_assets = [a["name"] for a in _gh_release_assets("astra-stockpile-v1")]
     carousels_50 = _fetch_carousels_manifest()
 
     # Channel #1 published sets
@@ -145,10 +146,16 @@ def build_snapshot() -> dict:
     car_pub = [{"id": c["id"], "title": c.get("folder", c["id"]).replace("_", " "), "status": "published", "url": f"https://github.com/{REPO}/tree/carousels-vault-50/{c.get('folder','')}"} for c in carousels_50 if c["id"] in pub_car_set]
 
     news_car_pub = [{"id": n, "title": n.replace("_carousel", "").replace("_", " "), "status": "published", "url": ""} for n in pub_news_list if n.endswith("_carousel")]
+    news_car_vault = [
+        {"id": x.get("prefix", f"news_ppt_{i}"), "title": x.get("title", "Fresh News Carousel"), "status": "ppt_ready", "url": (x.get("image_urls") or [""])[0]}
+        for i, x in enumerate(pub_ai.get("news_buffer_ppt", []))
+    ]
     news_reel_pub = [{"id": n, "title": n.replace("_reel", "").replace("_", " "), "status": "published", "url": ""} for n in pub_news_list if n.endswith("_reel")]
     news_reel_vault = []
     if pending_news_reel:
         news_reel_vault.append({"id": str(pending_news_reel.get("prefix", "pending_news")), "title": str(pending_news_reel.get("title", "Pending News Reel")), "status": "mp4_ready", "url": ""})
+    for x in pub_ai.get("news_buffer_reels", []):
+        news_reel_vault.append({"id": x.get("prefix", "news_reel_buf"), "title": x.get("title", "Fresh News Reel"), "status": "mp4_ready", "url": f"https://github.com/{REPO}/releases/download/daily-news-assets/{x.get('mp4_asset','')}"})
 
     # PPT helper for Channels #2/#3/#4
     ppts_done_set = set(astra_state.get("ppts_done_ids", []))
@@ -255,7 +262,7 @@ def build_snapshot() -> dict:
                     "schedule": "每日 17:41 EST 現抓現發 (Slot 4)",
                     "voice": "純圖文（含新聞原圖與出處）",
                     "drive_url": _drive_url(fmap.get("01_agentkystr", {}).get("line4_realtime_news")),
-                    "in_vault": [],
+                    "in_vault": news_car_vault,
                     "published": news_car_pub,
                     "queued": [],
                 },
@@ -422,17 +429,28 @@ def build_snapshot() -> dict:
         history.append(h)
     history.sort(key=lambda x: x.get("published_at", ""), reverse=True)
 
+    # Attach live waterline settings onto every pipeline
+    wl_map = waterlines_cfg.get("pipelines", {})
+    for ch in channels:
+        for p in ch["pipelines"]:
+            pc = wl_map.get(p["id"], {})
+            p["waterline"] = int(pc.get("waterline", p.get("capacity", 50)))
+            p["max_cap"] = int(pc.get("max_cap", 10 if p["stock_type"] == "fresh_cap10" else 100))
+            p["auto_replenish"] = bool(pc.get("auto_replenish", True))
+
     snapshot = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repo": REPO,
         "drive_root_url": _drive_url(fmap.get("root")),
+        "waterlines_config": waterlines_cfg,
+        "keeper_report": keeper_report,
         "astra_batch": {
             "stage": astra_state.get("stage", "idle"),
             "model": astra_state.get("model", "gpt-6.3-astra"),
             "phase1_cost_usd": float(astra_state.get("phase1_cost_usd", 0.0)),
             "phase2_cost_usd": float(astra_state.get("phase2_cost_usd", 0.0)),
             "total_llm_usd": round(float(astra_state.get("phase1_cost_usd", 0.0)) + float(astra_state.get("phase2_cost_usd", 0.0)), 2),
-            "budget_usd": 200.0,
+            "budget_usd": float(waterlines_cfg.get("monthly_budget_usd", 200.0)),
         },
         "legacy_published_count": len(pub_legacy.get("published", {})),
         "channels": channels,
