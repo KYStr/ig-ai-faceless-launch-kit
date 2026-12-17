@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:13:59Z",
+  "generated_at": "2026-12-17T17:57:01Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2364,11 +2364,31 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-17T17:56:40Z",
+      "databaseId": 50119875889,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-17T17:56:47Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50119875889",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T15:36:25Z",
+      "databaseId": 50090460401,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-17T15:37:20Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50090460401",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
       "createdAt": "2026-12-17T12:13:33Z",
       "databaseId": 50050186405,
       "event": "push",
-      "status": "in_progress",
-      "updatedAt": "2026-12-17T12:13:37Z",
+      "status": "completed",
+      "updatedAt": "2026-12-17T12:14:06Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50050186405",
       "workflowName": "Update Live Production Monitor Snapshot"
     },
@@ -2451,16 +2471,6 @@
       "updatedAt": "2026-12-17T01:36:52Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49951942951",
       "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-16T23:28:13Z",
-      "databaseId": 49931796173,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-16T23:29:08Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49931796173",
-      "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
     }
   ]
 }
