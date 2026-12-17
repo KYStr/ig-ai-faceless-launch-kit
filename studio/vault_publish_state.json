@@ -9,7 +9,8 @@
   "published_ai": [
     "AI_003_open-webui.mp4",
     "AI_004_vllm.mp4",
-    "AI_005_llama-cpp.mp4"
+    "AI_005_llama-cpp.mp4",
+    "AI_006_whisper.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -133,6 +134,12 @@
       "item": "CAR_004_context-engineering",
       "ig_media_id": "18002099247047265",
       "published_at_est": "2026-12-17T16:23:05.509686-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_006_whisper.mp4",
+      "ig_media_id": "18131741974879655",
+      "published_at_est": "2026-12-17T18:52:32.528663-05:00"
     }
   ]
 }
