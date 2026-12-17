@@ -694,32 +694,35 @@ def _prep_reel_assets(item: dict, sb: dict, img_model: str) -> str:
         else:
             generate_l2_openai_image(sb["image_prompt_2"], tmp / "l2_scene_2.jpg", model=img_model, orientation="portrait", raw_prompt=True)
 
-        # 2. Voiceover (pipeline-locked voice DNA!)
-        full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
+        # 2. Voiceover (pipeline-locked voice DNA + natural storytelling pauses!)
+        from voice_engine import enhance_storytelling_pacing
         vo_mp3 = tmp / "voiceover.mp3"
         if pl == "rel_advice":
+            full_script = enhance_storytelling_pacing(sb["beats"], preserve_speakers=True)
             synthesize_voiceover(
                 full_script, vo_mp3,
                 voice_id=[RELATIONSHIP_FISH_VOICE_ID, RELATIONSHIP_MALE_FISH_VOICE_ID],
                 fish_model="s3-pro", speed=1.00, profile="relationship_duet",
             )
         elif pl == "rel_story":
-            # Account #4 Line 3 uses the EXACT same Naomi + Male voice pair!
-            # If the script contains <|speaker:1|>, render native 2-speaker duet; otherwise pure Naomi so Fish never blends refs.
-            if "<|speaker:1|>" in full_script:
+            # Account #4 Line 3 uses Naomi + Male voice pair with rich pauses & rising-falling cadence!
+            raw_joined = " ".join(b["spoken"].strip() for b in sb["beats"])
+            if "<|speaker:1|>" in raw_joined:
+                full_script = enhance_storytelling_pacing(sb["beats"], preserve_speakers=True)
                 synthesize_voiceover(
                     full_script, vo_mp3,
                     voice_id=[RELATIONSHIP_FISH_VOICE_ID, RELATIONSHIP_MALE_FISH_VOICE_ID],
                     fish_model="s3-pro", speed=1.00, profile="relationship_duet",
                 )
             else:
-                clean_story = re.sub(r"<\|speaker:\d+\|>\s*", "", full_script).strip()
+                full_script = enhance_storytelling_pacing(sb["beats"], preserve_speakers=False)
                 synthesize_voiceover(
-                    clean_story, vo_mp3,
+                    full_script, vo_mp3,
                     voice_id=RELATIONSHIP_FISH_VOICE_ID,
                     fish_model="s3-pro", speed=1.00, profile="relationship",
                 )
         else:  # hlt_biomech -> Fish Audio s3-pro voice a66157c89b19428d98fe4db9bba3431a (single ref, 1.00x)
+            full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
             synthesize_voiceover(
                 full_script, vo_mp3,
                 voice_id="a66157c89b19428d98fe4db9bba3431a",
@@ -1022,7 +1025,12 @@ def cmd_advance(workers: int = 4, max_minutes: int = 260) -> None:
             zp = dl_dir / f"{rid}_assets.zip"
             if not zp.exists():
                 gh_download_asset(STOCKPILE_RELEASE, f"{rid}_assets.zip", dl_dir)
-            bundle = stage_results.get(rid)
+            override_fp = BASE_DIR / "studio" / f"{rid.lower()}_fixed_stage.json"
+            if override_fp.exists():
+                bundle = json.loads(override_fp.read_text(encoding="utf-8"))
+                print(f"  [OVERRIDE] Using verified local stage fix for {rid}", flush=True)
+            else:
+                bundle = stage_results.get(rid)
             if not bundle:
                 print(f"  [REGEN] Missing batch stage for {rid}, generating synchronously...", flush=True)
                 with zipfile.ZipFile(zp, "r") as zf:

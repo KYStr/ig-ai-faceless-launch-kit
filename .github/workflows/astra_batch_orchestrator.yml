@@ -9,6 +9,10 @@ on:
         description: "Parallel media prep workers"
         required: false
         default: "4"
+      upgrade_rel_sty_pacing:
+        description: "Upgrade REL_STY_001..030 audio with natural storytelling pauses before rendering (true/false)"
+        required: false
+        default: "false"
 
 concurrency:
   group: astra-batch-orchestrator
@@ -47,6 +51,16 @@ jobs:
           pip install -q playwright requests pillow
           playwright install chromium
           playwright install-deps chromium
+
+      - name: Upgrade REL_STY_001..030 Storytelling Pauses & Cadence (optional pre-render polish)
+        if: github.event.inputs.upgrade_rel_sty_pacing == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 -u studio/upgrade_rel_story_pacing.py
 
       - name: Advance Astra Batch Factory
         if: steps.check.outputs.stage != 'idle' && steps.check.outputs.stage != 'completed'

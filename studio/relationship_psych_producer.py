@@ -504,9 +504,9 @@ BRAND HANDLE: {brand}
 {format_instructions}
 
 ESSENTIAL TECHNICAL & CRAFT CONSTRAINTS ONLY (everything else is yours to invent freely):
-- PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"` (TTS reads `"reed"`). Always give clear context like `"Left on read, two hours ago"`.
+- PACING, PAUSES & INFLECTION (CRITICAL): Never rush sentence after sentence! Give the story real room to breathe — vary emotional vocal tags across EVERY beat (e.g. `[Warm, calm, intimate, unhurried]` -> `[reflective, slower pace]` -> `[Quiet, low, softly voiced, a little breathy, not whispering]` -> `[soft, tender, slight pause]` -> `[brief pause, quiet, deeply grounded with a gentle falling ending]`), insert `[short pause]` or ellipses `...` before emotional turns, and NEVER repeat the exact same `[bracket]` tag on consecutive beats!
+- PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"` or `"a little tear"` (use `"Left on read, two hours ago"` / `"a little rip"`).
 - Keep English deeply natural, literary yet conversational, zero clichés, zero exclamation marks.
-- Use Fish Audio S3 Pro `[bracket]` vocal direction shifts organically across beats so Naomi's voice breathes, softens, steadies, and lands like a master storyteller.
 - `image_prompt_1` and `image_prompt_2` must describe rich, atmospheric, painterly/cinematic vertical scenes with clean negative space and ZERO text, ZERO letters, ZERO watermarks.
 
 RETURN STRICT JSON ONLY:
@@ -549,8 +549,9 @@ RETURN STRICT JSON ONLY:
         generate_l2_openai_image(sb["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation="portrait", raw_prompt=True)
         cost_ledger["images"] += 1
 
-    # 3. Synthesize Warm Storytelling Voiceover (Naomi + Male duet on s3-pro)
-    full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
+    # 3. Synthesize Warm Storytelling Voiceover with natural pauses & rising-falling cadence
+    from voice_engine import enhance_storytelling_pacing
+    full_script = enhance_storytelling_pacing(sb["beats"], preserve_speakers=use_multi_speaker)
     vo_mp3 = work_dir / "voiceover_rel.mp3"
     vo_target = [effective_voice_id, male_voice_id] if use_multi_speaker else effective_voice_id
     vo_profile = "relationship_duet" if use_multi_speaker else "relationship"

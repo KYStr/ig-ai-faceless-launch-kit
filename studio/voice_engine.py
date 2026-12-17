@@ -14,6 +14,7 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
+FINANCE_MEMO_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm authoritative male (~95Hz) — Account #2 @capitalmemo
 HEALTH_BIOMECH_FISH_VOICE_ID = "a66157c89b19428d98fe4db9bba3431a"  # Fish Voice: justyap (clear young US creator/coach) — Account #3 @biomechlab
 RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz) — Account #4 @securepatterns
 RELATIONSHIP_MALE_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm cinematic male (~95Hz) — Account #4 @securepatterns
@@ -28,6 +29,13 @@ VOICE_PROFILES = {
         "openai_voice": "onyx",
         "openai_instructions": "Crisp, energetic tech creator tone for an Instagram Reel.",
     },
+    "finance_memo": {
+        "voice_id": FINANCE_MEMO_FISH_VOICE_ID,
+        "speed": 1.00,
+        "fish_model": "s3-pro",
+        "openai_voice": "onyx",
+        "openai_instructions": "Calm, authoritative, composed private-bank wealth advisor delivering clear actionable financial memos with measured pauses.",
+    },
     "health_biomech": {
         "voice_id": HEALTH_BIOMECH_FISH_VOICE_ID,
         "speed": 1.00,
@@ -40,14 +48,14 @@ VOICE_PROFILES = {
         "speed": 1.00,
         "fish_model": "s3-pro",
         "openai_voice": "sage",
-        "openai_instructions": "Warm, softly voiced, deeply grounded female relationship mentor telling an intimate late-night story.",
+        "openai_instructions": "Warm, softly voiced, deeply grounded female relationship mentor telling an intimate late-night story with unhurried pauses.",
     },
     "relationship_story": {
         "voice_id": [RELATIONSHIP_FISH_VOICE_ID, RELATIONSHIP_MALE_FISH_VOICE_ID],
         "speed": 1.00,
         "fish_model": "s3-pro",
         "openai_voice": "sage",
-        "openai_instructions": "Warm, softly voiced, deeply grounded late-night relationship storytelling.",
+        "openai_instructions": "Warm, softly voiced, deeply grounded late-night relationship storytelling with natural pauses and rising-falling cadence.",
     },
     "relationship_male": {
         "voice_id": RELATIONSHIP_MALE_FISH_VOICE_ID,
@@ -61,9 +69,69 @@ VOICE_PROFILES = {
         "speed": 1.00,
         "fish_model": "s3-pro",
         "openai_voice": "sage",
-        "openai_instructions": "Warm, calm, emotionally nuanced late-night relationship storytelling.",
+        "openai_instructions": "Warm, calm, emotionally nuanced late-night relationship storytelling with unhurried pauses.",
     },
 }
+
+
+# 6-beat cinematic emotional arc for Fish Audio S3 Pro storytelling (prevents flat monotone & adds real pauses!)
+STORY_ARC_TONES = [
+    "[Warm, calm, intimate, unhurried]",
+    "[reflective, slower pace, gentle warmth]",
+    "[Quiet, low, softly voiced, a little breathy, not whispering]",
+    "[soft, tender, slight pause]",
+    "[reflective, unhurried, gentle emotional weight]",
+    "[brief pause, quiet, low, deeply grounded with a gentle falling ending]",
+]
+
+
+def enhance_storytelling_pacing(beats: list[dict], preserve_speakers: bool = False) -> str:
+    """
+    Format relationship storytelling beats for Fish Audio S3 Pro with:
+      1. Natural paragraph breaks (`\\n\\n`) + `[short pause]` breathing between sentences/beats (never rushed!).
+      2. Varied rising-falling emotional inflection across beats (never repeating flat tags back-to-back).
+      3. Homograph protection (e.g. `a little tear` -> `a little rip` so TTS never says teardrop).
+    """
+    import re as _re
+
+    formatted: list[str] = []
+    seen_tones: list[str] = []
+    n = max(1, len(beats))
+    for i, b in enumerate(beats):
+        sp = str(b.get("spoken", "")).strip()
+        if not sp:
+            continue
+        if not preserve_speakers:
+            sp = _re.sub(r"<\|speaker:\d+\|>\s*", "", sp).strip()
+
+        # Homograph fix: noun 'a [small/little/tiny] tear' (rip in paper/fabric) -> 'rip'
+        sp = _re.sub(r"\b(a\s+(?:small|little|tiny)\s+)tear\b", r"\1rip", sp, flags=_re.IGNORECASE)
+
+        # Ensure emotional inflection varies across beats (replace repeated identical tone tags with arc progression)
+        m_tag = _re.match(r"^(?:<\|speaker:\d+\|>\s*)?(\[[^\]]+\])", sp)
+        arc_tone = STORY_ARC_TONES[min(i, len(STORY_ARC_TONES) - 1)] if i < n - 1 else STORY_ARC_TONES[-1]
+        if m_tag:
+            cur_tone = m_tag.group(1).strip().lower()
+            if seen_tones and cur_tone == seen_tones[-1]:
+                sp = sp[: m_tag.start(1)] + arc_tone + sp[m_tag.end(1) :]
+                seen_tones.append(arc_tone.lower())
+            else:
+                seen_tones.append(cur_tone)
+        else:
+            if preserve_speakers and sp.startswith("<|speaker:"):
+                sp = _re.sub(r"^(<\|speaker:\d+\|>\s*)", rf"\1{arc_tone} ", sp, count=1)
+            else:
+                sp = f"{arc_tone} {sp}"
+            seen_tones.append(arc_tone.lower())
+
+        # Insert one natural breathing [short pause] between sentences inside longer beats (if no pause tag yet)
+        if "[short pause]" not in sp.lower() and "[pause]" not in sp.lower() and "[brief pause" not in sp.lower():
+            # Add gentle pause after the first sentence boundary if there are >= 2 sentences
+            sp = _re.sub(r"([.?!][\"”]?)\s+(?=[A-Z\"“])", r"\1 [short pause] ", sp, count=1)
+
+        formatted.append(sp)
+
+    return "\n\n".join(formatted)
 
 
 def _apply_tempo(mp3_path: Path, speed: float) -> None:
