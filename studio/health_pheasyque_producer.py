@@ -313,15 +313,15 @@ def produce_health_reel(
     slug: str,
     brand: str = "@biomechlab",
     llm_model: str = "gpt-6.3-astra",
-    speed: float = 1.06,
+    speed: float = 1.00,
     sfx_style: str = "soft_paper",
-    sfx_volume: float = 0.18,
+    sfx_volume: float = 0.16,
     bgm_volume: float = 0.10,
     prep_only: bool = False,
 ) -> dict:
     """
     Account #3 Line 2 — Biomechanics & Sports-Science Voiceover Reel (`@pheasyque`-inspired):
-    - Voice: Exact same crisp `onyx` voice as AI Tech (`@agentkystr`), at calmer authoritative `1.06x` speed (`health_biomech`).
+    - Voice: Fish Audio `s3-pro` voice `a66157c89b19428d98fe4db9bba3431a` (clear young US creator/coach @ `1.00x`, profile `health_biomech`).
     - Creative Engine: `gpt-6.3-astra` with ONLY hard Reels technical guardrails (full visual freedom on animated biomechanics diagrams,
       joint-angle protractors, muscle-fiber force vectors, EMG activation comparisons, and clean lab typography!).
     - Assets: Bespoke ZERO-TEXT anatomical illustration (`anatomy_art.jpg`) + clean dark studio mood backdrop (`l2_scene_1.jpg`).
@@ -337,7 +337,7 @@ def produce_health_reel(
     cost_ledger: dict = {"llm_calls": [], "images": 0, "tts_usd": 0.0, "whisper_usd": 0.0}
 
     print(f"\n========== [ACCOUNT #3 HEALTH BIOMECH REEL ({llm_model})] {topic} ==========", flush=True)
-    print(f"  Voice: health_biomech (onyx, same as tech @ {speed}x) | SFX={sfx_style} ({sfx_volume})", flush=True)
+    print(f"  Voice: health_biomech (Fish s3-pro a66157c8 @ {speed}x) | SFX={sfx_style} ({sfx_volume})", flush=True)
 
     # 1. Sports-Science Script & Visual Concept (35-48s, ~85-110 spoken words, 5 crisp beats)
     sb_prompt = f"""You are the Lead Biomechanics Writer & Visual Director for {brand}, a high-authority English fitness & anatomy science Instagram Reel channel (inspired by @pheasyque's crystal-clear anatomical myth-busting).
@@ -395,12 +395,12 @@ RETURN STRICT JSON ONLY:
         generate_l2_openai_image(sb["anatomy_art_prompt"], work_dir / "anatomy_art.jpg", model=img_model, orientation="landscape", raw_prompt=True)
         cost_ledger["images"] += 1
 
-    # 3. Synthesize Calm Authoritative Voiceover (Same `onyx` voice as AI Tech, calmer `1.06x` speed!)
+    # 3. Synthesize Fitness Voiceover (Fish Audio s3-pro a66157c8 @ 1.00x)
     full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
     vo_mp3 = work_dir / "voiceover_health.mp3"
     vo_info = synthesize_voiceover(full_script, vo_mp3, speed=speed, profile="health_biomech")
     print(f"  [Voice] Synthesized -> {vo_info}", flush=True)
-    cost_ledger["tts_usd"] = round((len(full_script) / 1000.0) * 0.015, 5)
+    cost_ledger["tts_usd"] = round((vo_info.get("utf8_bytes", len(full_script)) / 1e6) * 15.0, 5) if vo_info.get("provider") == "fish_audio" else round((len(full_script) / 1000.0) * 0.015, 5)
 
     whisper_json = work_dir / "whisper_health.json"
     extract_word_timestamps(vo_mp3, whisper_json, handle_fix=brand)

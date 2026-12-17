@@ -14,9 +14,10 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
-RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz) — Line 2 Advice/Duet
-RELATIONSHIP_MALE_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm cinematic male (~95Hz) — Line 2 Duet male
-RELATIONSHIP_STORY_FISH_VOICE_ID = "a66157c89b19428d98fe4db9bba3431a"  # Fish Voice: Young expressive US storyteller — Line 3 Pure Storytelling
+HEALTH_BIOMECH_FISH_VOICE_ID = "a66157c89b19428d98fe4db9bba3431a"  # Fish Voice: justyap (clear young US creator/coach) — Account #3 @biomechlab
+RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz) — Account #4 @securepatterns
+RELATIONSHIP_MALE_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm cinematic male (~95Hz) — Account #4 @securepatterns
+RELATIONSHIP_STORY_FISH_VOICE_ID = RELATIONSHIP_FISH_VOICE_ID  # Account #4 Line 3 stays Naomi (+ Male duet)
 
 VOICE_PROFILES = {
     "ai_tech": {
@@ -28,9 +29,9 @@ VOICE_PROFILES = {
         "openai_instructions": "Crisp, energetic tech creator tone for an Instagram Reel.",
     },
     "health_biomech": {
-        "voice_id": DEFAULT_FISH_VOICE_ID,
-        "speed": 1.06,
-        "provider": "openai",
+        "voice_id": HEALTH_BIOMECH_FISH_VOICE_ID,
+        "speed": 1.00,
+        "fish_model": "s3-pro",
         "openai_voice": "onyx",
         "openai_instructions": "Calm, crisp, authoritative sports-science and biomechanics coach explaining anatomy clearly for an Instagram Reel. Measured, confident pacing — articulate and never rushed.",
     },
@@ -42,11 +43,11 @@ VOICE_PROFILES = {
         "openai_instructions": "Warm, softly voiced, deeply grounded female relationship mentor telling an intimate late-night story.",
     },
     "relationship_story": {
-        "voice_id": RELATIONSHIP_STORY_FISH_VOICE_ID,
+        "voice_id": [RELATIONSHIP_FISH_VOICE_ID, RELATIONSHIP_MALE_FISH_VOICE_ID],
         "speed": 1.00,
         "fish_model": "s3-pro",
-        "openai_voice": "ash",
-        "openai_instructions": "Warm, intimate, unhurried young American storyteller recounting a deeply human late-night relationship story.",
+        "openai_voice": "sage",
+        "openai_instructions": "Warm, softly voiced, deeply grounded late-night relationship storytelling.",
     },
     "relationship_male": {
         "voice_id": RELATIONSHIP_MALE_FISH_VOICE_ID,

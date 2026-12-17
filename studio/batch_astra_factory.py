@@ -307,8 +307,8 @@ LINE 3 FORMAT — PURE CINEMATIC STORYTELLING (NOT AN ADVICE LISTICLE!):
 - Tell ONE specific, quiet, emotionally piercing real-life human micro-story from start to finish.
 - NO therapy buzzwords ("anxious-avoidant", "attachment style", "gaslighting"), NO bullet-point advice, NO lecturing!
 - Let emotional truth emerge from small, concrete sensory details (an apple left off a grocery list, a porch light, a quiet drive, a coat left on a chair).
-- SINGLE intimate narrator — do NOT include `<|speaker:...|>` tags anywhere!
-- Use subtle Fish Audio S3 Pro `[bracket]` tone cues cleanly: `[Warm, calm, intimate, softly voiced, unhurried]` at the opening, `[warm, steady, grounded]` in narrative beats, `[soft, tender, slight pause]` on quiet quoted lines, `[quiet, warm, gentle falling ending]` at the close. Avoid extreme whisper tags.
+- `<|speaker:0|>` = Naomi (intimate storyteller, dynamically blending `[Quiet, low, softly voiced, a little breathy, not whispering]` during tender memories and `[warm, steady, grounded, resonant]` during realization).
+- `<|speaker:1|>` = Optional brief raw spoken line from the male partner at the emotional pivot (1 short realistic line so the story feels startlingly alive!).
 - PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"`.
 - Zero clichés, zero exclamation marks. End with ONE unforgettable final line that earns a 2-second silence and a Save.
 - `image_prompt_1` & `image_prompt_2`: Painterly atmospheric A24-style vertical scenes with deep shadows, warm practical light, generous negative space, ZERO text, ZERO letters.
@@ -704,14 +704,27 @@ def _prep_reel_assets(item: dict, sb: dict, img_model: str) -> str:
                 fish_model="s3-pro", speed=1.00, profile="relationship_duet",
             )
         elif pl == "rel_story":
-            clean_story = re.sub(r"<\|speaker:\d+\|>\s*", "", full_script).strip()
+            # Account #4 Line 3 uses the EXACT same Naomi + Male voice pair!
+            # If the script contains <|speaker:1|>, render native 2-speaker duet; otherwise pure Naomi so Fish never blends refs.
+            if "<|speaker:1|>" in full_script:
+                synthesize_voiceover(
+                    full_script, vo_mp3,
+                    voice_id=[RELATIONSHIP_FISH_VOICE_ID, RELATIONSHIP_MALE_FISH_VOICE_ID],
+                    fish_model="s3-pro", speed=1.00, profile="relationship_duet",
+                )
+            else:
+                clean_story = re.sub(r"<\|speaker:\d+\|>\s*", "", full_script).strip()
+                synthesize_voiceover(
+                    clean_story, vo_mp3,
+                    voice_id=RELATIONSHIP_FISH_VOICE_ID,
+                    fish_model="s3-pro", speed=1.00, profile="relationship",
+                )
+        else:  # hlt_biomech -> Fish Audio s3-pro voice a66157c89b19428d98fe4db9bba3431a (single ref, 1.00x)
             synthesize_voiceover(
-                clean_story, vo_mp3,
-                voice_id=RELATIONSHIP_STORY_FISH_VOICE_ID,
-                fish_model="s3-pro", speed=1.00, profile="relationship_story",
+                full_script, vo_mp3,
+                voice_id="a66157c89b19428d98fe4db9bba3431a",
+                fish_model="s3-pro", speed=1.00, profile="health_biomech",
             )
-        else:  # hlt_biomech
-            synthesize_voiceover(full_script, vo_mp3, speed=1.06, profile="health_biomech")
 
         # 3. Whisper millisecond alignment
         wh_json = tmp / "whisper.json"

@@ -464,28 +464,25 @@ def produce_relationship_reel(
     work_dir.mkdir(parents=True, exist_ok=True)
     img_model = os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare")
     tone_guide = TONE_STYLE_GUIDES.get(tone_style, TONE_STYLE_GUIDES["mentor_blend"])
-    use_multi_speaker = reel_format == "duet"
-    effective_voice_id = (
-        RELATIONSHIP_STORY_VOICE_ID
-        if (reel_format == "story" and voice_id == RELATIONSHIP_VOICE_ID)
-        else voice_id
-    )
+    use_multi_speaker = reel_format in ("duet", "story")
+    effective_voice_id = voice_id
     cost_ledger: dict = {"llm_calls": [], "images": 0, "tts_usd": 0.0, "whisper_usd": 0.0}
 
     print(f"\n========== [ACCOUNT #4 RELATIONSHIP REEL ({reel_format.upper()} | {llm_model})] {topic} ==========", flush=True)
     print(
-        f"  Voice: Fish Audio {fish_model} | Primary={effective_voice_id}"
-        + (f" + Male={male_voice_id}" if use_multi_speaker else " (single storyteller)")
+        f"  Voice: Fish Audio {fish_model} | Female={effective_voice_id}"
+        + (f" + Male={male_voice_id}" if use_multi_speaker else "")
         + f" | Speed={speed}x | Tone={tone_style} | SFX={sfx_style} ({sfx_volume})",
         flush=True,
     )
 
     if reel_format == "story":
         format_instructions = """PURE CINEMATIC STORYTELLING FORMAT (LINE 3 — NOT AN ADVICE LISTICLE!):
-- Tell ONE unforgettable, specific, quiet real-life relationship micro-story from start to finish (~45–60 seconds, ~125–155 spoken words across 5–6 beats).
+- Tell ONE unforgettable, specific, quiet real-life relationship micro-story from start to finish (~55–70 seconds, ~140–170 spoken words across 5–6 beats).
 - Think A24 short film / Modern Love column / late-night fireside storytelling. NO therapy buzzwords ("anxious-avoidant", "attachment style"), NO bullet-point checklist, NO preachy advice!
 - Let the emotional truth emerge organically from small, concrete human details (a cold cup of coffee, a jacket left on a chair, a quiet car ride home, the exact night someone stopped asking to be heard).
-- Single intimate narrator (do NOT include `<|speaker:...|>` tags). Use subtle Fish Audio `[bracket]` emotional cues cleanly — e.g. `[Warm, calm, intimate, softly voiced, unhurried]` at the opening, `[warm, steady, grounded]` during narrative beats, `[soft, tender, slight pause]` for a quiet quoted line of dialogue, and `[quiet, warm, gentle falling ending]` on the final line. Avoid extreme whispering tags.
+- `<|speaker:0|>` = Naomi (primary intimate storyteller — dynamically shifting between `[Quiet, low, softly voiced, a little breathy, not whispering]` during tender sensory memories and `[warm, steady, grounded, resonant]` during moments of quiet realization).
+- `<|speaker:1|>` = Optional brief raw spoken line (1 short realistic line from the male partner at the emotional pivot, e.g. `"I think we're getting better at this."`, so the story feels startlingly alive!).
 - End with ONE hauntingly memorable, warm final line that makes viewers sit in silence for 2 seconds and hit Save."""
     elif reel_format == "duet":
         format_instructions = """MULTI-SPEAKER DIALOGUE & REPAIR FORMAT (LINE 2 — ADVICE + REPLAY):
@@ -499,7 +496,7 @@ def produce_relationship_reel(
 
     # 1. Storyboard & Script (Creative Freedom + Exact Technical Output Schema)
     sb_prompt = f"""You are an acclaimed Creative Director & Storyteller for {brand}, a high-trust English relationship & human connection Instagram Reel channel.
-Craft an extraordinary 45–65 second vertical Reel storyboard (5–6 beats, ~125–165 spoken words total excluding speaker/bracket tags).
+Craft an extraordinary 55–70 second vertical Reel storyboard (5–6 beats, ~140–170 spoken words total excluding speaker/bracket tags).
 
 TOPIC / SEED: {topic}
 BRAND HANDLE: {brand}
@@ -509,7 +506,7 @@ BRAND HANDLE: {brand}
 ESSENTIAL TECHNICAL & CRAFT CONSTRAINTS ONLY (everything else is yours to invent freely):
 - PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"` (TTS reads `"reed"`). Always give clear context like `"Left on read, two hours ago"`.
 - Keep English deeply natural, literary yet conversational, zero clichés, zero exclamation marks.
-- Use Fish Audio S3 Pro `[bracket]` vocal direction shifts organically across beats so the voice breathes, softens, steadies, and lands like a master storyteller.
+- Use Fish Audio S3 Pro `[bracket]` vocal direction shifts organically across beats so Naomi's voice breathes, softens, steadies, and lands like a master storyteller.
 - `image_prompt_1` and `image_prompt_2` must describe rich, atmospheric, painterly/cinematic vertical scenes with clean negative space and ZERO text, ZERO letters, ZERO watermarks.
 
 RETURN STRICT JSON ONLY:
@@ -552,13 +549,11 @@ RETURN STRICT JSON ONLY:
         generate_l2_openai_image(sb["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation="portrait", raw_prompt=True)
         cost_ledger["images"] += 1
 
-    # 3. Synthesize Warm Storytelling Voiceover
+    # 3. Synthesize Warm Storytelling Voiceover (Naomi + Male duet on s3-pro)
     full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
-    if not use_multi_speaker:
-        full_script = re.sub(r"<\|speaker:\d+\|>\s*", "", full_script).strip()
     vo_mp3 = work_dir / "voiceover_rel.mp3"
     vo_target = [effective_voice_id, male_voice_id] if use_multi_speaker else effective_voice_id
-    vo_profile = "relationship_duet" if use_multi_speaker else ("relationship_story" if reel_format == "story" else "relationship")
+    vo_profile = "relationship_duet" if use_multi_speaker else "relationship"
     vo_info = synthesize_voiceover(
         full_script, vo_mp3, voice_id=vo_target, fish_model=fish_model, speed=speed, profile=vo_profile
     )
