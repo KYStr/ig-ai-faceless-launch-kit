@@ -53,7 +53,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          FISH_VOICE_ID: "047bf4c8ba554cb5aa96839cd4c88e24"
+          FISH_VOICE_ID: "536d3a5e000945adb7038665781a4aca"
           OPENAI_IMAGE_MODEL: "gpt-image-2.6-flare"
         run: |
           MODE="${{ inputs.mode || 'ai-dispatch' }}"

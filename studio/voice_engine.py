@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 AgentKystr Studio — Voice & Millisecond Timestamp Engine
-1. Generates expressive voiceover via Fish Audio `drama-3` (default Voice ID: 047bf4c8ba554cb5aa96839cd4c88e24)
-   with automatic fallback to `s3-pro` or OpenAI `gpt-4o-mini-tts`.
+1. Generates expressive voiceover via Fish Audio `s3-pro` (default Voice ID: 536d3a5e000945adb7038665781a4aca — Ethan)
+   with automatic fallback to OpenAI `gpt-4o-mini-tts`.
 2. Extracts exact millisecond word timestamps via OpenAI `whisper-1` for 100% lip/word-synced captions.
 """
 
@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
+DEFAULT_FISH_VOICE_ID = "536d3a5e000945adb7038665781a4aca"  # Fish Official: Ethan (curious clear tech explainer) — Account #1 @agentkystr
 FINANCE_MEMO_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm authoritative male (~95Hz) — Account #2 @capitalmemo
 HEALTH_BIOMECH_FISH_VOICE_ID = "a66157c89b19428d98fe4db9bba3431a"  # Fish Voice: justyap (clear young US creator/coach) — Account #3 @biomechlab
 RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz) — Account #4 @securepatterns
@@ -23,9 +23,8 @@ RELATIONSHIP_STORY_FISH_VOICE_ID = RELATIONSHIP_FISH_VOICE_ID  # Account #4 Line
 VOICE_PROFILES = {
     "ai_tech": {
         "voice_id": DEFAULT_FISH_VOICE_ID,
-        "speed": 1.25,
+        "speed": 1.12,
         "fish_model": "s3-pro",
-        "provider": "openai",
         "openai_voice": "onyx",
         "openai_instructions": "Crisp, energetic tech creator tone for an Instagram Reel.",
     },
@@ -170,7 +169,7 @@ def synthesize_voiceover(
     tempo = float(
         speed
         if speed is not None
-        else (prof["speed"] if "speed" in prof else os.environ.get("VOICE_SPEED", "1.25"))
+        else (prof["speed"] if "speed" in prof else os.environ.get("VOICE_SPEED", "1.12"))
     )
 
     if fish_key and not force_openai:
