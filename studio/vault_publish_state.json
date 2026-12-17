@@ -18,9 +18,17 @@
   "published_news": [
     "news_20261215_gpt-6-3-astra-is-a-beast-at-_carousel",
     "news_20261216_we-call-upon-congress-to-pro_carousel",
-    "news_20261216_we-call-upon-congress-to-pro_reel"
+    "news_20261216_we-call-upon-congress-to-pro_reel",
+    "news_20261216_rtings-discovers-tv-firmware_carousel"
   ],
-  "pending_news_reel": null,
+  "pending_news_reel": {
+    "prefix": "news_20261216_rtings-discovers-tv-firmware",
+    "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+    "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+    "video_url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20261216_rtings-discovers-tv-firmware.mp4",
+    "caption": "Save this before you compare two TV reviews 👇\n\n• Match the exact model suffix and screen size; don’t assume every size in a series uses the same panel.\n• Compare brightness numbers only at the same test-window size and in the same picture mode.\n• Check SDR and HDR results separately, then prioritize the format you actually watch.\n• Note the firmware version and review date before relying on a result that may predate an update.\n\nSource: youtube.com\n\nWhich spec do you wish reviewers would stop treating as a headline number?\n\n#TVReviews #DisplayTesting #HomeTheater #ConsumerTech #TechNews",
+    "prepared_at_est": "2026-12-16T21:50:41.171863-05:00"
+  },
   "daily_done": {
     "2026-12-11": [
       "gq-reel",
@@ -105,6 +113,12 @@
       "item": "AI_005_llama-cpp.mp4",
       "ig_media_id": "18120848099599011",
       "published_at_est": "2026-12-16T20:36:46.253905-05:00"
+    },
+    {
+      "slot": "news-carousel",
+      "item": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+      "ig_media_id": "17957625438349127",
+      "published_at_est": "2026-12-16T21:50:41.171909-05:00"
     }
   ]
 }
