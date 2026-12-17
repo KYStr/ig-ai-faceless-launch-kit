@@ -7,7 +7,8 @@
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
-    "AI_004_vllm.mp4"
+    "AI_004_vllm.mp4",
+    "AI_005_llama-cpp.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -98,6 +99,12 @@
       "item": "CAR_003_prompt-patterns",
       "ig_media_id": "18291574459292339",
       "published_at_est": "2026-12-16T18:29:02.345467-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_005_llama-cpp.mp4",
+      "ig_media_id": "18120848099599011",
+      "published_at_est": "2026-12-16T20:36:46.253905-05:00"
     }
   ]
 }
