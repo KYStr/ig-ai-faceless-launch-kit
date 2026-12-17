@@ -155,7 +155,7 @@ def build_snapshot() -> dict:
     if pending_news_reel:
         news_reel_vault.append({"id": str(pending_news_reel.get("prefix", "pending_news")), "title": str(pending_news_reel.get("title", "Pending News Reel")), "status": "mp4_ready", "url": ""})
     for x in pub_ai.get("news_buffer_reels", []):
-        news_reel_vault.append({"id": x.get("prefix", "news_reel_buf"), "title": x.get("title", "Fresh News Reel"), "status": "mp4_ready", "url": f"https://github.com/{REPO}/releases/download/daily-news-assets/{x.get('mp4_asset','')}"})
+        news_reel_vault.append({"id": x.get("prefix", "news_reel_buf"), "title": x.get("title", "Fresh News Reel"), "status": "mp4_ready", "url": f"https://github.com/{REPO}/releases/download/daily-news-media/{x.get('mp4_asset','')}"})
 
     # PPT helper for Channels #2/#3/#4
     ppts_done_set = set(astra_state.get("ppts_done_ids", []))

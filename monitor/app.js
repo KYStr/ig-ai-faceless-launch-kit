@@ -373,7 +373,7 @@
           nr.push({ id: pubAi.pending_news_reel.prefix || 'pending_news', title: pubAi.pending_news_reel.title || 'Pending News Reel', status: 'mp4_ready', url: '' });
         }
         for (const x of pubAi.news_buffer_reels || []) {
-          nr.push({ id: x.prefix || 'news_reel_buf', title: x.title || 'Fresh News Reel', status: 'mp4_ready', url: `https://github.com/${REPO}/releases/download/daily-news-assets/${x.mp4_asset || ''}` });
+          nr.push({ id: x.prefix || 'news_reel_buf', title: x.title || 'Fresh News Reel', status: 'mp4_ready', url: `https://github.com/${REPO}/releases/download/daily-news-media/${x.mp4_asset || ''}` });
         }
         plNewsReel.in_vault = nr;
         plNewsReel.published = pubNews.filter((n) => n.endsWith('_reel')).map((n) => ({
