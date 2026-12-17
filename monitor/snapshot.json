@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:13:27Z",
+  "generated_at": "2026-12-17T12:13:59Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2363,6 +2363,16 @@
   ],
   "recent_runs": [
     {
+      "conclusion": "",
+      "createdAt": "2026-12-17T12:13:33Z",
+      "databaseId": 50050186405,
+      "event": "push",
+      "status": "in_progress",
+      "updatedAt": "2026-12-17T12:13:37Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50050186405",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
       "conclusion": "success",
       "createdAt": "2026-12-17T11:22:59Z",
       "databaseId": 50041378067,
@@ -2451,16 +2461,6 @@
       "updatedAt": "2026-12-16T23:29:08Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49931796173",
       "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-16T22:11:24Z",
-      "databaseId": 49917732285,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-16T22:12:33Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49917732285",
-      "workflowName": "IG Slot 1: GlossQuote Tool Reel (09:11 EST)"
     }
   ]
 }
