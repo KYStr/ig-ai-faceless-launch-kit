@@ -1,5 +1,5 @@
 {
-  "stage": "packaging_render_queue",
+  "stage": "render_farm_dispatched",
   "model": "gpt-6.3-astra",
   "phase1_batch_id": "batch_6b2343dd3a288190ac6a999946347a4b",
   "phase1_status": "completed",
@@ -271,10 +271,11 @@
     "HLT_BIO_037",
     "HLT_BIO_038",
     "HLT_BIO_039",
-    "HLT_BIO_040"
+    "HLT_BIO_040",
+    "HLT_BIO_017"
   ],
-  "render_farm_dispatched": false,
-  "updated_at": "2026-12-17T09:24:45Z",
+  "render_farm_dispatched": true,
+  "updated_at": "2026-12-17T10:44:04Z",
   "phase1_input_file_id": "file-8afoE9mtBLh9YBYJT6bPsr",
   "phase2_input_file_id": "file-XnEqeMGfrNbyDQY5sKCMwB"
 }
