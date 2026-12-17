@@ -14,7 +14,8 @@
   "published_carousels": [
     "CAR_001",
     "CAR_002",
-    "CAR_003"
+    "CAR_003",
+    "CAR_004"
   ],
   "published_news": [
     "news_20261215_gpt-6-3-astra-is-a-beast-at-_carousel",
@@ -126,6 +127,12 @@
       "item": "GQ_007_chunks.mp4",
       "ig_media_id": "18134433190929790",
       "published_at_est": "2026-12-17T14:00:15.113513-05:00"
+    },
+    {
+      "slot": "ppt-carousel",
+      "item": "CAR_004_context-engineering",
+      "ig_media_id": "18002099247047265",
+      "published_at_est": "2026-12-17T16:23:05.509686-05:00"
     }
   ]
 }
