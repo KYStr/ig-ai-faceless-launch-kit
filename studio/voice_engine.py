@@ -14,8 +14,9 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_FISH_VOICE_ID = "047bf4c8ba554cb5aa96839cd4c88e24"
-RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz)
-RELATIONSHIP_MALE_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm cinematic male (~95Hz)
+RELATIONSHIP_FISH_VOICE_ID = "cbc3add1f54546e6a4a1964bacb8b122"  # Fish Official: Naomi (warm US female, ~205-210Hz) — Line 2 Advice/Duet
+RELATIONSHIP_MALE_FISH_VOICE_ID = "b1b4f30bc0f04d1ea366f0c209a0ed5f"  # Fish Official: Deep warm cinematic male (~95Hz) — Line 2 Duet male
+RELATIONSHIP_STORY_FISH_VOICE_ID = "a66157c89b19428d98fe4db9bba3431a"  # Fish Voice: Young expressive US storyteller — Line 3 Pure Storytelling
 
 VOICE_PROFILES = {
     "ai_tech": {
@@ -39,6 +40,13 @@ VOICE_PROFILES = {
         "fish_model": "s3-pro",
         "openai_voice": "sage",
         "openai_instructions": "Warm, softly voiced, deeply grounded female relationship mentor telling an intimate late-night story.",
+    },
+    "relationship_story": {
+        "voice_id": RELATIONSHIP_STORY_FISH_VOICE_ID,
+        "speed": 1.00,
+        "fish_model": "s3-pro",
+        "openai_voice": "ash",
+        "openai_instructions": "Warm, intimate, unhurried young American storyteller recounting a deeply human late-night relationship story.",
     },
     "relationship_male": {
         "voice_id": RELATIONSHIP_MALE_FISH_VOICE_ID,

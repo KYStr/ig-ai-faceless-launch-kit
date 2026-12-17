@@ -5,3 +5,4 @@ __pycache__/
 visuals/reels/preview_*.png
 benchmark_reels/
 studio/work/
+studio/batch_astra_work/

@@ -1,0 +1,17 @@
+{
+  "stage": "phase1_submitted",
+  "model": "gpt-6.3-astra",
+  "phase1_batch_id": "batch_6b2343dd3a288190ac6a999946347a4b",
+  "phase1_status": "validating",
+  "phase1_cost_usd": 0.0,
+  "ppts_done_ids": [],
+  "ppt_zips_uploaded": false,
+  "phase2_assets_done_ids": [],
+  "phase2_batch_id": null,
+  "phase2_status": null,
+  "phase2_cost_usd": 0.0,
+  "queued_render_ids": [],
+  "render_farm_dispatched": false,
+  "updated_at": "2026-12-17T02:07:25Z",
+  "phase1_input_file_id": "file-8afoE9mtBLh9YBYJT6bPsr"
+}

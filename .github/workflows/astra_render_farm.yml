@@ -1,0 +1,136 @@
+name: Astra 10-Worker Cloud Render Farm (100 Broadcast Reels)
+
+on:
+  workflow_dispatch:
+    inputs:
+      total_shards:
+        description: "Parallel cloud workers (max 10)"
+        required: false
+        default: "10"
+
+permissions:
+  contents: write
+
+jobs:
+  init-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure astra-rendered-mp4s release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view astra-rendered-mp4s --repo ${{ github.repository }} || \
+          gh release create astra-rendered-mp4s --repo ${{ github.repository }} \
+            --title "Astra 100-Reel Broadcast MP4s" \
+            --notes "30fps / 12Mbps / bt709 / -14 LUFS broadcast Reels rendered across 10 cloud workers for @securepatterns & @biomechlab."
+
+  render-shard:
+    needs: init-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Playwright Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright pillow
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Render assigned shard of Astra .zip bundles -> Broadcast MP4s
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHARD_ID: ${{ matrix.shard }}
+          TOTAL_SHARDS: 10
+          REPO: ${{ github.repository }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, shutil, subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+
+          base = Path(".").resolve()
+          sys.path.insert(0, str(base / "studio"))
+          import compositor
+
+          shard_id = int(os.environ["SHARD_ID"])
+          total_shards = int(os.environ["TOTAL_SHARDS"])
+          repo = os.environ["REPO"]
+
+          def list_assets(tag: str) -> list[str]:
+              out = subprocess.check_output(
+                  ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+                  text=True,
+              )
+              return [a["name"] for a in json.loads(out).get("assets", [])]
+
+          all_zips = sorted(n for n in list_assets("astra-render-queue") if n.endswith(".zip"))
+          done_names = set(list_assets("astra-rendered-mp4s"))
+          my_zips = [z for idx, z in enumerate(all_zips) if idx % total_shards == shard_id]
+          print(f"[Astra Shard {shard_id}/{total_shards}] Queue={len(all_zips)} | Assigned={len(my_zips)} | Already rendered={len(done_names)}", flush=True)
+
+          rendered, failed = 0, 0
+          for zname in my_zips:
+              stem = zname[:-4]
+              mp4_name = f"{stem}.mp4"
+              if mp4_name in done_names:
+                  print(f"  [SKIP] {mp4_name} already rendered.", flush=True)
+                  continue
+
+              tmp = Path(tempfile.mkdtemp(prefix=f"astra_s{shard_id}_"))
+              try:
+                  subprocess.run(
+                      ["gh", "release", "download", "astra-render-queue", "--repo", repo, "-p", zname, "-D", str(tmp)],
+                      check=True,
+                  )
+                  with zipfile.ZipFile(tmp / zname, "r") as zf:
+                      zf.extractall(tmp)
+                  meta = json.loads((tmp / "render_meta.json").read_text(encoding="utf-8"))
+                  out_mp4 = tmp / meta["mp4_filename"]
+                  bgm_rel = meta.get("bgm_relpath")
+                  bgm_path = (base / bgm_rel) if bgm_rel and (base / bgm_rel).exists() else None
+                  vo_path = tmp / "voiceover.mp3"
+                  print(f"  [RENDER] {meta['mp4_filename']} ({meta['duration']:.2f}s | bgm={bgm_rel} | sfx={meta.get('sfx_style')})...", flush=True)
+                  compositor.render_composite_video(
+                      tmp / "l4_stage_v40.html",
+                      out_mp4,
+                      vo_path,
+                      float(meta["duration"]),
+                      fps=int(meta.get("fps", 30)),
+                      width=int(meta.get("width", 1080)),
+                      height=int(meta.get("height", 1920)),
+                      beat_times=meta.get("transition_times", []),
+                      bgm_mp3=bgm_path,
+                      bgm_volume=float(meta.get("bgm_volume", 0.11)),
+                      sfx_style=str(meta.get("sfx_style", "soft_paper")),
+                      sfx_volume=float(meta.get("sfx_volume", 0.11)),
+                  )
+                  upload_files = [str(out_mp4)]
+                  cap_fp = tmp / meta["cap_filename"]
+                  if cap_fp.exists():
+                      upload_files.append(str(cap_fp))
+                  subprocess.run(
+                      ["gh", "release", "upload", "astra-rendered-mp4s", "--repo", repo, "--clobber"] + upload_files,
+                      check=True,
+                  )
+                  rendered += 1
+                  print(f"  [DONE] {meta['mp4_filename']} uploaded! (shard count={rendered})", flush=True)
+              except Exception as exc:
+                  failed += 1
+                  print(f"  [ERROR] {zname}: {exc}", flush=True)
+              finally:
+                  shutil.rmtree(tmp, ignore_errors=True)
+
+          print(f"\n=== ASTRA SHARD {shard_id} FINISHED: {rendered} rendered, {failed} failed ===", flush=True)
+          PY

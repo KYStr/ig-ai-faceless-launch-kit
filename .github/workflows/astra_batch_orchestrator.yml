@@ -1,0 +1,73 @@
+name: Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Parallel media prep workers"
+        required: false
+        default: "4"
+
+concurrency:
+  group: astra-batch-orchestrator
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  advance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Fast exit if batch pipeline is completed or idle
+        id: check
+        run: |
+          STAGE=$(python3 -c "import json, pathlib; p=pathlib.Path('studio/batch_astra_state.json'); print(json.loads(p.read_text()).get('stage','idle') if p.exists() else 'idle')")
+          echo "stage=$STAGE" >> $GITHUB_OUTPUT
+          echo "Current Astra Batch stage: $STAGE"
+
+      - name: Set up Python 3.12
+        if: steps.check.outputs.stage != 'idle' && steps.check.outputs.stage != 'completed'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & Playwright Chromium
+        if: steps.check.outputs.stage != 'idle' && steps.check.outputs.stage != 'completed'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright requests pillow
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Advance Astra Batch Factory
+        if: steps.check.outputs.stage != 'idle' && steps.check.outputs.stage != 'completed'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 -u studio/batch_astra_factory.py advance \
+            --workers "${{ github.event.inputs.workers || '4' }}" \
+            --max-minutes 260
+
+      - name: Commit updated batch_astra_state.json back to main
+        if: always() && steps.check.outputs.stage != 'idle' && steps.check.outputs.stage != 'completed'
+        run: |
+          git config user.name "AgentKystr Bot"
+          git config user.email "bot@agentkystr.local"
+          git add studio/batch_astra_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(astra-batch): advance state [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

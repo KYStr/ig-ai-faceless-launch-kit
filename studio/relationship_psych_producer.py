@@ -29,11 +29,13 @@ from media_fetcher import generate_l2_openai_image
 from voice_engine import (
     RELATIONSHIP_FISH_VOICE_ID,
     RELATIONSHIP_MALE_FISH_VOICE_ID,
+    RELATIONSHIP_STORY_FISH_VOICE_ID,
     synthesize_voiceover,
 )
 
-RELATIONSHIP_VOICE_ID = RELATIONSHIP_FISH_VOICE_ID  # Fish Official Naomi: cbc3add1f54546e6a4a1964bacb8b122
-RELATIONSHIP_MALE_VOICE_ID = RELATIONSHIP_MALE_FISH_VOICE_ID  # Fish Official Deep Warm Male: b1b4f30bc0f04d1ea366f0c209a0ed5f
+RELATIONSHIP_VOICE_ID = RELATIONSHIP_FISH_VOICE_ID  # Fish Official Naomi: cbc3add1f54546e6a4a1964bacb8b122 (Line 2 Duet/Advice)
+RELATIONSHIP_MALE_VOICE_ID = RELATIONSHIP_MALE_FISH_VOICE_ID  # Fish Official Deep Warm Male: b1b4f30bc0f04d1ea366f0c209a0ed5f (Line 2 Duet)
+RELATIONSHIP_STORY_VOICE_ID = RELATIONSHIP_STORY_FISH_VOICE_ID  # Fish Voice: a66157c89b19428d98fe4db9bba3431a (Line 3 Storytelling)
 RELATIONSHIP_VOICE_SPEED = 1.00  # Unhurried, warm storytelling cadence for relationship Reels
 WARM_BGM_DIR = BASE_DIR / "assets" / "bgm_warm"
 
@@ -462,24 +464,28 @@ def produce_relationship_reel(
     work_dir.mkdir(parents=True, exist_ok=True)
     img_model = os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.6-flare")
     tone_guide = TONE_STYLE_GUIDES.get(tone_style, TONE_STYLE_GUIDES["mentor_blend"])
-    use_multi_speaker = reel_format in ("duet", "story")
+    use_multi_speaker = reel_format == "duet"
+    effective_voice_id = (
+        RELATIONSHIP_STORY_VOICE_ID
+        if (reel_format == "story" and voice_id == RELATIONSHIP_VOICE_ID)
+        else voice_id
+    )
     cost_ledger: dict = {"llm_calls": [], "images": 0, "tts_usd": 0.0, "whisper_usd": 0.0}
 
     print(f"\n========== [ACCOUNT #4 RELATIONSHIP REEL ({reel_format.upper()} | {llm_model})] {topic} ==========", flush=True)
     print(
-        f"  Voice: Fish Audio {fish_model} | Female={voice_id}"
-        + (f" + Male={male_voice_id}" if use_multi_speaker else "")
+        f"  Voice: Fish Audio {fish_model} | Primary={effective_voice_id}"
+        + (f" + Male={male_voice_id}" if use_multi_speaker else " (single storyteller)")
         + f" | Speed={speed}x | Tone={tone_style} | SFX={sfx_style} ({sfx_volume})",
         flush=True,
     )
 
     if reel_format == "story":
         format_instructions = """PURE CINEMATIC STORYTELLING FORMAT (LINE 3 — NOT AN ADVICE LISTICLE!):
-- Tell ONE unforgettable, specific, quiet real-life relationship micro-story from start to finish (~60–75 seconds, ~140–170 spoken words across 5–6 beats).
+- Tell ONE unforgettable, specific, quiet real-life relationship micro-story from start to finish (~45–60 seconds, ~125–155 spoken words across 5–6 beats).
 - Think A24 short film / Modern Love column / late-night fireside storytelling. NO therapy buzzwords ("anxious-avoidant", "attachment style"), NO bullet-point checklist, NO preachy advice!
 - Let the emotional truth emerge organically from small, concrete human details (a cold cup of coffee, a jacket left on a chair, a quiet car ride home, the exact night someone stopped asking to be heard).
-- `<|speaker:0|>` = Naomi (primary intimate storyteller — dynamically shifting between `[Quiet, low, softly voiced, a little breathy, not whispering]` during tender sensory memories and `[warm, steady, grounded, resonant]` during moments of quiet realization).
-- `<|speaker:1|>` = Optional brief raw spoken line (1 short realistic line from the male partner at the emotional pivot, e.g. `"You're making a big deal out of nothing."` or `"I thought we were fine."`, so the story feels startlingly alive!).
+- Single intimate narrator (do NOT include `<|speaker:...|>` tags). Use subtle Fish Audio `[bracket]` emotional cues cleanly — e.g. `[Warm, calm, intimate, softly voiced, unhurried]` at the opening, `[warm, steady, grounded]` during narrative beats, `[soft, tender, slight pause]` for a quiet quoted line of dialogue, and `[quiet, warm, gentle falling ending]` on the final line. Avoid extreme whispering tags.
 - End with ONE hauntingly memorable, warm final line that makes viewers sit in silence for 2 seconds and hit Save."""
     elif reel_format == "duet":
         format_instructions = """MULTI-SPEAKER DIALOGUE & REPAIR FORMAT (LINE 2 — ADVICE + REPLAY):
@@ -493,7 +499,7 @@ def produce_relationship_reel(
 
     # 1. Storyboard & Script (Creative Freedom + Exact Technical Output Schema)
     sb_prompt = f"""You are an acclaimed Creative Director & Storyteller for {brand}, a high-trust English relationship & human connection Instagram Reel channel.
-Craft an extraordinary 60–75 second vertical Reel storyboard (5–6 beats, ~140–170 spoken words total excluding speaker/bracket tags).
+Craft an extraordinary 45–65 second vertical Reel storyboard (5–6 beats, ~125–165 spoken words total excluding speaker/bracket tags).
 
 TOPIC / SEED: {topic}
 BRAND HANDLE: {brand}
@@ -503,7 +509,7 @@ BRAND HANDLE: {brand}
 ESSENTIAL TECHNICAL & CRAFT CONSTRAINTS ONLY (everything else is yours to invent freely):
 - PRONUNCIATION SAFETY: Never write standalone ambiguous homographs like `"Read, two hours ago"` (TTS reads `"reed"`). Always give clear context like `"Left on read, two hours ago"`.
 - Keep English deeply natural, literary yet conversational, zero clichés, zero exclamation marks.
-- Use Fish Audio S3 Pro `[bracket]` vocal direction shifts organically across beats so Naomi's voice breathes, softens, steadies, and lands like a master storyteller (blending `{tone_style}`: grounded warmth + occasional quiet breathy intimacy).
+- Use Fish Audio S3 Pro `[bracket]` vocal direction shifts organically across beats so the voice breathes, softens, steadies, and lands like a master storyteller.
 - `image_prompt_1` and `image_prompt_2` must describe rich, atmospheric, painterly/cinematic vertical scenes with clean negative space and ZERO text, ZERO letters, ZERO watermarks.
 
 RETURN STRICT JSON ONLY:
@@ -546,11 +552,13 @@ RETURN STRICT JSON ONLY:
         generate_l2_openai_image(sb["image_prompt_2"], work_dir / "l2_scene_2.jpg", model=img_model, orientation="portrait", raw_prompt=True)
         cost_ledger["images"] += 1
 
-    # 3. Synthesize Warm Storytelling Voiceover (Naomi + Optional Male on s3-pro @ 1.00x)
+    # 3. Synthesize Warm Storytelling Voiceover
     full_script = " ".join(b["spoken"].strip() for b in sb["beats"])
+    if not use_multi_speaker:
+        full_script = re.sub(r"<\|speaker:\d+\|>\s*", "", full_script).strip()
     vo_mp3 = work_dir / "voiceover_rel.mp3"
-    vo_target = [voice_id, male_voice_id] if use_multi_speaker else voice_id
-    vo_profile = "relationship_duet" if use_multi_speaker else "relationship"
+    vo_target = [effective_voice_id, male_voice_id] if use_multi_speaker else effective_voice_id
+    vo_profile = "relationship_duet" if use_multi_speaker else ("relationship_story" if reel_format == "story" else "relationship")
     vo_info = synthesize_voiceover(
         full_script, vo_mp3, voice_id=vo_target, fish_model=fish_model, speed=speed, profile=vo_profile
     )
