@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Factory Monitor｜四大頻道產線與庫存即時監控台</title>
+  <meta name="description" content="四大英文 IG 頻道 × 12 條自動化產線即時監控台：即時追蹤總產量、待發庫存、已發布移轉紀錄、新聞時效上限 10 支槽位與雲端算圖狀態。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <h1 class="brand-title">Content Factory Monitor</h1>
+          <p class="brand-sub">四大頻道 × 12 條產線 · 庫存待發 ⟶ 已發布即時移轉監控台</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="sync-meta" id="sync-status">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="sync-text">連線同步中…</span>
+        </div>
+        <a class="btn" id="drive-root-btn" href="https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK" target="_blank" rel="noopener">
+          Google Drive 總目錄 ↗
+        </a>
+        <button class="btn btn-primary" id="refresh-btn" type="button">
+          即時更新
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- 4-Metric Executive Strip -->
+    <section class="kpi-strip" aria-label="核心庫存總覽">
+      <div class="kpi-cell">
+        <div class="kpi-label"><span>總產量 Produced</span><span class="mono" id="kpi-split-tag">—</span></div>
+        <div class="kpi-value" id="kpi-produced">—</div>
+        <div class="kpi-foot" id="kpi-produced-sub">載入各產線產量中…</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label"><span>待發庫存 In Vault</span><span>可立即排程</span></div>
+        <div class="kpi-value vault" id="kpi-vault">—</div>
+        <div class="kpi-foot" id="kpi-vault-sub">點選任一產線查看完整待發清單</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label"><span>已發布移轉 Published</span><span>移出庫存區</span></div>
+        <div class="kpi-value published" id="kpi-published">—</div>
+        <div class="kpi-foot" id="kpi-published-sub">發文後自動由左側移轉至右側</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label"><span>雲端產線與額度</span><span class="mono" id="kpi-batch-stage">—</span></div>
+        <div class="kpi-value" id="kpi-cost">—</div>
+        <div class="kpi-foot" id="kpi-cost-sub">方案一 5 折 LLM 累計實花 / $200 額度</div>
+      </div>
+    </section>
+
+    <!-- Filter & Visual Legend Toolbar -->
+    <section class="toolbar" aria-label="篩選與圖例">
+      <div class="filter-tabs" id="channel-filters">
+        <button class="tab-btn active" data-filter="all" type="button">全部頻道 (4)</button>
+        <button class="tab-btn" data-filter="01_agentkystr" type="button">#1 @agentkystr</button>
+        <button class="tab-btn" data-filter="02_capitalmemo" type="button">#2 @capitalmemo</button>
+        <button class="tab-btn" data-filter="03_biomechlab" type="button">#3 @biomechlab</button>
+        <button class="tab-btn" data-filter="04_securepatterns" type="button">#4 @securepatterns</button>
+        <button class="tab-btn" data-filter="fresh_cap10" type="button">僅看時效上限 10 支線</button>
+      </div>
+
+      <div class="legend-row">
+        <span class="legend-item"><span class="swatch vault"></span>常青庫存待發</span>
+        <span class="legend-item"><span class="swatch fresh"></span>時效緩衝（最多 10 支）</span>
+        <span class="legend-item"><span class="swatch published"></span>已發布移轉</span>
+        <span class="legend-item"><span class="swatch queued"></span>佇列 / 待補修</span>
+      </div>
+    </section>
+
+    <!-- Main 4-Channel Pipeline Conveyor Wall -->
+    <section class="channels-stack" id="channels-container" aria-label="頻道產線庫存明細"></section>
+
+    <!-- Bottom Live Telemetry: Published Transfer Ledger + Cloud Workers -->
+    <section class="bottom-grid" aria-label="即時發布與雲端工廠紀錄">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">最近發布移轉紀錄（Vault ⟶ Published）</h2>
+          <span class="mono" style="font-size:12px;color:var(--ink-muted)" id="history-count">0 筆</span>
+        </div>
+        <div class="panel-body" id="publish-ledger"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">雲端工廠即時動態（GitHub Actions）</h2>
+          <a class="item-link" href="https://github.com/KYStr/ig-ai-faceless-launch-kit/actions" target="_blank" rel="noopener">開啟 Actions ↗</a>
+        </div>
+        <div class="panel-body" id="actions-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Two-Column Transfer Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="inspector-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title" id="drawer-title">產線明細</h2>
+        <p class="drawer-sub" id="drawer-sub">—</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn" id="drawer-drive-link" href="#" target="_blank" rel="noopener">開啟 Drive 資料夾 ↗</a>
+        <button class="btn" id="drawer-close" type="button">關閉 ✕</button>
+      </div>
+    </div>
+    <div class="drawer-columns">
+      <div class="drawer-col">
+        <div class="col-head vault">
+          <span>庫存待發區（In Vault）</span>
+          <span class="mono" id="drawer-vault-count">0</span>
+        </div>
+        <div class="col-list" id="drawer-vault-list"></div>
+      </div>
+      <div class="drawer-col">
+        <div class="col-head published">
+          <span>已發布移轉區（Published）</span>
+          <span class="mono" id="drawer-pub-count">0</span>
+        </div>
+        <div class="col-list" id="drawer-pub-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "description": "Unified publish state ledger for Channels #2 (@capitalmemo), #3 (@biomechlab), and #4 (@securepatterns). Whenever a post is published, its ID is appended here and automatically moves from In-Vault -> Published on the live monitor.",
+  "channels": {
+    "02_capitalmemo": {
+      "fin_ppt": [],
+      "fin_reels": []
+    },
+    "03_biomechlab": {
+      "hlt_ppt": [],
+      "hlt_biomech": []
+    },
+    "04_securepatterns": {
+      "rel_ppt": [],
+      "rel_advice": [],
+      "rel_story": []
+    }
+  },
+  "history": []
+}

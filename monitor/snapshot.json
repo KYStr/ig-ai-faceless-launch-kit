@@ -1,0 +1,2338 @@
+{
+  "generated_at": "2026-12-17T11:22:54Z",
+  "repo": "KYStr/ig-ai-faceless-launch-kit",
+  "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
+  "astra_batch": {
+    "stage": "render_farm_dispatched",
+    "model": "gpt-6.3-astra",
+    "phase1_cost_usd": 6.1042,
+    "phase2_cost_usd": 22.4251,
+    "total_llm_usd": 28.53,
+    "budget_usd": 200.0
+  },
+  "legacy_published_count": 10,
+  "channels": [
+    {
+      "id": "01_agentkystr",
+      "index": 1,
+      "name": "AI 工具與即時新聞",
+      "handle": "@agentkystr",
+      "status": "auto_live",
+      "status_label": "每日 5 篇自動發布中",
+      "drive_url": "https://drive.google.com/drive/folders/1PPXh99NlwVTx4J9YDN1UfWnUPaK6I4KO",
+      "pipelines": [
+        {
+          "id": "ag_gq_reels",
+          "name": "產線 1 · GlossQuote 工具 Reels",
+          "format": "Reels 30fps",
+          "stock_type": "evergreen",
+          "capacity": 50,
+          "daily_rate": 1.0,
+          "schedule": "每日 09:11 EST (Slot 1)",
+          "voice": "Fish Ethan (536d3a5e) · 1.12x",
+          "drive_url": "https://drive.google.com/drive/folders/1s34g8rC8gTTx2Jv6ptrgSFycf67LEHcS",
+          "in_vault": [
+            {
+              "id": "GQ_007_chunks",
+              "title": "GQ 007 chunks",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_007_chunks.mp4"
+            },
+            {
+              "id": "GQ_008_colors",
+              "title": "GQ 008 colors",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_008_colors.mp4"
+            },
+            {
+              "id": "GQ_009_csv",
+              "title": "GQ 009 csv",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_009_csv.mp4"
+            },
+            {
+              "id": "GQ_010_cuts",
+              "title": "GQ 010 cuts",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_010_cuts.mp4"
+            },
+            {
+              "id": "GQ_011_date",
+              "title": "GQ 011 date",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_011_date.mp4"
+            },
+            {
+              "id": "GQ_012_decide",
+              "title": "GQ 012 decide",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_012_decide.mp4"
+            },
+            {
+              "id": "GQ_013_diff",
+              "title": "GQ 013 diff",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_013_diff.mp4"
+            },
+            {
+              "id": "GQ_014_duplicates",
+              "title": "GQ 014 duplicates",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_014_duplicates.mp4"
+            },
+            {
+              "id": "GQ_015_file-bundles",
+              "title": "GQ 015 file-bundles",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_015_file-bundles.mp4"
+            },
+            {
+              "id": "GQ_016_focus",
+              "title": "GQ 016 focus",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_016_focus.mp4"
+            },
+            {
+              "id": "GQ_017_grades",
+              "title": "GQ 017 grades",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_017_grades.mp4"
+            },
+            {
+              "id": "GQ_018_groups",
+              "title": "GQ 018 groups",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_018_groups.mp4"
+            },
+            {
+              "id": "GQ_019_hours",
+              "title": "GQ 019 hours",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_019_hours.mp4"
+            },
+            {
+              "id": "GQ_020_images",
+              "title": "GQ 020 images",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_020_images.mp4"
+            },
+            {
+              "id": "GQ_021_json",
+              "title": "GQ 021 json",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_021_json.mp4"
+            },
+            {
+              "id": "GQ_022_labels",
+              "title": "GQ 022 labels",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_022_labels.mp4"
+            },
+            {
+              "id": "GQ_023_lists",
+              "title": "GQ 023 lists",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_023_lists.mp4"
+            },
+            {
+              "id": "GQ_024_locale-check",
+              "title": "GQ 024 locale-check",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_024_locale-check.mp4"
+            },
+            {
+              "id": "GQ_025_media",
+              "title": "GQ 025 media",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_025_media.mp4"
+            },
+            {
+              "id": "GQ_026_meet",
+              "title": "GQ 026 meet",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_026_meet.mp4"
+            },
+            {
+              "id": "GQ_028_picklist",
+              "title": "GQ 028 picklist",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_028_picklist.mp4"
+            },
+            {
+              "id": "GQ_029_price",
+              "title": "GQ 029 price",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_029_price.mp4"
+            },
+            {
+              "id": "GQ_030_printsize",
+              "title": "GQ 030 printsize",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_030_printsize.mp4"
+            },
+            {
+              "id": "GQ_031_reading",
+              "title": "GQ 031 reading",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_031_reading.mp4"
+            },
+            {
+              "id": "GQ_032_recipe",
+              "title": "GQ 032 recipe",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_032_recipe.mp4"
+            },
+            {
+              "id": "GQ_033_restock",
+              "title": "GQ 033 restock",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_033_restock.mp4"
+            },
+            {
+              "id": "GQ_034_review",
+              "title": "GQ 034 review",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_034_review.mp4"
+            },
+            {
+              "id": "GQ_035_rota",
+              "title": "GQ 035 rota",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_035_rota.mp4"
+            },
+            {
+              "id": "GQ_036_shopping-list",
+              "title": "GQ 036 shopping-list",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_036_shopping-list.mp4"
+            },
+            {
+              "id": "GQ_037_split",
+              "title": "GQ 037 split",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_037_split.mp4"
+            },
+            {
+              "id": "GQ_038_subscriptions",
+              "title": "GQ 038 subscriptions",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_038_subscriptions.mp4"
+            },
+            {
+              "id": "GQ_039_subtitles",
+              "title": "GQ 039 subtitles",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_039_subtitles.mp4"
+            },
+            {
+              "id": "GQ_040_templates",
+              "title": "GQ 040 templates",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_040_templates.mp4"
+            },
+            {
+              "id": "GQ_041_text",
+              "title": "GQ 041 text",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_041_text.mp4"
+            },
+            {
+              "id": "GQ_042_tiles",
+              "title": "GQ 042 tiles",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_042_tiles.mp4"
+            },
+            {
+              "id": "GQ_043_units",
+              "title": "GQ 043 units",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_043_units.mp4"
+            },
+            {
+              "id": "GQ_044_urls",
+              "title": "GQ 044 urls",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_044_urls.mp4"
+            },
+            {
+              "id": "GQ_045_image-pdf-receipts",
+              "title": "GQ 045 image-pdf-receipts",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_045_image-pdf-receipts.mp4"
+            },
+            {
+              "id": "GQ_046_reconcile-invoices",
+              "title": "GQ 046 reconcile-invoices",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_046_reconcile-invoices.mp4"
+            },
+            {
+              "id": "GQ_047_redact-ids",
+              "title": "GQ 047 redact-ids",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_047_redact-ids.mp4"
+            },
+            {
+              "id": "GQ_048_bilingual-subs-study",
+              "title": "GQ 048 bilingual-subs-study",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_048_bilingual-subs-study.mp4"
+            },
+            {
+              "id": "GQ_049_glossquote-privacy-suite",
+              "title": "GQ 049 glossquote-privacy-suite",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_049_glossquote-privacy-suite.mp4"
+            },
+            {
+              "id": "GQ_050_glossquote-45-tools",
+              "title": "GQ 050 glossquote-45-tools",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_050_glossquote-45-tools.mp4"
+            }
+          ],
+          "published": [
+            {
+              "id": "GQ_003_bookmarks",
+              "title": "GQ 003 bookmarks",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_003_bookmarks.mp4"
+            },
+            {
+              "id": "GQ_004_boxfit",
+              "title": "GQ 004 boxfit",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_004_boxfit.mp4"
+            },
+            {
+              "id": "GQ_005_cart",
+              "title": "GQ 005 cart",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_005_cart.mp4"
+            },
+            {
+              "id": "GQ_006_checksum",
+              "title": "GQ 006 checksum",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/GQ_006_checksum.mp4"
+            }
+          ],
+          "queued": []
+        },
+        {
+          "id": "ag_ai_reels",
+          "name": "產線 2 · AI 實戰工具 Reels",
+          "format": "Reels 30fps",
+          "stock_type": "evergreen",
+          "capacity": 50,
+          "daily_rate": 1.0,
+          "schedule": "每日 15:37 EST (Slot 3)",
+          "voice": "Fish Ethan (536d3a5e) · 1.12x",
+          "drive_url": "https://drive.google.com/drive/folders/1HYe1OpupL3oRAdqFZFXYJexQWCJfEpWK",
+          "in_vault": [
+            {
+              "id": "AI_006_whisper",
+              "title": "AI 006 whisper",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_006_whisper.mp4"
+            },
+            {
+              "id": "AI_007_faster-whisper",
+              "title": "AI 007 faster-whisper",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_007_faster-whisper.mp4"
+            },
+            {
+              "id": "AI_008_crawl4ai",
+              "title": "AI 008 crawl4ai",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_008_crawl4ai.mp4"
+            },
+            {
+              "id": "AI_009_firecrawl",
+              "title": "AI 009 firecrawl",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_009_firecrawl.mp4"
+            },
+            {
+              "id": "AI_010_playwright",
+              "title": "AI 010 playwright",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_010_playwright.mp4"
+            },
+            {
+              "id": "AI_011_langgraph",
+              "title": "AI 011 langgraph",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_011_langgraph.mp4"
+            },
+            {
+              "id": "AI_012_crewai",
+              "title": "AI 012 crewai",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_012_crewai.mp4"
+            },
+            {
+              "id": "AI_013_autogen",
+              "title": "AI 013 autogen",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_013_autogen.mp4"
+            },
+            {
+              "id": "AI_014_pydantic-ai",
+              "title": "AI 014 pydantic-ai",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_014_pydantic-ai.mp4"
+            },
+            {
+              "id": "AI_015_smolagents",
+              "title": "AI 015 smolagents",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_015_smolagents.mp4"
+            },
+            {
+              "id": "AI_016_agno",
+              "title": "AI 016 agno",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_016_agno.mp4"
+            },
+            {
+              "id": "AI_017_cline",
+              "title": "AI 017 cline",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_017_cline.mp4"
+            },
+            {
+              "id": "AI_018_aider",
+              "title": "AI 018 aider",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_018_aider.mp4"
+            },
+            {
+              "id": "AI_019_continue-dev",
+              "title": "AI 019 continue-dev",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_019_continue-dev.mp4"
+            },
+            {
+              "id": "AI_020_roo-code",
+              "title": "AI 020 roo-code",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_020_roo-code.mp4"
+            },
+            {
+              "id": "AI_021_docling",
+              "title": "AI 021 docling",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_021_docling.mp4"
+            },
+            {
+              "id": "AI_022_unstructured",
+              "title": "AI 022 unstructured",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_022_unstructured.mp4"
+            },
+            {
+              "id": "AI_023_litellm",
+              "title": "AI 023 litellm",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_023_litellm.mp4"
+            },
+            {
+              "id": "AI_024_promptfoo",
+              "title": "AI 024 promptfoo",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_024_promptfoo.mp4"
+            },
+            {
+              "id": "AI_025_langfuse",
+              "title": "AI 025 langfuse",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_025_langfuse.mp4"
+            },
+            {
+              "id": "AI_026_deepeval",
+              "title": "AI 026 deepeval",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_026_deepeval.mp4"
+            },
+            {
+              "id": "AI_027_mem0",
+              "title": "AI 027 mem0",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_027_mem0.mp4"
+            },
+            {
+              "id": "AI_028_letta",
+              "title": "AI 028 letta",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_028_letta.mp4"
+            },
+            {
+              "id": "AI_029_fastmcp",
+              "title": "AI 029 fastmcp",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_029_fastmcp.mp4"
+            },
+            {
+              "id": "AI_030_mcp-servers",
+              "title": "AI 030 mcp-servers",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_030_mcp-servers.mp4"
+            },
+            {
+              "id": "AI_031_instructor",
+              "title": "AI 031 instructor",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_031_instructor.mp4"
+            },
+            {
+              "id": "AI_032_dspy",
+              "title": "AI 032 dspy",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_032_dspy.mp4"
+            },
+            {
+              "id": "AI_033_qdrant",
+              "title": "AI 033 qdrant",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_033_qdrant.mp4"
+            },
+            {
+              "id": "AI_034_chroma",
+              "title": "AI 034 chroma",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_034_chroma.mp4"
+            },
+            {
+              "id": "AI_035_supabase-pgvector",
+              "title": "AI 035 supabase-pgvector",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_035_supabase-pgvector.mp4"
+            },
+            {
+              "id": "AI_036_comfyui",
+              "title": "AI 036 comfyui",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_036_comfyui.mp4"
+            },
+            {
+              "id": "AI_037_transformers",
+              "title": "AI 037 transformers",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_037_transformers.mp4"
+            },
+            {
+              "id": "AI_038_uv-python",
+              "title": "AI 038 uv-python",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_038_uv-python.mp4"
+            },
+            {
+              "id": "AI_039_marimo",
+              "title": "AI 039 marimo",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_039_marimo.mp4"
+            },
+            {
+              "id": "AI_040_ffmpeg-automation",
+              "title": "AI 040 ffmpeg-automation",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_040_ffmpeg-automation.mp4"
+            },
+            {
+              "id": "AI_041_yt-dlp",
+              "title": "AI 041 yt-dlp",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_041_yt-dlp.mp4"
+            },
+            {
+              "id": "AI_042_whisperx",
+              "title": "AI 042 whisperx",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_042_whisperx.mp4"
+            },
+            {
+              "id": "AI_043_kokoro-tts",
+              "title": "AI 043 kokoro-tts",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_043_kokoro-tts.mp4"
+            },
+            {
+              "id": "AI_044_lmstudio-mlx",
+              "title": "AI 044 lmstudio-mlx",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_044_lmstudio-mlx.mp4"
+            },
+            {
+              "id": "AI_045_flowise",
+              "title": "AI 045 flowise",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_045_flowise.mp4"
+            },
+            {
+              "id": "AI_046_activepieces",
+              "title": "AI 046 activepieces",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_046_activepieces.mp4"
+            },
+            {
+              "id": "AI_047_stagehand",
+              "title": "AI 047 stagehand",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_047_stagehand.mp4"
+            },
+            {
+              "id": "AI_048_e2b-sandbox",
+              "title": "AI 048 e2b-sandbox",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_048_e2b-sandbox.mp4"
+            },
+            {
+              "id": "AI_049_context-engineering",
+              "title": "AI 049 context-engineering",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_049_context-engineering.mp4"
+            },
+            {
+              "id": "AI_050_structured-outputs",
+              "title": "AI 050 structured-outputs",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_050_structured-outputs.mp4"
+            }
+          ],
+          "published": [
+            {
+              "id": "AI_003_open-webui",
+              "title": "AI 003 open-webui",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_003_open-webui.mp4"
+            },
+            {
+              "id": "AI_004_vllm",
+              "title": "AI 004 vllm",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_004_vllm.mp4"
+            },
+            {
+              "id": "AI_005_llama-cpp",
+              "title": "AI 005 llama-cpp",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_005_llama-cpp.mp4"
+            }
+          ],
+          "queued": []
+        },
+        {
+          "id": "ag_ppt",
+          "name": "產線 3 · 知識型 PPT 圖文",
+          "format": "PPT 輪播",
+          "stock_type": "evergreen",
+          "capacity": 50,
+          "daily_rate": 1.0,
+          "schedule": "每日 12:23 EST (Slot 2)",
+          "voice": "純圖文（無配音）",
+          "drive_url": "https://drive.google.com/drive/folders/1he6tr12zCGLIaFWdqxxFifHAYUGQjZbZ",
+          "in_vault": [
+            {
+              "id": "CAR_004",
+              "title": "CAR 004 context-engineering",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_004_context-engineering"
+            },
+            {
+              "id": "CAR_005",
+              "title": "CAR 005 rag-vs-long-context",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_005_rag-vs-long-context"
+            },
+            {
+              "id": "CAR_006",
+              "title": "CAR 006 glossquote-pdf-privacy",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_006_glossquote-pdf-privacy"
+            },
+            {
+              "id": "CAR_007",
+              "title": "CAR 007 agent-memory-design",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_007_agent-memory-design"
+            },
+            {
+              "id": "CAR_008",
+              "title": "CAR 008 structured-json-llms",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_008_structured-json-llms"
+            },
+            {
+              "id": "CAR_009",
+              "title": "CAR 009 n8n-vs-zapier",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_009_n8n-vs-zapier"
+            },
+            {
+              "id": "CAR_010",
+              "title": "CAR 010 glossquote-csv-audit",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_010_glossquote-csv-audit"
+            },
+            {
+              "id": "CAR_011",
+              "title": "CAR 011 browser-agents-101",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_011_browser-agents-101"
+            },
+            {
+              "id": "CAR_012",
+              "title": "CAR 012 ollama-cheat-sheet",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_012_ollama-cheat-sheet"
+            },
+            {
+              "id": "CAR_013",
+              "title": "CAR 013 evals-before-shipping",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_013_evals-before-shipping"
+            },
+            {
+              "id": "CAR_014",
+              "title": "CAR 014 glossquote-redact-guide",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_014_glossquote-redact-guide"
+            },
+            {
+              "id": "CAR_015",
+              "title": "CAR 015 llm-routing-save-80pct",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_015_llm-routing-save-80pct"
+            },
+            {
+              "id": "CAR_016",
+              "title": "CAR 016 whisper-ffmpeg-subtitles",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_016_whisper-ffmpeg-subtitles"
+            },
+            {
+              "id": "CAR_017",
+              "title": "CAR 017 pdf-to-markdown-rag",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_017_pdf-to-markdown-rag"
+            },
+            {
+              "id": "CAR_018",
+              "title": "CAR 018 glossquote-bilingual-srt",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_018_glossquote-bilingual-srt"
+            },
+            {
+              "id": "CAR_019",
+              "title": "CAR 019 coding-agents-compared",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_019_coding-agents-compared"
+            },
+            {
+              "id": "CAR_020",
+              "title": "CAR 020 vector-db-guide",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_020_vector-db-guide"
+            },
+            {
+              "id": "CAR_021",
+              "title": "CAR 021 multi-agent-patterns",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_021_multi-agent-patterns"
+            },
+            {
+              "id": "CAR_022",
+              "title": "CAR 022 glossquote-quick-quotes",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_022_glossquote-quick-quotes"
+            },
+            {
+              "id": "CAR_023",
+              "title": "CAR 023 crawl4ai-scraping",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_023_crawl4ai-scraping"
+            },
+            {
+              "id": "CAR_024",
+              "title": "CAR 024 sandbox-ai-code",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_024_sandbox-ai-code"
+            },
+            {
+              "id": "CAR_025",
+              "title": "CAR 025 dspy-programmatic-prompts",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_025_dspy-programmatic-prompts"
+            },
+            {
+              "id": "CAR_026",
+              "title": "CAR 026 glossquote-checksum-safety",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_026_glossquote-checksum-safety"
+            },
+            {
+              "id": "CAR_027",
+              "title": "CAR 027 quantization-explained",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_027_quantization-explained"
+            },
+            {
+              "id": "CAR_028",
+              "title": "CAR 028 vllm-production-serving",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_028_vllm-production-serving"
+            },
+            {
+              "id": "CAR_029",
+              "title": "CAR 029 fastmcp-15-lines",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_029_fastmcp-15-lines"
+            },
+            {
+              "id": "CAR_030",
+              "title": "CAR 030 glossquote-json-privacy",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_030_glossquote-json-privacy"
+            },
+            {
+              "id": "CAR_031",
+              "title": "CAR 031 langfuse-cost-tracking",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_031_langfuse-cost-tracking"
+            },
+            {
+              "id": "CAR_032",
+              "title": "CAR 032 local-tts-kokoro",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_032_local-tts-kokoro"
+            },
+            {
+              "id": "CAR_033",
+              "title": "CAR 033 apple-silicon-mlx",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_033_apple-silicon-mlx"
+            },
+            {
+              "id": "CAR_034",
+              "title": "CAR 034 glossquote-chunk-prompts",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_034_glossquote-chunk-prompts"
+            },
+            {
+              "id": "CAR_035",
+              "title": "CAR 035 uv-python-speed",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_035_uv-python-speed"
+            },
+            {
+              "id": "CAR_036",
+              "title": "CAR 036 marimo-reactive-notebooks",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_036_marimo-reactive-notebooks"
+            },
+            {
+              "id": "CAR_037",
+              "title": "CAR 037 post-quantum-basics",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_037_post-quantum-basics"
+            },
+            {
+              "id": "CAR_038",
+              "title": "CAR 038 glossquote-diff-drafts",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_038_glossquote-diff-drafts"
+            },
+            {
+              "id": "CAR_039",
+              "title": "CAR 039 ai-workflow-debugging",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_039_ai-workflow-debugging"
+            },
+            {
+              "id": "CAR_040",
+              "title": "CAR 040 open-webui-team-setup",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_040_open-webui-team-setup"
+            },
+            {
+              "id": "CAR_041",
+              "title": "CAR 041 pydantic-ai-schemas",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_041_pydantic-ai-schemas"
+            },
+            {
+              "id": "CAR_042",
+              "title": "CAR 042 glossquote-subtitles-sync",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_042_glossquote-subtitles-sync"
+            },
+            {
+              "id": "CAR_043",
+              "title": "CAR 043 comfyui-node-workflows",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_043_comfyui-node-workflows"
+            },
+            {
+              "id": "CAR_044",
+              "title": "CAR 044 prompt-injection-defense",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_044_prompt-injection-defense"
+            },
+            {
+              "id": "CAR_045",
+              "title": "CAR 045 whisperx-diarization",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_045_whisperx-diarization"
+            },
+            {
+              "id": "CAR_046",
+              "title": "CAR 046 glossquote-utm-cleaner",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_046_glossquote-utm-cleaner"
+            },
+            {
+              "id": "CAR_047",
+              "title": "CAR 047 ai-cost-audit-checklist",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_047_ai-cost-audit-checklist"
+            },
+            {
+              "id": "CAR_048",
+              "title": "CAR 048 playwright-zero-api",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_048_playwright-zero-api"
+            },
+            {
+              "id": "CAR_049",
+              "title": "CAR 049 glossquote-45-utilities",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_049_glossquote-45-utilities"
+            },
+            {
+              "id": "CAR_050",
+              "title": "CAR 050 solo-ai-creator-stack",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_050_solo-ai-creator-stack"
+            }
+          ],
+          "published": [
+            {
+              "id": "CAR_001",
+              "title": "CAR 001 mcp-explained",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_001_mcp-explained"
+            },
+            {
+              "id": "CAR_002",
+              "title": "CAR 002 local-llm-stack",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_002_local-llm-stack"
+            },
+            {
+              "id": "CAR_003",
+              "title": "CAR 003 prompt-patterns",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/tree/carousels-vault-50/CAR_003_prompt-patterns"
+            }
+          ],
+          "queued": []
+        },
+        {
+          "id": "ag_news_ppt",
+          "name": "產線 4 · 即時 AI 新聞 PPT",
+          "format": "PPT 輪播",
+          "stock_type": "fresh_cap10",
+          "capacity": 10,
+          "daily_rate": 1.0,
+          "schedule": "每日 17:41 EST 現抓現發 (Slot 4)",
+          "voice": "純圖文（含新聞原圖與出處）",
+          "drive_url": "https://drive.google.com/drive/folders/1v60TS4eg7qeKWzEcuWeiHEfglhgT1okN",
+          "in_vault": [],
+          "published": [
+            {
+              "id": "news_20261215_gpt-6-3-astra-is-a-beast-at-_carousel",
+              "title": "news 20261215 gpt-6-3-astra-is-a-beast-at-",
+              "status": "published",
+              "url": ""
+            },
+            {
+              "id": "news_20261216_we-call-upon-congress-to-pro_carousel",
+              "title": "news 20261216 we-call-upon-congress-to-pro",
+              "status": "published",
+              "url": ""
+            },
+            {
+              "id": "news_20261216_rtings-discovers-tv-firmware_carousel",
+              "title": "news 20261216 rtings-discovers-tv-firmware",
+              "status": "published",
+              "url": ""
+            }
+          ],
+          "queued": []
+        },
+        {
+          "id": "ag_news_reels",
+          "name": "產線 5 · 即時 AI 新聞 Reels",
+          "format": "Reels 30fps",
+          "stock_type": "fresh_cap10",
+          "capacity": 10,
+          "daily_rate": 1.0,
+          "schedule": "每日 20:19 EST (Slot 5)",
+          "voice": "Fish Ethan (536d3a5e) · 1.12x",
+          "drive_url": "https://drive.google.com/drive/folders/1v60TS4eg7qeKWzEcuWeiHEfglhgT1okN",
+          "in_vault": [],
+          "published": [
+            {
+              "id": "news_20261216_we-call-upon-congress-to-pro_reel",
+              "title": "news 20261216 we-call-upon-congress-to-pro",
+              "status": "published",
+              "url": ""
+            },
+            {
+              "id": "news_20261216_rtings-discovers-tv-firmware_reel",
+              "title": "news 20261216 rtings-discovers-tv-firmware",
+              "status": "published",
+              "url": ""
+            }
+          ],
+          "queued": []
+        }
+      ]
+    },
+    {
+      "id": "02_capitalmemo",
+      "index": 2,
+      "name": "美國理財行動備忘錄",
+      "handle": "@capitalmemo",
+      "status": "stockpiled",
+      "status_label": "首發庫存已屯妥 · 待接 IG 排程",
+      "drive_url": "https://drive.google.com/drive/folders/1g88P9rkapeWrPIS4EPrHbyQFkukK96df",
+      "pipelines": [
+        {
+          "id": "fin_ppt",
+          "name": "產線 1 · 私人銀行行動備忘錄 PPT",
+          "format": "7 頁 4:5 PPT",
+          "stock_type": "evergreen",
+          "capacity": 30,
+          "daily_rate": 0.43,
+          "schedule": "每週 3 篇（二/四/日 19:00 EST）",
+          "voice": "純圖文（2027 IRS Notice 2026-66 核對）",
+          "drive_url": "https://drive.google.com/drive/folders/10YFMOqumqlS_ioSH_PQ4PuduV-CoIzHU",
+          "in_vault": [
+            {
+              "id": "MEMO_001_V3",
+              "title": "Your $10K is sitting in checking — 4-step order (V3 Approved Sample)",
+              "status": "ppt_ready",
+              "url": "https://drive.google.com/drive/folders/10YFMOqumqlS_ioSH_PQ4PuduV-CoIzHU"
+            },
+            {
+              "id": "FIN_PPT_001",
+              "title": "5 money moves before Dec 31 — Miss these deadlines and you wait another 12 months (401k, FSA, tax-loss harvesting, charitable giving, withholding check)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_002",
+              "title": "Call your card issuer. Read this — Word-for-word script to request a lower credit card APR or annual fee waiver",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_003",
+              "title": "Fastest way to kill card debt — Avalanche vs. snowball decision tree using exact math and psychology",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_004",
+              "title": "2027 IRS limits just changed — Update these 3 payroll numbers before Jan 1 (401k $25,500, IRA $7,500, HSA $4,500/$9,000)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_005",
+              "title": "APY vs. APR in 30 seconds — What each means and which number to audit first on every statement",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_006",
+              "title": "Laid off today? Do this first — Your 72-hour cash triage, COBRA vs ACA deadline, unemployment, and severance checklist",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_007",
+              "title": "Check your first 2027 paycheck — 4 payroll lines that quietly cost you thousands (match, HSA, withholding, benefits)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_008",
+              "title": "Pay off your mortgage or invest? — Use this after-tax rate cutoff rule to decide in 2 minutes",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_009",
+              "title": "5 401(k) mistakes that quietly cost $100K+ over a career — Check your plan settings in 10 minutes tonight",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_010",
+              "title": "Fed rate decision playbook — 3 checks for your HYSA, T-bills, and variable debt whenever rates move",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_011",
+              "title": "5 questions to ask HR before signing a job offer — Don't leave $10K+ in match, vesting, and benefits behind",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_012",
+              "title": "Roth or Traditional? — 3 tax-bracket questions decide cleanly without guessing",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_013",
+              "title": "Tax season prep starts now — The 1-page digital folder checklist before W-2s and 1099s arrive",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_014",
+              "title": "The 10-minute Sunday money reset — 4 checks that keep your bills, subscriptions, and cash on autopilot",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_015",
+              "title": "Rent vs. buy: the 5% rule — Run this 60-second formula before calling a real estate agent",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_016",
+              "title": "Still haven't funded your prior-year IRA? — You have until April 15: follow this 3-step deposit check",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_017",
+              "title": "Overpaying for auto & home insurance? — The 15-minute annual policy audit checklist",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_018",
+              "title": "Freelancer retirement decision tree — Solo 401(k) vs. SEP IRA vs. Roth IRA using 2027 IRS rules",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_019",
+              "title": "The HSA triple-tax-advantage playbook — How to invest your 2027 $4,500/$9,000 HSA and archive receipts",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            },
+            {
+              "id": "FIN_PPT_020",
+              "title": "90 days before applying for a mortgage — The 5-step credit utilization & cash-seasoning audit",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/FIN_PPT_20_capitalmemo.zip"
+            }
+          ],
+          "published": [],
+          "queued": []
+        },
+        {
+          "id": "fin_reels",
+          "name": "產線 2 · 精選理財短片 Reels（輔助）",
+          "format": "Reels 30fps",
+          "stock_type": "fresh_cap10",
+          "capacity": 10,
+          "daily_rate": 0.14,
+          "schedule": "每週 0–1 支（精選高收藏備忘錄拆片）",
+          "voice": "Fish 深沉顧問男聲 (b1b4f30b) · 1.00x",
+          "drive_url": "https://drive.google.com/drive/folders/1ew2C14HD9GlSDCEgSicHTMa6fyqMm24s",
+          "in_vault": [],
+          "published": [],
+          "queued": []
+        }
+      ]
+    },
+    {
+      "id": "03_biomechlab",
+      "index": 3,
+      "name": "健康健身動作解剖科學",
+      "handle": "@biomechlab",
+      "status": "stockpiled",
+      "status_label": "首發 62 件已屯妥 · 97 分達標",
+      "drive_url": "https://drive.google.com/drive/folders/1ao5DjgHVZYcuHARFglAI657Zl-usoRpW",
+      "pipelines": [
+        {
+          "id": "hlt_ppt",
+          "name": "產線 1 · 解剖科學 PPT 圖文",
+          "format": "5 頁 4:5 PPT",
+          "stock_type": "evergreen",
+          "capacity": 30,
+          "daily_rate": 0.5,
+          "schedule": "隔日 1 篇（與 Reels 交錯）",
+          "voice": "純圖文（@pheasyque 無字解剖插畫）",
+          "drive_url": "https://drive.google.com/drive/folders/1q0Cbs5d8VLHGTPxvOGOysGbVD_E1n8V8",
+          "in_vault": [
+            {
+              "id": "HLT_PPT_SAMPLE",
+              "title": "Why Your Lateral Raises Hit Traps Instead of Side Delts (Sample)",
+              "status": "ppt_ready",
+              "url": "https://drive.google.com/drive/folders/1q0Cbs5d8VLHGTPxvOGOysGbVD_E1n8V8"
+            },
+            {
+              "id": "HLT_PPT_001",
+              "title": "Upper Chest Anatomy Guide — 3 Angles & Arm Paths That Target Clavicular Pec Fibers",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_002",
+              "title": "Lat Width vs. Mid-Back Thickness — Complete Row & Pulldown Elbow-Angle Map",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_003",
+              "title": "Glute Anatomy Breakdown — How to Bias Glute Max, Medius, and Minimus Without Junk Sets",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_004",
+              "title": "Hamstring Science — Why You Need Both a Hip-Hinge and a Seated Knee-Flexion Exercise",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_005",
+              "title": "Triceps 3-Head Anatomy — Matching Arm Position to Long, Lateral, and Medial Heads",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_006",
+              "title": "Biceps & Brachialis Architecture — How Grip & Shoulder Angle Build Complete Arms",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_007",
+              "title": "Quad Hypertrophy Anatomy — Targeting Rectus Femoris vs. Vastus Lateralis",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_008",
+              "title": "3D Deltoid Blueprint — Front, Side, and Rear Delt Lines of Pull on One Visual Sheet",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_009",
+              "title": "Desk-Worker Upper Crossed Posture — 3 Evidence-Based Strengthening Fixes (Not Just Stretching)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_010",
+              "title": "Core Anatomy Beyond Crunches — Anti-Extension, Anti-Rotation, and Loaded Spinal Flexion",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_011",
+              "title": "Weekly Hypertrophy Volume Guide — Finding Your 10–20 Hard-Set Sweet Spot Per Muscle",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_012",
+              "title": "Protein Synthesis & Timing Science — Daily Total (1.6–2.2 g/kg) vs. Meal Distribution",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_013",
+              "title": "Sleep & Muscle Recovery Physiology — What 5.5 Hours vs. 8 Hours Does to Lean Mass",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_014",
+              "title": "Shoulder Impingement Prevention — 3 Warm-Up & Scapular Stability Drills Before Pressing",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_015",
+              "title": "Squat Stance & Femur Length — Why One Squat Depth Cue Doesn't Fit Every Hip Anatomy",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_016",
+              "title": "Creatine Monohydrate Evidence Sheet — Dosing (3–5g/day), Myths, and Cognitive Benefits",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_017",
+              "title": "Progressive Overload Without Ego Lifting — 4 Clean Ways to Progress Besides Adding Weight",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_018",
+              "title": "Zone 2 Cardio + Lifting Interference — How to Schedule Both Without Killing Hypertrophy",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_019",
+              "title": "Forearm & Grip Anatomy — Training Wrist Flexors, Extensors, and Brachioradialis Properly",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            },
+            {
+              "id": "HLT_PPT_020",
+              "title": "Deload Week Science — 4 Fatigue Signals Telling You It's Time to Cut Volume in Half",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/HLT_PPT_20_biomechlab.zip"
+            }
+          ],
+          "published": [],
+          "queued": []
+        },
+        {
+          "id": "hlt_biomech",
+          "name": "產線 2 · 動作解剖科學 Reels",
+          "format": "Reels 30fps",
+          "stock_type": "evergreen",
+          "capacity": 50,
+          "daily_rate": 1.0,
+          "schedule": "每日 1 支（美東晚間健身高峰）",
+          "voice": "Fish justyap (a66157c8) · 1.00x",
+          "drive_url": "https://drive.google.com/drive/folders/1X4DcA3po-cybWaUFcHoznO5TBurFmmSi",
+          "in_vault": [
+            {
+              "id": "HLT_001_PILOT",
+              "title": "Incline Dumbbell Press 30° Biomechanics Fix (Pilot · 97/100)",
+              "status": "mp4_ready",
+              "url": "https://drive.google.com/file/d/1ARN_EMrB9gFBqaX_lNlIO6CQHMcYYQDA/view"
+            },
+            {
+              "id": "HLT_BIO_001",
+              "title": "Why Your Lateral Raises Hit Upper Traps Instead of Side Delts (The 30-Degree Scapular Plane Fix)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_001.mp4"
+            },
+            {
+              "id": "HLT_BIO_002",
+              "title": "Why You Feel Lat Pulldowns in Your Biceps Instead of Your Lats (Elbow Path & Torso Angle)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_002.mp4"
+            },
+            {
+              "id": "HLT_BIO_003",
+              "title": "Romanian Deadlift Lower-Back Ache vs. Hamstring Stretch (Stop Pushing Past Hip Hinge End-Range)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_003.mp4"
+            },
+            {
+              "id": "HLT_BIO_004",
+              "title": "Bulgarian Split Squat: How a 15-Degree Torso Lean Shifts Load From Quads to Glutes",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_004.mp4"
+            },
+            {
+              "id": "HLT_BIO_005",
+              "title": "Why Overhead Triceps Extensions Outgrow Pushdowns (Long-Head Shoulder Flexion Biomechanics)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_005.mp4"
+            },
+            {
+              "id": "HLT_BIO_006",
+              "title": "Seated Cable Row: Upper Back Thickness vs. Lat Width (Elbow Flare 45° vs. Tucked to Hip)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_006.mp4"
+            },
+            {
+              "id": "HLT_BIO_007",
+              "title": "Standing vs. Seated Calf Raises — Why Straight Knees Matter for Gastrocnemius Growth",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_007.mp4"
+            },
+            {
+              "id": "HLT_BIO_008",
+              "title": "Cable Chest Fly Pulley Height — Matching Cable Line of Pull to Upper, Mid, and Lower Pec Fibers",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_008.mp4"
+            },
+            {
+              "id": "HLT_BIO_009",
+              "title": "Why Your Face Pulls Miss Rear Delts & External Rotators (Lead With Thumbs, Not Elbows)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_009.mp4"
+            },
+            {
+              "id": "HLT_BIO_010",
+              "title": "Hip Thrust Foot Placement — Finding the 90-Degree Vertical Shin Angle for Glutes Instead of Hamstrings",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_010.mp4"
+            },
+            {
+              "id": "HLT_BIO_011",
+              "title": "Seated vs. Lying Leg Curl — Why Hip Flexion Increases Hamstring Hypertrophy",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_011.mp4"
+            },
+            {
+              "id": "HLT_BIO_012",
+              "title": "Dumbbell Row Mistake: Pulling Straight Up to Your Chest vs. Arcing Toward Your Hip",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_012.mp4"
+            },
+            {
+              "id": "HLT_BIO_013",
+              "title": "Flat Barbell Bench Press Shoulder Pain — Why 45-Degree Elbow Tuck Beats 90-Degree Flare",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_013.mp4"
+            },
+            {
+              "id": "HLT_BIO_014",
+              "title": "Preacher Curl vs. Incline Dumbbell Curl — Understanding Where Resistance Peaks in Biceps Training",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_014.mp4"
+            },
+            {
+              "id": "HLT_BIO_015",
+              "title": "Leg Press Foot Position — Low Foot Placement for Knee Flexion & Quads vs. High Placement for Glutes",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_015.mp4"
+            },
+            {
+              "id": "HLT_BIO_016",
+              "title": "Why Reverse Pec Deck Hits Traps Instead of Rear Delts (Stop Pinching Your Shoulder Blades Together)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_016.mp4"
+            },
+            {
+              "id": "HLT_BIO_017",
+              "title": "Cable Lateral Raise Height — Setting the Pulley at Wrist Height for Tension at the Bottom Stretch",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_017.mp4"
+            },
+            {
+              "id": "HLT_BIO_018",
+              "title": "Triceps Rope Pushdown — Why Flaring Your Elbows Forward Steals Tension From the Triceps",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_018.mp4"
+            },
+            {
+              "id": "HLT_BIO_019",
+              "title": "Chest Dips vs. Triceps Dips — How Torso Lean and Elbow Angle Shift the Moment Arm",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_019.mp4"
+            },
+            {
+              "id": "HLT_BIO_020",
+              "title": "Why Your Cable Crunches Hit Hip Flexors Instead of Abs (Flex the Spine, Don't Hinge the Hips)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_020.mp4"
+            },
+            {
+              "id": "HLT_BIO_021",
+              "title": "Pull-Up Grip Width — Why Going Super Wide Shortens Range of Motion for Your Lats",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_021.mp4"
+            },
+            {
+              "id": "HLT_BIO_022",
+              "title": "Barbell Squat Butt Wink — Ankle Dorsiflexion & Heel Elevation Mechanics Explained",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_022.mp4"
+            },
+            {
+              "id": "HLT_BIO_023",
+              "title": "Skull Crusher Elbow Pain — Why Angled Overhead Tracking Reduces Joint Stress & Loads the Long Head",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_023.mp4"
+            },
+            {
+              "id": "HLT_BIO_024",
+              "title": "Hanging Leg Raises — Why Stopping at 90 Degrees Trains Hip Flexors Instead of Lower Abs",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_024.mp4"
+            },
+            {
+              "id": "HLT_BIO_025",
+              "title": "Back Extension Machine: Rounded Upper Back for Glutes vs. Neutral Spine for Erectors",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_025.mp4"
+            },
+            {
+              "id": "HLT_BIO_026",
+              "title": "Dumbbell Shoulder Press — Why 30-Degree Forward Elbow Path Protects Your Shoulder Joint",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_026.mp4"
+            },
+            {
+              "id": "HLT_BIO_027",
+              "title": "Hammer Curl vs. Supinated Curl — How Forearm Rotation Shifts Load Between Brachioradialis and Biceps",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_027.mp4"
+            },
+            {
+              "id": "HLT_BIO_028",
+              "title": "Hack Squat Depth & Knee Travel — Why Letting Knees Pass Toes Maximizes Quad Stimulus Safely",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_028.mp4"
+            },
+            {
+              "id": "HLT_BIO_029",
+              "title": "Straight-Arm Lat Pulldown — Locking Elbow Angle So Triceps Don't Take Over",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_029.mp4"
+            },
+            {
+              "id": "HLT_BIO_030",
+              "title": "Why Rest Periods Under 60 Seconds Shrink Hypertrophy (What 2–3 Minute Rest Science Actually Shows)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_030.mp4"
+            },
+            {
+              "id": "HLT_BIO_031",
+              "title": "Seated Leg Extension — Why Leaning the Backrest Slightly Back Stretches the Rectus Femoris",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_031.mp4"
+            },
+            {
+              "id": "HLT_BIO_032",
+              "title": "Single-Arm Cable Row — Matching Cable Height to Iliac vs. Thoracic Lat Fibers",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_032.mp4"
+            },
+            {
+              "id": "HLT_BIO_033",
+              "title": "Walking Lunges Stride Length — Shorter Step for Quads vs. Longer Step With Forward Torso for Glutes",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_033.mp4"
+            },
+            {
+              "id": "HLT_BIO_034",
+              "title": "Why Shrugging Straight Up Misses Upper Trap Fiber Direction (Lean Slightly & Pull Up and In)",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_034.mp4"
+            },
+            {
+              "id": "HLT_BIO_035",
+              "title": "Deadlift Bar Path — Why Starting With the Bar Too Far Forward Doubles Lower-Back Torque",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_035.mp4"
+            },
+            {
+              "id": "HLT_BIO_036",
+              "title": "Push-Up Hand Placement — Stacking Elbows Over Wrists at 45° for More Chest and Less Shoulder Pinch",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_036.mp4"
+            },
+            {
+              "id": "HLT_BIO_037",
+              "title": "Cable Y-Raise — Why Crossing the Cables Aligns Resistance With Side and Rear Delts",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_037.mp4"
+            },
+            {
+              "id": "HLT_BIO_038",
+              "title": "Step-Ups for Glutes — Why Pushing Off the Back Foot Kills Tension on the Working Leg",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_038.mp4"
+            },
+            {
+              "id": "HLT_BIO_039",
+              "title": "Eccentric Control (2–3 Second Lowering) — Why Dropping the Weight Wastes the Highest-Tension Phase",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_039.mp4"
+            },
+            {
+              "id": "HLT_BIO_040",
+              "title": "Proximity to Failure (0–2 RIR) — Why 'Junk Volume' Sets With 6 Reps Left Barely Trigger Growth",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/HLT_BIO_040.mp4"
+            }
+          ],
+          "published": [],
+          "queued": []
+        }
+      ]
+    },
+    {
+      "id": "04_securepatterns",
+      "index": 4,
+      "name": "情感關係與深夜說故事",
+      "handle": "@securepatterns",
+      "status": "stockpiled",
+      "status_label": "首發 82 件已屯妥 · 96 分達標",
+      "drive_url": "https://drive.google.com/drive/folders/1YnGTrrpzDhmSAhqkj1spvK3kM9QJrOQy",
+      "pipelines": [
+        {
+          "id": "rel_ppt",
+          "name": "產線 1 · 依附心理對話 PPT 圖文",
+          "format": "5 頁 4:5 PPT",
+          "stock_type": "evergreen",
+          "capacity": 30,
+          "daily_rate": 0.5,
+          "schedule": "隔日 1 篇（高收藏情侶互傳）",
+          "voice": "純圖文（暖米白 iMessage 改寫）",
+          "drive_url": "https://drive.google.com/drive/folders/185Cu9_lHbVW4qPyfTboZnmMBJt3JVX1U",
+          "in_vault": [
+            {
+              "id": "REL_PPT_SAMPLE",
+              "title": "The Anxious-Avoidant Texting Loop (Sample)",
+              "status": "ppt_ready",
+              "url": "https://drive.google.com/drive/folders/185Cu9_lHbVW4qPyfTboZnmMBJt3JVX1U"
+            },
+            {
+              "id": "REL_PPT_001",
+              "title": "Protest Behavior vs. Secure Communication — 5 Texts Rewritten Side by Side",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_002",
+              "title": "Why Avoidant Partners Pull Away Right After Deep Intimacy (And How Both Can Navigate It)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_003",
+              "title": "The 20-Minute Nervous-System Pause — Exact Words to Take a Break Without Causing Panic",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_004",
+              "title": "Trauma Bond Chemistry vs. Secure Calm — 5 Nervous-System Signs to Tell Them Apart",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_005",
+              "title": "How to Apologize So Your Partner Actually Feels Safe Again (The 4-Part Repair Formula)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_006",
+              "title": "People-Pleasing Isn't Kindness — It's Hidden Resentment in Progress (And 3 Honest Scripts)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_007",
+              "title": "Emotional Bids (Gottman Science) — The Tiny Everyday Moments That Build or Erode Love",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_008",
+              "title": "Healthy Boundaries vs. Walls — How to Protect Your Peace Without Shutting Love Out",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_009",
+              "title": "When You Feel Triggered by a Short Text — The 90-Second Grounding Script Before Replying",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_010",
+              "title": "The Pursuer–Withdrawer Dance — Seeing the Cycle as the Enemy Instead of Each Other",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_011",
+              "title": "What Emotional Maturity Looks Like Mid-Argument (5 Real Sentences Secure Partners Use)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_012",
+              "title": "Fearful-Avoidant Attachment Explained Simply — Why You Crave Closeness and Fear It Simultaneously",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_013",
+              "title": "Stopping Mind-Reading in Relationships — Turn Silent Assumptions Into 1-Line Questions",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_014",
+              "title": "Why Unhealed Childhood Roles Show Up in Adult Fights (The Fixer, The Ghost, The Critic)",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_015",
+              "title": "Repairing After You Overreacted — Owning Your Tone Without Abandoning Your Need",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_016",
+              "title": "5 Green Flags of an Emotionally Safe Partner You Only Notice After Chaos",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_017",
+              "title": "How to Talk About Unmet Needs Without Making Your Partner Feel Never Enough",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_018",
+              "title": "The Silent Treatment vs. Self-Regulation — The Exact Line Between Healing Space and Punishment",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_019",
+              "title": "Rebuilding Emotional Intimacy After a Stressful Season — 4 Low-Pressure Questions for Tonight",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            },
+            {
+              "id": "REL_PPT_020",
+              "title": "How to Know When a Relationship Pattern Can Be Repaired vs. When You're Carrying It Alone",
+              "status": "ppt_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-stockpile-v1/REL_PPT_20_securepatterns.zip"
+            }
+          ],
+          "published": [],
+          "queued": []
+        },
+        {
+          "id": "rel_advice",
+          "name": "產線 2 · 情感建議與對話修復 Reels",
+          "format": "Reels 30fps",
+          "stock_type": "evergreen",
+          "capacity": 50,
+          "daily_rate": 0.7,
+          "schedule": "每週 5 支（真實男女對戲＋修復句）",
+          "voice": "Fish Naomi (cbc3add1) + 男聲 (b1b4f30b)",
+          "drive_url": "https://drive.google.com/drive/folders/1NQqibr4O2cLGhKT6_mRiYipaZSQ3y6Sy",
+          "in_vault": [
+            {
+              "id": "REL_001_V2_PILOT",
+              "title": "The Anxious-Avoidant Repair Dialogue (V2 Approved Pilot)",
+              "status": "mp4_ready",
+              "url": "https://drive.google.com/file/d/1dBOZnXmGR1KpdgLtiaQWE46TfM-JbHYy/view"
+            },
+            {
+              "id": "REL_ADV_001",
+              "title": "When 'I Need Space' Sounds Like 'I'm Leaving' — The 1-Sentence Time-Boxed Repair",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_001.mp4"
+            },
+            {
+              "id": "REL_ADV_002",
+              "title": "The 'I'm Fine' Mask — How to Invite Honesty Without Triggering Defensiveness",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_002.mp4"
+            },
+            {
+              "id": "REL_ADV_003",
+              "title": "Why Bringing Up Something Small Turns Into a 2-Hour Argument About Everything",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_003.mp4"
+            },
+            {
+              "id": "REL_ADV_004",
+              "title": "Stonewalling vs. Needing a Pause — The Exact Script That Keeps Trust Intact",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_004.mp4"
+            },
+            {
+              "id": "REL_ADV_005",
+              "title": "Stop Saying 'You Always' and 'You Never' — The 10-Second Soft Startup Swap",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_005.mp4"
+            },
+            {
+              "id": "REL_ADV_006",
+              "title": "When One Partner Wants to Fix It and the Other Just Wants to Be Heard",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_006.mp4"
+            },
+            {
+              "id": "REL_ADV_007",
+              "title": "The Defensive Apology Trap ('I'm Sorry You Felt That Way') and What Repairs Instead",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_007.mp4"
+            },
+            {
+              "id": "REL_ADV_008",
+              "title": "The Mental Load Resentment Loop — Asking for Partnership Without Keeping Score",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_008.mp4"
+            },
+            {
+              "id": "REL_ADV_009",
+              "title": "Why Your Partner Shuts Down Right When You Need Reassurance Most",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_009.mp4"
+            },
+            {
+              "id": "REL_ADV_010",
+              "title": "Boundary vs. Ultimatum — How to Say What You Need Without Controlling Them",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_010.mp4"
+            },
+            {
+              "id": "REL_ADV_011",
+              "title": "When Silence After a Text Feels Like Abandonment — The Secure Check-In Text",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_011.mp4"
+            },
+            {
+              "id": "REL_ADV_012",
+              "title": "How to Repair the Morning After a Bad Fight Without Sweeping It Under the Rug",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_012.mp4"
+            },
+            {
+              "id": "REL_ADV_013",
+              "title": "The 'You Should Just Know' Trap — Turning Unspoken Expectations Into Clear Requests",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_013.mp4"
+            },
+            {
+              "id": "REL_ADV_014",
+              "title": "When Money Stress Hijacks Love — De-Escalating a Financial Argument in 30 Seconds",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_014.mp4"
+            },
+            {
+              "id": "REL_ADV_015",
+              "title": "Phone Scrolling at Dinner — Asking for Presence Without Sounding Like a Critic",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_015.mp4"
+            },
+            {
+              "id": "REL_ADV_016",
+              "title": "When In-Law Boundaries Divide a Couple — The 'Us First' Conversation Script",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_016.mp4"
+            },
+            {
+              "id": "REL_ADV_017",
+              "title": "The Over-Explaining Habit — How to State a Need Once and Let It Stand",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_017.mp4"
+            },
+            {
+              "id": "REL_ADV_018",
+              "title": "Why Sarcasm Feels Harmless to the Speaker and Like Rejection to the Listener",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_018.mp4"
+            },
+            {
+              "id": "REL_ADV_019",
+              "title": "The Mid-Fight Reset — The 5 Words That Stop Escalation Before Damage Is Done",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_019.mp4"
+            },
+            {
+              "id": "REL_ADV_020",
+              "title": "When Your Partner's Bad Mood Feels Like It's About You — Breaking Emotional Mind-Reading",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_020.mp4"
+            },
+            {
+              "id": "REL_ADV_021",
+              "title": "How to Say 'That Hurt Me' Without Making Your Partner Feel Like a Villain",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_021.mp4"
+            },
+            {
+              "id": "REL_ADV_022",
+              "title": "The Roommate Phase — Two Small Evening Habits That Rebuild Warmth",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_022.mp4"
+            },
+            {
+              "id": "REL_ADV_023",
+              "title": "When Different Clocks Clash — Navigating Different Paces for Commitment",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_023.mp4"
+            },
+            {
+              "id": "REL_ADV_024",
+              "title": "Jealousy Without Control — Naming the Insecurity Underneath the Accusation",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_024.mp4"
+            },
+            {
+              "id": "REL_ADV_025",
+              "title": "Why 'Calm Down' Never Calms Anyone Down — What Co-Regulation Actually Sounds Like",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_025.mp4"
+            },
+            {
+              "id": "REL_ADV_026",
+              "title": "Rebuilding Trust After a Broken Promise — Words vs. Predictable Follow-Through",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_026.mp4"
+            },
+            {
+              "id": "REL_ADV_027",
+              "title": "When One Partner Craves Closeness After Conflict and the Other Needs Quiet First",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_027.mp4"
+            },
+            {
+              "id": "REL_ADV_028",
+              "title": "The Hidden Scoreboard — How Quiet Resentment Replaces Curiosity With Contempt",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_028.mp4"
+            },
+            {
+              "id": "REL_ADV_029",
+              "title": "How to Ask for Reassurance Directly Without Testing Your Partner",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_029.mp4"
+            },
+            {
+              "id": "REL_ADV_030",
+              "title": "The 10-Minute Sunday State-of-Us Check-In That Prevents 90% of Weekly Fights",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_ADV_030.mp4"
+            }
+          ],
+          "published": [],
+          "queued": []
+        },
+        {
+          "id": "rel_story",
+          "name": "產線 3 · 深夜情感說故事 Reels",
+          "format": "Reels 30fps",
+          "stock_type": "evergreen",
+          "capacity": 50,
+          "daily_rate": 0.7,
+          "schedule": "每週 5 支（A24 純敘事＋停頓抑揚頓挫）",
+          "voice": "Fish Naomi (cbc3add1) + 男聲 (b1b4f30b)",
+          "drive_url": "https://drive.google.com/drive/folders/10cp6uiUEV9wJk5Qithvhidog4cV05uve",
+          "in_vault": [
+            {
+              "id": "REL_STORY_001_PILOT",
+              "title": "The Night She Stopped Explaining (Pilot · 96/100)",
+              "status": "mp4_ready",
+              "url": "https://drive.google.com/file/d/1rPidv5RcIIClWThtZ01Ex-GPE8BnXvse/view"
+            },
+            {
+              "id": "REL_STY_001",
+              "title": "The Sunday Grocery List — The Morning He Noticed She Stopped Writing Down His Favorite Apples",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_001.mp4"
+            },
+            {
+              "id": "REL_STY_002",
+              "title": "The Porch Light Left Off — The Night He Realized She Stopped Waiting Up",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_002.mp4"
+            },
+            {
+              "id": "REL_STY_003",
+              "title": "Two Coffee Mugs — Why She Started Making Only One Cup Every Morning",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_003.mp4"
+            },
+            {
+              "id": "REL_STY_004",
+              "title": "The Jacket on the Back of the Chair — How Safe Love Feels Boring Until You Finally Rest",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_004.mp4"
+            },
+            {
+              "id": "REL_STY_005",
+              "title": "The Text She Typed Three Times and Deleted — The Quiet Exhaustion of Shrinking Yourself",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_005.mp4"
+            },
+            {
+              "id": "REL_STY_006",
+              "title": "The Airport Curb — When Neither of Them Looked Back Through the Departure Glass",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_006.mp4"
+            },
+            {
+              "id": "REL_STY_007",
+              "title": "How He Remembered She Hated Loud Restaurants — The Quiet Proof of Being Truly Known",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_007.mp4"
+            },
+            {
+              "id": "REL_STY_008",
+              "title": "The Spare Key on the Kitchen Counter — How People Leave Months Before They Pack a Bag",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_008.mp4"
+            },
+            {
+              "id": "REL_STY_009",
+              "title": "Midnight Rain on the Windshield — The Drive Where Silence Finally Felt Heavy Instead of Peaceful",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_009.mp4"
+            },
+            {
+              "id": "REL_STY_010",
+              "title": "The Birthday Card Without a Note — When Effort Turns Into an Errand",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_010.mp4"
+            },
+            {
+              "id": "REL_STY_011",
+              "title": "She Stopped Explaining Her Day — And He Thought Everything Had Finally Calmed Down",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_011.mp4"
+            },
+            {
+              "id": "REL_STY_012",
+              "title": "The Extra Blanket Folded at the Foot of the Bed — What Repair Looks Like Without a Speech",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_012.mp4"
+            },
+            {
+              "id": "REL_STY_013",
+              "title": "The Voicemail He Never Deleted — The Things We Only Appreciate Once the House Goes Quiet",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_013.mp4"
+            },
+            {
+              "id": "REL_STY_014",
+              "title": "Dinner for Two Across a Small Table — The Moment Two Strangers Realize They Used to Tell Each Other Everything",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_014.mp4"
+            },
+            {
+              "id": "REL_STY_015",
+              "title": "He Reached for Her Hand in the Grocery Aisle — And She Realized She Didn't Have to Brace Anymore",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_015.mp4"
+            },
+            {
+              "id": "REL_STY_017",
+              "title": "The Apology That Came Six Months Too Late — Loving Someone After Your Heart Already Closed the Door",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_017.mp4"
+            },
+            {
+              "id": "REL_STY_018",
+              "title": "Washing Dishes Side by Side — The First Time Someone Stayed in the Room After a Mistake",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_018.mp4"
+            },
+            {
+              "id": "REL_STY_019",
+              "title": "The Photo Frame Turned Slightly Toward the Wall — How Little Disappointments Stack Up",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_019.mp4"
+            },
+            {
+              "id": "REL_STY_020",
+              "title": "Two Pairs of Shoes by the Door — When Being Alone Together Hurts More Than Being Single",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_020.mp4"
+            },
+            {
+              "id": "REL_STY_021",
+              "title": "He Set His Phone Face-Down Before She Even Sat Down — Small Habits That Save a Marriage",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_021.mp4"
+            },
+            {
+              "id": "REL_STY_022",
+              "title": "The Holiday Train Ride Home — Realizing You No Longer Miss the Version of You They Wanted",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_022.mp4"
+            },
+            {
+              "id": "REL_STY_023",
+              "title": "The Kettle Whistling at 11 PM — How One Honest Question Changed Ten Years of Distance",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_023.mp4"
+            },
+            {
+              "id": "REL_STY_024",
+              "title": "The Receipt in His Coat Pocket — How People Remember Who Paid Attention When Nobody Was Watching",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_024.mp4"
+            },
+            {
+              "id": "REL_STY_025",
+              "title": "The Unlocked Door — Learning That Real Love Doesn't Make You Earn Your Place Every Week",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_025.mp4"
+            },
+            {
+              "id": "REL_STY_026",
+              "title": "The Song She Used to Play in the Car — Outgrowing the Chaos You Once Mistook for Chemistry",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_026.mp4"
+            },
+            {
+              "id": "REL_STY_027",
+              "title": "Four Words at the Kitchen Sink — When Someone Finally Says 'I See How Hard You Try'",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_027.mp4"
+            },
+            {
+              "id": "REL_STY_028",
+              "title": "The Unsent Letter in Her Notes App — Saying Goodbye to Potential Instead of Reality",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_028.mp4"
+            },
+            {
+              "id": "REL_STY_029",
+              "title": "Walking Three Steps Ahead — The Small Distance That Tells the Whole Story",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_029.mp4"
+            },
+            {
+              "id": "REL_STY_030",
+              "title": "The Quiet Sunday Afternoon — How You Know Your Nervous System Finally Trusts Someone",
+              "status": "mp4_ready",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/astra-rendered-mp4s/REL_STY_030.mp4"
+            }
+          ],
+          "published": [],
+          "queued": [
+            {
+              "id": "REL_STY_016",
+              "title": "The Half-Read Book on the Nightstand — Waiting for Someone Who Only Shows Up When It's Easy",
+              "status": "queued_render",
+              "url": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "publish_history": [
+    {
+      "channel": "@agentkystr",
+      "slot": "news-reel",
+      "item": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+      "ig_media_id": "18165385057503177",
+      "published_at": "2026-12-17T02:23:17.472971-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "news-carousel",
+      "item": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+      "ig_media_id": "17957625438349127",
+      "published_at": "2026-12-16T21:50:41.171909-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_ai",
+      "item": "AI_005_llama-cpp.mp4",
+      "ig_media_id": "18120848099599011",
+      "published_at": "2026-12-16T20:36:46.253905-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "ppt-carousel",
+      "item": "CAR_003_prompt-patterns",
+      "ig_media_id": "18291574459292339",
+      "published_at": "2026-12-16T18:29:02.345467-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_gq",
+      "item": "GQ_006_checksum.mp4",
+      "ig_media_id": "18138916999779677",
+      "published_at": "2026-12-16T17:12:27.543133-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "news-reel",
+      "item": "We call upon Congress to protect open source and open-weight A.I.",
+      "ig_media_id": "18137086084763439",
+      "published_at": "2026-12-16T07:32:20.991358-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "news-carousel",
+      "item": "We call upon Congress to protect open source and open-weight A.I.",
+      "ig_media_id": "18177358954496546",
+      "published_at": "2026-12-16T05:03:56.188168-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_ai",
+      "item": "AI_004_vllm.mp4",
+      "ig_media_id": "18111326120198674",
+      "published_at": "2026-12-16T04:22:10.094074-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "ppt-carousel",
+      "item": "CAR_002_local-llm-stack",
+      "ig_media_id": "18033644441864144",
+      "published_at": "2026-12-16T03:07:01.985332-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_gq",
+      "item": "GQ_005_cart.mp4",
+      "ig_media_id": "18113634569190668",
+      "published_at": "2026-12-16T01:59:00.734492-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "news-carousel",
+      "item": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "ig_media_id": "18152238619576143",
+      "published_at": "2026-12-15T21:54:05-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_gq",
+      "item": "GQ_004_boxfit.mp4",
+      "ig_media_id": "18199375651396848",
+      "published_at": "2026-12-15T21:46:55.051207-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_ai",
+      "item": "AI_003_open-webui.mp4",
+      "ig_media_id": "18228701446352514",
+      "published_at": "2026-12-15T04:50:24.073383-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "ppt-carousel",
+      "item": "CAR_001_mcp-explained",
+      "ig_media_id": "18110550854206123",
+      "published_at": "2026-12-11T00:18:19-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_gq",
+      "item": "GQ_003_bookmarks.mp4",
+      "ig_media_id": "17970774303079025",
+      "published_at": "2026-12-11T00:15:45-05:00"
+    }
+  ],
+  "recent_runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T10:44:04Z",
+      "databaseId": 50034454978,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "updatedAt": "2026-12-17T11:06:05Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50034454978",
+      "workflowName": "Astra 10-Worker Cloud Render Farm (100 Broadcast Reels)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T10:41:06Z",
+      "databaseId": 50033929760,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "updatedAt": "2026-12-17T10:44:09Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50033929760",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T08:42:37Z",
+      "databaseId": 50012793298,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-17T09:24:49Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50012793298",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T07:22:20Z",
+      "databaseId": 50000104396,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-17T07:23:22Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50000104396",
+      "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T02:45:38Z",
+      "databaseId": 49961961608,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-17T02:50:45Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49961961608",
+      "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T02:25:50Z",
+      "databaseId": 49959205186,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "updatedAt": "2026-12-17T02:48:56Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49959205186",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-17T01:35:36Z",
+      "databaseId": 49951942951,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-17T01:36:52Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49951942951",
+      "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T23:28:13Z",
+      "databaseId": 49931796173,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-16T23:29:08Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49931796173",
+      "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T22:11:24Z",
+      "databaseId": 49917732285,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-16T22:12:33Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/49917732285",
+      "workflowName": "IG Slot 1: GlossQuote Tool Reel (09:11 EST)"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: Update Live Production Monitor Snapshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'studio/vault_publish_state.json'
+      - 'studio/multi_channel_publish_state.json'
+      - 'studio/batch_astra_state.json'
+      - 'studio/vault_state.json'
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: monitor-snapshot-update
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  update-snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build fresh monitor/snapshot.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 -u studio/build_monitor_snapshot.py
+
+      - name: Commit updated monitor/snapshot.json
+        run: |
+          git config user.name "AgentKystr Bot"
+          git config user.email "bot@agentkystr.local"
+          git add monitor/snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(monitor): refresh live production & inventory snapshot [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
