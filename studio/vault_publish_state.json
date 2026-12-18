@@ -11,7 +11,8 @@
     "AI_003_open-webui.mp4",
     "AI_004_vllm.mp4",
     "AI_005_llama-cpp.mp4",
-    "AI_006_whisper.mp4"
+    "AI_006_whisper.mp4",
+    "AI_007_faster-whisper.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -168,6 +169,12 @@
       "item": "CAR_005_rag-vs-long-context",
       "ig_media_id": "18119418137157298",
       "published_at_est": "2026-12-18T16:15:26.191780-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_007_faster-whisper.mp4",
+      "ig_media_id": "18121409854817124",
+      "published_at_est": "2026-12-18T18:53:19.909314-05:00"
     }
   ]
 }
