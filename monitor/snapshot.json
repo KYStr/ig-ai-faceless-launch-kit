@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:04:39Z",
+  "generated_at": "2026-12-18T15:03:41Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2411,11 +2411,21 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-18T15:03:10Z",
+      "databaseId": 50321989256,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-18T15:03:29Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50321989256",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-18T13:02:58Z",
       "databaseId": 50300866383,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-18T13:03:22Z",
+      "status": "completed",
+      "updatedAt": "2026-12-18T13:04:58Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50300866383",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2518,16 +2528,6 @@
       "updatedAt": "2026-12-17T22:19:10Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50171037419",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-17T21:22:18Z",
-      "databaseId": 50160726822,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-17T21:23:10Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50160726822",
-      "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
     }
   ]
 }
