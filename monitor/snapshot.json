@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:39:46Z",
+  "generated_at": "2026-12-18T13:04:39Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -1082,14 +1082,7 @@
           "schedule": "每日 20:19 EST (Slot 5)",
           "voice": "Fish Ethan (536d3a5e) · 1.12x",
           "drive_url": "https://drive.google.com/drive/folders/1v60TS4eg7qeKWzEcuWeiHEfglhgT1okN",
-          "in_vault": [
-            {
-              "id": "news_20261217_claude-conjectures",
-              "title": "Claude Conjectures",
-              "status": "mp4_ready",
-              "url": ""
-            }
-          ],
+          "in_vault": [],
           "published": [
             {
               "id": "news_20261216_we-call-upon-congress-to-pro_reel",
@@ -1100,6 +1093,12 @@
             {
               "id": "news_20261216_rtings-discovers-tv-firmware_reel",
               "title": "news 20261216 rtings-discovers-tv-firmware",
+              "status": "published",
+              "url": ""
+            },
+            {
+              "id": "news_20261217_claude-conjectures_reel",
+              "title": "news 20261217 claude-conjectures",
               "status": "published",
               "url": ""
             }
@@ -2270,6 +2269,13 @@
   "publish_history": [
     {
       "channel": "@agentkystr",
+      "slot": "news-reel",
+      "item": "Claude Conjectures",
+      "ig_media_id": "18432055279159020",
+      "published_at": "2026-12-18T01:44:23.160861-05:00"
+    },
+    {
+      "channel": "@agentkystr",
       "slot": "news-carousel",
       "item": "Claude Conjectures",
       "ig_media_id": "17959854291308080",
@@ -2405,11 +2411,41 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-18T13:02:58Z",
+      "databaseId": 50300866383,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-18T13:03:22Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50300866383",
+      "workflowName": "Waterline Auto-Stop & Replenish Controller"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-18T10:19:45Z",
+      "databaseId": 50274842145,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-18T10:20:36Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50274842145",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-18T06:43:04Z",
+      "databaseId": 50242211047,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-18T06:44:27Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50242211047",
+      "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-18T05:38:46Z",
       "databaseId": 50233808456,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-18T05:38:49Z",
+      "status": "completed",
+      "updatedAt": "2026-12-18T05:39:56Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50233808456",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2492,36 +2528,6 @@
       "updatedAt": "2026-12-17T21:23:10Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50160726822",
       "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-17T20:16:52Z",
-      "databaseId": 50148075105,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-17T20:18:06Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50148075105",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-17T18:59:14Z",
-      "databaseId": 50132549180,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-17T19:00:20Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50132549180",
-      "workflowName": "IG Slot 1: GlossQuote Tool Reel (09:11 EST)"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-17T17:58:09Z",
-      "databaseId": 50120164729,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-17T17:59:26Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50120164729",
-      "workflowName": "Waterline Auto-Stop & Replenish Controller"
     }
   ]
 }
