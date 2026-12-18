@@ -4,7 +4,8 @@
     "GQ_004_boxfit.mp4",
     "GQ_005_cart.mp4",
     "GQ_006_checksum.mp4",
-    "GQ_007_chunks.mp4"
+    "GQ_007_chunks.mp4",
+    "GQ_008_colors.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -154,6 +155,12 @@
       "item": "Claude Conjectures",
       "ig_media_id": "18432055279159020",
       "published_at_est": "2026-12-18T01:44:23.160861-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_008_colors.mp4",
+      "ig_media_id": "18104882696654031",
+      "published_at_est": "2026-12-18T13:52:52.685495-05:00"
     }
   ]
 }
