@@ -23,9 +23,17 @@
     "news_20261216_we-call-upon-congress-to-pro_carousel",
     "news_20261216_we-call-upon-congress-to-pro_reel",
     "news_20261216_rtings-discovers-tv-firmware_carousel",
-    "news_20261216_rtings-discovers-tv-firmware_reel"
+    "news_20261216_rtings-discovers-tv-firmware_reel",
+    "news_20261217_claude-conjectures_carousel"
   ],
-  "pending_news_reel": null,
+  "pending_news_reel": {
+    "prefix": "news_20261217_claude-conjectures",
+    "title": "Claude Conjectures",
+    "url": "https://www.anthropic.com/conjectures",
+    "video_url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20261217_claude-conjectures.mp4",
+    "caption": "Save this three-check filter for the next AI science headline 👇\n\n• Find the original dataset citation. Check whether the headline quietly claims more than the dataset covers.\n• Ask whether a simpler explanation, like a measurement artifact, could account for the pattern.\n• Before sharing, write down one result that would make you change your mind.\n\nSource: anthropic.com\n\nWhich gets you to trust a science story faster: a link to the data or a clear explanation of what would disprove it?\n\n#ClaudeConjectures #AIForScience #ScienceLiteracy #ResearchMethods",
+    "prepared_at_est": "2026-12-17T20:48:48.373554-05:00"
+  },
   "daily_done": {
     "2026-12-11": [
       "gq-reel",
@@ -140,6 +148,12 @@
       "item": "AI_006_whisper.mp4",
       "ig_media_id": "18131741974879655",
       "published_at_est": "2026-12-17T18:52:32.528663-05:00"
+    },
+    {
+      "slot": "news-carousel",
+      "item": "Claude Conjectures",
+      "ig_media_id": "17959854291308080",
+      "published_at_est": "2026-12-17T20:48:48.373581-05:00"
     }
   ]
 }
