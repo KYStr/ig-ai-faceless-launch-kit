@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:13:36Z",
+  "generated_at": "2026-12-19T05:19:11Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -416,12 +416,6 @@
           "drive_url": "https://drive.google.com/drive/folders/1HYe1OpupL3oRAdqFZFXYJexQWCJfEpWK",
           "in_vault": [
             {
-              "id": "AI_007_faster-whisper",
-              "title": "AI 007 faster-whisper",
-              "status": "mp4_ready",
-              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_007_faster-whisper.mp4"
-            },
-            {
               "id": "AI_008_crawl4ai",
               "title": "AI 008 crawl4ai",
               "status": "mp4_ready",
@@ -704,6 +698,12 @@
               "title": "AI 006 whisper",
               "status": "published",
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_006_whisper.mp4"
+            },
+            {
+              "id": "AI_007_faster-whisper",
+              "title": "AI 007 faster-whisper",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_007_faster-whisper.mp4"
             }
           ],
           "queued": [],
@@ -1065,6 +1065,12 @@
               "title": "news 20261217 claude-conjectures",
               "status": "published",
               "url": ""
+            },
+            {
+              "id": "news_20261218_gemini-helium_carousel",
+              "title": "news 20261218 gemini-helium",
+              "status": "published",
+              "url": ""
             }
           ],
           "queued": [],
@@ -1082,7 +1088,14 @@
           "schedule": "每日 20:19 EST (Slot 5)",
           "voice": "Fish Ethan (536d3a5e) · 1.12x",
           "drive_url": "https://drive.google.com/drive/folders/1v60TS4eg7qeKWzEcuWeiHEfglhgT1okN",
-          "in_vault": [],
+          "in_vault": [
+            {
+              "id": "news_20261218_gemini-helium",
+              "title": "Gemini Helium",
+              "status": "mp4_ready",
+              "url": ""
+            }
+          ],
           "published": [
             {
               "id": "news_20261216_we-call-upon-congress-to-pro_reel",
@@ -2269,6 +2282,20 @@
   "publish_history": [
     {
       "channel": "@agentkystr",
+      "slot": "news-carousel",
+      "item": "Gemini Helium",
+      "ig_media_id": "17930977674204886",
+      "published_at": "2026-12-18T20:44:18.332111-05:00"
+    },
+    {
+      "channel": "@agentkystr",
+      "slot": "published_ai",
+      "item": "AI_007_faster-whisper.mp4",
+      "ig_media_id": "18121409854817124",
+      "published_at": "2026-12-18T18:53:19.909314-05:00"
+    },
+    {
+      "channel": "@agentkystr",
       "slot": "ppt-carousel",
       "item": "CAR_005_rag-vs-long-context",
       "ig_media_id": "18119418137157298",
@@ -2425,11 +2452,51 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-19T05:18:52Z",
+      "databaseId": 50448134766,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-19T05:18:59Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50448134766",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-19T01:38:45Z",
+      "databaseId": 50426567437,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-19T01:44:23Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50426567437",
+      "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-19T00:05:46Z",
+      "databaseId": 50415408230,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-19T00:06:35Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50415408230",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-18T23:52:17Z",
+      "databaseId": 50413676224,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-18T23:53:25Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50413676224",
+      "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-18T22:12:34Z",
       "databaseId": 50399300928,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-18T22:12:44Z",
+      "status": "completed",
+      "updatedAt": "2026-12-18T22:13:47Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50399300928",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2502,46 +2569,6 @@
       "updatedAt": "2026-12-18T13:04:58Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50300866383",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-18T10:19:45Z",
-      "databaseId": 50274842145,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-18T10:20:36Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50274842145",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-18T06:43:04Z",
-      "databaseId": 50242211047,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-18T06:44:27Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50242211047",
-      "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-18T05:38:46Z",
-      "databaseId": 50233808456,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-18T05:39:56Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50233808456",
-      "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-18T05:28:33Z",
-      "databaseId": 50232501326,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-18T05:29:18Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50232501326",
-      "workflowName": "Update Live Production Monitor Snapshot"
     }
   ]
 }
