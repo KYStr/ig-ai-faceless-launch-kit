@@ -5,7 +5,8 @@
     "GQ_005_cart.mp4",
     "GQ_006_checksum.mp4",
     "GQ_007_chunks.mp4",
-    "GQ_008_colors.mp4"
+    "GQ_008_colors.mp4",
+    "GQ_009_csv.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -189,6 +190,12 @@
       "item": "Gemini Helium",
       "ig_media_id": "17919404088490969",
       "published_at_est": "2026-12-19T01:27:01.302793-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_009_csv.mp4",
+      "ig_media_id": "18121950782013927",
+      "published_at_est": "2026-12-19T13:23:32.112749-05:00"
     }
   ]
 }
