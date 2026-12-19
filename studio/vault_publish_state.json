@@ -29,16 +29,10 @@
     "news_20261216_rtings-discovers-tv-firmware_reel",
     "news_20261217_claude-conjectures_carousel",
     "news_20261217_claude-conjectures_reel",
-    "news_20261218_gemini-helium_carousel"
+    "news_20261218_gemini-helium_carousel",
+    "news_20261218_gemini-helium_reel"
   ],
-  "pending_news_reel": {
-    "prefix": "news_20261218_gemini-helium",
-    "title": "Gemini Helium",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-    "video_url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20261218_gemini-helium.mp4",
-    "caption": "Save this for your first Helium pilot 👇\n\n• Replay the same 20 sanitized tasks against your current model. Keep prompts, tool permissions, and retry limits fixed.\n• Price the whole run: Helium lists $1.50 per million input tokens and $7.50 per million output tokens. Include retries and grade cost per accepted result.\n• For automation, grade the final state, not the model’s explanation. Verify that the right record changed exactly once.\n• Before expanding rollout, repeat the pilot at your normal concurrency and track p95 completion time and timeouts.\n\nSource: blog.google\n\nWhich failure would stop your rollout even if every benchmark improved?\n\n#GeminiHelium #GeminiAPI #AIAgents #LLMEvaluation #WorkflowAutomation",
-    "prepared_at_est": "2026-12-18T20:44:18.332081-05:00"
-  },
+  "pending_news_reel": null,
   "daily_done": {
     "2026-12-11": [
       "gq-reel",
@@ -189,6 +183,12 @@
       "item": "Gemini Helium",
       "ig_media_id": "17930977674204886",
       "published_at_est": "2026-12-18T20:44:18.332111-05:00"
+    },
+    {
+      "slot": "news-reel",
+      "item": "Gemini Helium",
+      "ig_media_id": "17919404088490969",
+      "published_at_est": "2026-12-19T01:27:01.302793-05:00"
     }
   ]
 }
