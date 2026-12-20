@@ -15,7 +15,8 @@
     "AI_005_llama-cpp.mp4",
     "AI_006_whisper.mp4",
     "AI_007_faster-whisper.mp4",
-    "AI_008_crawl4ai.mp4"
+    "AI_008_crawl4ai.mp4",
+    "AI_009_firecrawl.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -210,6 +211,12 @@
       "item": "GQ_010_cuts.mp4",
       "ig_media_id": "17956274070347309",
       "published_at_est": "2026-12-20T13:21:07.703812-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_009_firecrawl.mp4",
+      "ig_media_id": "17970013515253365",
+      "published_at_est": "2026-12-20T18:50:22.173262-05:00"
     }
   ]
 }
