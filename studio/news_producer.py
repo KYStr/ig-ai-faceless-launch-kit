@@ -186,7 +186,7 @@ Return STRICT JSON ONLY:
   ],
   "slide5_headline": "Stay Ahead Of The AI Curve",
   "slide5_takeaway": "1-sentence sharp bottom line (<= 110 chars)",
-  "caption": "COMPLEMENTARY Instagram caption (120-180 words) that adds EXTRA analysis, builder action steps, and source link ({assets['url']}) NOT verbatim repeated from the slides. End with Save/Follow CTA + 5 niche hashtags."
+  "caption": "COMPLEMENTARY Instagram caption (120-180 words) that adds EXTRA analysis, builder action steps, and a plain-text source credit ({assets['source_label']}) NOT verbatim repeated from the slides. NEVER include any http://, https://, github.com, or raw URLs in the Instagram caption (they are unclickable on IG and trigger Meta cybersecurity false positives). End with Save/Follow CTA + 5 niche hashtags."
 }}"""
 
     raw = call_gpt62(

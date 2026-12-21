@@ -60,10 +60,126 @@ def ig_creds() -> tuple[str, str, str]:
     return f"https://graph.facebook.com/{api_ver}", ig_user_id, token
 
 
+def sanitize_ig_caption(caption: str) -> str:
+    """
+    Pre-publish Meta Cybersecurity / Anti-Malware safety filter.
+    Instagram captions do not render clickable links, while raw `http(s)://` and `github.com/...`
+    URLs frequently trigger Meta's automated Cybersecurity/Malware false-positive removals.
+    Rewrites all raw URLs and bare repo/tool domains into clean plain-text source attributions.
+    """
+    from urllib.parse import urlparse
+
+    if not caption:
+        return ""
+
+    text = caption
+
+    # 1. Handle explicit `Source: github.com (https://github.com/owner/repo)` or `Source: github.com (owner/repo)`
+    def _gh_source_repl(m: re.Match) -> str:
+        owner = m.group(1)
+        repo = m.group(2).rstrip(").,;:")
+        return f"Source: GitHub — {owner}/{repo} (open-source)"
+
+    text = re.sub(
+        r"Source:\s*(?:https?://)?(?:www\.)?github\.com\s*\(\s*(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)[^\)]*\)",
+        _gh_source_repl,
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r"Source:\s*(?:https?://)?(?:www\.)?github\.com\s*\(\s*([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)\s*\)",
+        _gh_source_repl,
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    # 2. Handle any remaining raw `https://github.com/owner/repo...` (inside parens or standalone)
+    def _gh_url_repl(m: re.Match) -> str:
+        owner = m.group(1)
+        repo = m.group(2).rstrip(").,;:")
+        return f"GitHub ({owner}/{repo})"
+
+    text = re.sub(
+        r"\(\s*https?://(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)[^\s\)]*\s*\)",
+        lambda m: f"(GitHub: {m.group(1)}/{m.group(2).rstrip(').,;:')})",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r"https?://(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)[^\s\)]*",
+        _gh_url_repl,
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    # 3. Handle GlossQuote tool URLs or bare subdomains (e.g. cart.glossquote.com)
+    text = re.sub(
+        r"(?:https?://)?[a-z0-9-]+\.glossquote\.com[^\s\)]*",
+        "GlossQuote (link in bio)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r"(?:https?://)?(?:www\.)?glossquote\.com[^\s\)]*",
+        "GlossQuote (link in bio)",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    # 4. Handle any other `http(s)://...` URL -> clean plain-text publisher name (zero protocol/TLD path)
+    KNOWN_PUBLISHERS = {
+        "simonwillison.net": "Simon Willison's Weblog",
+        "openintelligence.foundation": "Open Intelligence Foundation",
+        "openai.com": "OpenAI",
+        "anthropic.com": "Anthropic",
+        "huggingface.co": "Hugging Face",
+        "arxiv.org": "arXiv",
+        "techcrunch.com": "TechCrunch",
+        "theverge.com": "The Verge",
+        "wired.com": "WIRED",
+        "ollama.com": "Ollama",
+        "github.com": "GitHub",
+    }
+
+    def _generic_url_repl(m: re.Match) -> str:
+        raw_url = m.group(0).rstrip(".,;:)")
+        try:
+            host = (urlparse(raw_url).netloc or "").lower().removeprefix("www.")
+        except Exception:
+            host = ""
+        if host in KNOWN_PUBLISHERS:
+            return KNOWN_PUBLISHERS[host]
+        if host:
+            stem = host.rsplit(".", 1)[0] if "." in host else host
+            return stem.replace("-", " ").replace(".", " ").title()
+        return ""
+
+    text = re.sub(r"https?://[^\s\)\]>]+", _generic_url_repl, text, flags=re.IGNORECASE)
+
+    # 5. Clean any bare `github.com/owner/repo` or `github.com` leftovers
+    text = re.sub(
+        r"\b(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)[^\s\)]*",
+        _gh_url_repl,
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(r"\b(?:www\.)?github\.com\b", "GitHub", text, flags=re.IGNORECASE)
+
+    # 6. Clean redundant artifacts (e.g., `GitHub (GitHub: ...)` or empty parens)
+    text = re.sub(r"GitHub\s*\(GitHub:\s*([^\)]+)\)", r"GitHub — \1", text)
+    text = re.sub(r"\(\s*\)", "", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
 def publish_reel_url(video_url: str, caption: str, dry_run: bool = False) -> str:
+    safe_caption = sanitize_ig_caption(caption)
+    if safe_caption != (caption or "").strip():
+        print("  [CAPTION GUARD] Sanitized raw URL(s) from Reel caption before publish.", flush=True)
     print(f"  [IG REEL] video_url={video_url}", flush=True)
     if dry_run:
-        print(f"  [DRY-RUN] Caption preview: {caption[:120]}...", flush=True)
+        print(f"  [DRY-RUN] Caption preview: {safe_caption[:160]}...", flush=True)
         return "DRY_RUN_REEL_ID"
     api_base, ig_user_id, token = ig_creds()
     created = graph_request(
@@ -72,7 +188,7 @@ def publish_reel_url(video_url: str, caption: str, dry_run: bool = False) -> str
         {
             "media_type": "REELS",
             "video_url": video_url,
-            "caption": caption,
+            "caption": safe_caption,
             "share_to_feed": "true",
             "access_token": token,
         },
@@ -91,9 +207,12 @@ def publish_reel_url(video_url: str, caption: str, dry_run: bool = False) -> str
 
 
 def publish_carousel_urls(image_urls: list[str], caption: str, dry_run: bool = False) -> str:
+    safe_caption = sanitize_ig_caption(caption)
+    if safe_caption != (caption or "").strip():
+        print("  [CAPTION GUARD] Sanitized raw URL(s) from Carousel caption before publish.", flush=True)
     print(f"  [IG CAROUSEL] {len(image_urls)} slides: {image_urls[0]} ...", flush=True)
     if dry_run:
-        print(f"  [DRY-RUN] Caption preview: {caption[:120]}...", flush=True)
+        print(f"  [DRY-RUN] Caption preview: {safe_caption[:160]}...", flush=True)
         return "DRY_RUN_CAROUSEL_ID"
     api_base, ig_user_id, token = ig_creds()
     child_ids: list[str] = []
@@ -116,7 +235,7 @@ def publish_carousel_urls(image_urls: list[str], caption: str, dry_run: bool = F
         {
             "media_type": "CAROUSEL",
             "children": ",".join(child_ids),
-            "caption": caption,
+            "caption": safe_caption,
             "access_token": token,
         },
     )
