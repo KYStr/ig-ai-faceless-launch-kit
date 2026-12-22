@@ -16,7 +16,8 @@
     "AI_006_whisper.mp4",
     "AI_007_faster-whisper.mp4",
     "AI_008_crawl4ai.mp4",
-    "AI_009_firecrawl.mp4"
+    "AI_009_firecrawl.mp4",
+    "AI_010_playwright.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -217,6 +218,12 @@
       "item": "AI_009_firecrawl.mp4",
       "ig_media_id": "17970013515253365",
       "published_at_est": "2026-12-20T18:50:22.173262-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_010_playwright.mp4",
+      "ig_media_id": "18004283460028962",
+      "published_at_est": "2026-12-21T21:24:35.878795-05:00"
     }
   ]
 }
