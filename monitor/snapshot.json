@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:56:53Z",
+  "generated_at": "2026-12-22T00:50:54Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2486,11 +2486,51 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-22T00:50:11Z",
+      "databaseId": 50938858968,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-22T00:50:17Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50938858968",
+      "workflowName": "Waterline Auto-Stop & Replenish Controller"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-22T00:02:18Z",
+      "databaseId": 50931001762,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-22T00:03:18Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50931001762",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-21T23:40:26Z",
+      "databaseId": 50927407800,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-21T23:41:32Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50927407800",
+      "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-21T22:03:13Z",
+      "databaseId": 50909906750,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-21T22:03:59Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50909906750",
+      "workflowName": "IG Slot 1: GlossQuote Tool Reel (09:11 EST)"
+    },
+    {
+      "conclusion": "success",
       "createdAt": "2026-12-21T17:56:32Z",
       "databaseId": 50863450078,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-21T17:56:40Z",
+      "status": "completed",
+      "updatedAt": "2026-12-21T17:57:00Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50863450078",
       "workflowName": "Update Live Production Monitor Snapshot"
     },
@@ -2562,46 +2602,6 @@
       "status": "completed",
       "updatedAt": "2026-12-21T05:46:16Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50737705193",
-      "workflowName": "Update Live Production Monitor Snapshot"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-21T01:31:23Z",
-      "databaseId": 50708036680,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-21T01:36:43Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50708036680",
-      "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-21T01:27:58Z",
-      "databaseId": 50707652387,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-21T01:29:03Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50707652387",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-20T23:49:06Z",
-      "databaseId": 50696879262,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-20T23:50:29Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50696879262",
-      "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-20T23:37:16Z",
-      "databaseId": 50695721406,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-20T23:37:41Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50695721406",
       "workflowName": "Update Live Production Monitor Snapshot"
     }
   ]
