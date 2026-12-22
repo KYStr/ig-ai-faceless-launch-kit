@@ -7,7 +7,8 @@
     "GQ_007_chunks.mp4",
     "GQ_008_colors.mp4",
     "GQ_009_csv.mp4",
-    "GQ_010_cuts.mp4"
+    "GQ_010_cuts.mp4",
+    "GQ_011_date.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -224,6 +225,12 @@
       "item": "AI_010_playwright.mp4",
       "ig_media_id": "18004283460028962",
       "published_at_est": "2026-12-21T21:24:35.878795-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_011_date.mp4",
+      "ig_media_id": "18081764780726933",
+      "published_at_est": "2026-12-22T15:25:57.762176-05:00"
     }
   ]
 }
