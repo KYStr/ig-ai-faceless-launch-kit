@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:05:34Z",
+  "generated_at": "2026-12-23T19:02:38Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2507,11 +2507,31 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-23T19:02:18Z",
+      "databaseId": 51413754833,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-23T19:02:26Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51413754833",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-23T15:30:14Z",
+      "databaseId": 51369388680,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-23T15:31:47Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51369388680",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-23T14:04:32Z",
       "databaseId": 51351176957,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-23T14:04:39Z",
+      "status": "completed",
+      "updatedAt": "2026-12-23T14:05:49Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51351176957",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2604,26 +2624,6 @@
       "updatedAt": "2026-12-22T23:21:47Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51196451545",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-22T22:12:05Z",
-      "databaseId": 51183303839,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-22T22:13:36Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51183303839",
-      "workflowName": "IG Slot 2: PPT Knowledge Carousel (12:23 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-22T20:40:23Z",
-      "databaseId": 51164458682,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-22T20:41:25Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51164458682",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
     }
   ]
 }
