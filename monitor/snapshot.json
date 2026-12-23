@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:21:36Z",
+  "generated_at": "2026-12-23T00:31:56Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2500,11 +2500,21 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-23T00:31:15Z",
+      "databaseId": 51208975282,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-23T00:31:35Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51208975282",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-22T23:20:52Z",
       "databaseId": 51196451545,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-22T23:21:00Z",
+      "status": "completed",
+      "updatedAt": "2026-12-22T23:21:47Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/51196451545",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2607,16 +2617,6 @@
       "updatedAt": "2026-12-22T03:35:08Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50963527554",
       "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-22T02:22:52Z",
-      "databaseId": 50953377051,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-22T02:24:42Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/50953377051",
-      "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
     }
   ]
 }
