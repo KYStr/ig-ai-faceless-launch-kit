@@ -9,7 +9,8 @@
     "GQ_009_csv.mp4",
     "GQ_010_cuts.mp4",
     "GQ_011_date.mp4",
-    "GQ_012_decide.mp4"
+    "GQ_012_decide.mp4",
+    "GQ_013_diff.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -252,6 +253,12 @@
       "item": "AI_012_crewai.mp4",
       "ig_media_id": "18023276651746181",
       "published_at_est": "2026-12-23T19:47:06.957326-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_013_diff.mp4",
+      "ig_media_id": "18122386013606630",
+      "published_at_est": "2026-12-24T14:59:16.197961-05:00"
     }
   ]
 }
