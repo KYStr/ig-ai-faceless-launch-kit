@@ -20,7 +20,8 @@
     "AI_008_crawl4ai.mp4",
     "AI_009_firecrawl.mp4",
     "AI_010_playwright.mp4",
-    "AI_011_langgraph.mp4"
+    "AI_011_langgraph.mp4",
+    "AI_012_crewai.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -245,6 +246,12 @@
       "item": "GQ_012_decide.mp4",
       "ig_media_id": "18149037994591783",
       "published_at_est": "2026-12-23T14:58:14.813602-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_012_crewai.mp4",
+      "ig_media_id": "18023276651746181",
+      "published_at_est": "2026-12-23T19:47:06.957326-05:00"
     }
   ]
 }
