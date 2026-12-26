@@ -24,7 +24,8 @@
     "AI_010_playwright.mp4",
     "AI_011_langgraph.mp4",
     "AI_012_crewai.mp4",
-    "AI_013_autogen.mp4"
+    "AI_013_autogen.mp4",
+    "AI_014_pydantic-ai.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -273,6 +274,12 @@
       "item": "GQ_014_duplicates.mp4",
       "ig_media_id": "17965549959266907",
       "published_at_est": "2026-12-25T14:50:01.960994-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_014_pydantic-ai.mp4",
+      "ig_media_id": "18125446141992381",
+      "published_at_est": "2026-12-25T19:34:17.518789-05:00"
     }
   ]
 }
