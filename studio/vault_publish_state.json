@@ -26,7 +26,8 @@
     "AI_011_langgraph.mp4",
     "AI_012_crewai.mp4",
     "AI_013_autogen.mp4",
-    "AI_014_pydantic-ai.mp4"
+    "AI_014_pydantic-ai.mp4",
+    "AI_015_smolagents.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -287,6 +288,12 @@
       "item": "GQ_015_file-bundles.mp4",
       "ig_media_id": "18143126731709952",
       "published_at_est": "2026-12-26T13:52:03.965997-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_015_smolagents.mp4",
+      "ig_media_id": "18123522376794156",
+      "published_at_est": "2026-12-26T19:00:31.352470-05:00"
     }
   ]
 }
