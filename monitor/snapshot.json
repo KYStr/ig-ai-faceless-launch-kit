@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:30:08Z",
+  "generated_at": "2026-12-28T06:44:55Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -416,12 +416,6 @@
           "drive_url": "https://drive.google.com/drive/folders/1HYe1OpupL3oRAdqFZFXYJexQWCJfEpWK",
           "in_vault": [
             {
-              "id": "AI_016_agno",
-              "title": "AI 016 agno",
-              "status": "mp4_ready",
-              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_016_agno.mp4"
-            },
-            {
               "id": "AI_017_cline",
               "title": "AI 017 cline",
               "status": "mp4_ready",
@@ -704,6 +698,12 @@
               "title": "AI 015 smolagents",
               "status": "published",
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_015_smolagents.mp4"
+            },
+            {
+              "id": "AI_016_agno",
+              "title": "AI 016 agno",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_016_agno.mp4"
             }
           ],
           "queued": [],
@@ -2281,6 +2281,13 @@
   "publish_history": [
     {
       "channel": "@agentkystr",
+      "slot": "published_ai",
+      "item": "AI_016_agno.mp4",
+      "ig_media_id": "18097676942217970",
+      "published_at": "2026-12-27T19:14:22.469170-05:00"
+    },
+    {
+      "channel": "@agentkystr",
       "slot": "published_gq",
       "item": "GQ_016_focus.mp4",
       "ig_media_id": "18227628514349891",
@@ -2551,23 +2558,56 @@
       "item": "AI_003_open-webui.mp4",
       "ig_media_id": "18228701446352514",
       "published_at": "2026-12-15T04:50:24.073383-05:00"
-    },
-    {
-      "channel": "@agentkystr",
-      "slot": "ppt-carousel",
-      "item": "CAR_001_mcp-explained",
-      "ig_media_id": "18110550854206123",
-      "published_at": "2026-12-11T00:18:19-05:00"
     }
   ],
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-28T06:44:33Z",
+      "databaseId": 52241888911,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-28T06:44:41Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52241888911",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-28T02:21:05Z",
+      "databaseId": 52208823393,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-28T02:26:51Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52208823393",
+      "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-28T00:34:35Z",
+      "databaseId": 52195880704,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-28T00:35:39Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52195880704",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-28T00:13:28Z",
+      "databaseId": 52193297612,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-28T00:14:27Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52193297612",
+      "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-27T22:28:56Z",
       "databaseId": 52181308571,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-27T22:29:11Z",
+      "status": "completed",
+      "updatedAt": "2026-12-27T22:30:23Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52181308571",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2640,46 +2680,6 @@
       "updatedAt": "2026-12-27T13:41:23Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52117040179",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-27T09:12:02Z",
-      "databaseId": 52086294358,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-27T09:12:45Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52086294358",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-27T07:21:11Z",
-      "databaseId": 52074412544,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-27T07:21:31Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52074412544",
-      "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-27T06:03:11Z",
-      "databaseId": 52066339885,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-27T06:04:26Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52066339885",
-      "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-27T05:51:23Z",
-      "databaseId": 52065159827,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-27T05:51:46Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52065159827",
-      "workflowName": "Update Live Production Monitor Snapshot"
     }
   ]
 }
