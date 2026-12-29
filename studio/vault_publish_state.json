@@ -14,7 +14,8 @@
     "GQ_014_duplicates.mp4",
     "GQ_015_file-bundles.mp4",
     "GQ_016_focus.mp4",
-    "GQ_017_grades.mp4"
+    "GQ_017_grades.mp4",
+    "GQ_018_groups.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -322,6 +323,12 @@
       "item": "AI_017_cline.mp4",
       "ig_media_id": "18113769806572200",
       "published_at_est": "2026-12-28T22:12:52.123719-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_018_groups.mp4",
+      "ig_media_id": "18137488954702632",
+      "published_at_est": "2026-12-29T16:12:15.012395-05:00"
     }
   ]
 }
