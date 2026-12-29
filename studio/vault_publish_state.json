@@ -30,7 +30,8 @@
     "AI_013_autogen.mp4",
     "AI_014_pydantic-ai.mp4",
     "AI_015_smolagents.mp4",
-    "AI_016_agno.mp4"
+    "AI_016_agno.mp4",
+    "AI_017_cline.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -315,6 +316,12 @@
       "item": "GQ_017_grades.mp4",
       "ig_media_id": "18082814669452354",
       "published_at_est": "2026-12-28T18:49:12.681562-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_017_cline.mp4",
+      "ig_media_id": "18113769806572200",
+      "published_at_est": "2026-12-28T22:12:52.123719-05:00"
     }
   ]
 }
