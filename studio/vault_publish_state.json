@@ -32,7 +32,8 @@
     "AI_014_pydantic-ai.mp4",
     "AI_015_smolagents.mp4",
     "AI_016_agno.mp4",
-    "AI_017_cline.mp4"
+    "AI_017_cline.mp4",
+    "AI_018_aider.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -329,6 +330,12 @@
       "item": "GQ_018_groups.mp4",
       "ig_media_id": "18137488954702632",
       "published_at_est": "2026-12-29T16:12:15.012395-05:00"
+    },
+    {
+      "slot": "published_ai",
+      "item": "AI_018_aider.mp4",
+      "ig_media_id": "18062083043583789",
+      "published_at_est": "2026-12-29T20:34:52.547493-05:00"
     }
   ]
 }
