@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T06:54:57Z",
+  "generated_at": "2026-12-31T16:28:52Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2563,11 +2563,51 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2026-12-31T16:28:21Z",
+      "databaseId": 52999641152,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2026-12-31T16:28:24Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52999641152",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-31T15:58:05Z",
+      "databaseId": 52995083257,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-31T15:58:55Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52995083257",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-31T07:59:34Z",
+      "databaseId": 52927588458,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-31T07:59:55Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52927588458",
+      "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-31T07:40:59Z",
+      "databaseId": 52925255717,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2026-12-31T07:42:02Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52925255717",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "failure",
       "createdAt": "2026-12-31T06:54:07Z",
       "databaseId": 52919238590,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2026-12-31T06:54:15Z",
+      "status": "completed",
+      "updatedAt": "2026-12-31T06:55:07Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52919238590",
       "workflowName": "Waterline Auto-Stop & Replenish Controller"
     },
@@ -2640,46 +2680,6 @@
       "updatedAt": "2026-12-30T20:47:48Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52836673671",
       "workflowName": "IG Slot 1: GlossQuote Tool Reel (09:11 EST)"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-30T19:44:57Z",
-      "databaseId": 52826400429,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-30T19:46:44Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52826400429",
-      "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-30T19:01:26Z",
-      "databaseId": 52818914060,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-30T19:02:49Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52818914060",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-30T16:11:30Z",
-      "databaseId": 52788698704,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-30T16:11:56Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52788698704",
-      "workflowName": "Update Live Production Monitor Snapshot"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-30T11:32:48Z",
-      "databaseId": 52741213166,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-30T11:33:35Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52741213166",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
     }
   ]
 }
