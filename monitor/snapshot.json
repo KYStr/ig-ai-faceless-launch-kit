@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:26:05Z",
+  "generated_at": "2027-01-01T07:18:46Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2563,11 +2563,51 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2027-01-01T07:18:03Z",
+      "databaseId": 53105888438,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2027-01-01T07:18:06Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53105888438",
+      "workflowName": "Waterline Auto-Stop & Replenish Controller"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2027-01-01T03:10:37Z",
+      "databaseId": 53080406160,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2027-01-01T03:14:58Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53080406160",
+      "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2027-01-01T02:26:28Z",
+      "databaseId": 53075733488,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2027-01-01T02:27:20Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53075733488",
+      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2027-01-01T01:37:44Z",
+      "databaseId": 53070322035,
+      "event": "schedule",
+      "status": "completed",
+      "updatedAt": "2027-01-01T01:38:02Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53070322035",
+      "workflowName": "IG Slot 3: AI Tool Reel (15:37 EST)"
+    },
+    {
+      "conclusion": "success",
       "createdAt": "2027-01-01T01:25:40Z",
       "databaseId": 53068964095,
       "event": "schedule",
-      "status": "in_progress",
-      "updatedAt": "2027-01-01T01:25:48Z",
+      "status": "completed",
+      "updatedAt": "2027-01-01T01:26:12Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53068964095",
       "workflowName": "Update Live Production Monitor Snapshot"
     },
@@ -2640,46 +2680,6 @@
       "updatedAt": "2026-12-31T07:59:55Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52927588458",
       "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-31T07:40:59Z",
-      "databaseId": 52925255717,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-31T07:42:02Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52925255717",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-31T06:54:07Z",
-      "databaseId": 52919238590,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-31T06:55:07Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52919238590",
-      "workflowName": "Waterline Auto-Stop & Replenish Controller"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-31T06:31:02Z",
-      "databaseId": 52916346420,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-31T06:31:29Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52916346420",
-      "workflowName": "Update Live Production Monitor Snapshot"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2026-12-31T03:00:36Z",
-      "databaseId": 52890535100,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2026-12-31T03:05:43Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/52890535100",
-      "workflowName": "IG Slot 4: Real-Source AI News Carousel + Prep Reel (17:41 EST)"
     }
   ]
 }
