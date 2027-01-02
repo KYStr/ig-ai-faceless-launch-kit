@@ -25,7 +25,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 from playwright.sync_api import sync_playwright
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -49,6 +49,36 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+
+
+def normalize_brand_spelling(text: str) -> str:
+    """Fix common AI brand spacing typos (e.g. 'Open AI' -> 'OpenAI')."""
+    if not isinstance(text, str) or not text:
+        return text
+    text = re.sub(r"\bOpen\s+AI\b", "OpenAI", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bChat\s+GPT\b", "ChatGPT", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bGit\s+Hub\b", "GitHub", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bDeep\s+Mind\b", "DeepMind", text, flags=re.IGNORECASE)
+    return text
+
+
+def _normalize_nested_strings(obj):
+    if isinstance(obj, str):
+        return normalize_brand_spelling(obj)
+    if isinstance(obj, list):
+        return [_normalize_nested_strings(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _normalize_nested_strings(v) for k, v in obj.items()}
+    return obj
+
+
+def _write_blurred_backdrop(src_path: str | Path, dst_path: Path, radius: int = 16) -> None:
+    """Create a softly blurred, slightly darkened full-bleed backdrop so raw news text never clashes behind cards."""
+    with Image.open(src_path) as im:
+        rgb = im.convert("RGB")
+        blurred = rgb.filter(ImageFilter.GaussianBlur(radius=radius))
+        dimmed = ImageEnhance.Brightness(blurred).enhance(0.68)
+        dimmed.save(dst_path, format="JPEG", quality=90)
 
 
 def extract_real_news_assets(url: str, work_dir: Path) -> dict:
@@ -186,7 +216,7 @@ Return STRICT JSON ONLY:
   ],
   "slide5_headline": "Stay Ahead Of The AI Curve",
   "slide5_takeaway": "1-sentence sharp bottom line (<= 110 chars)",
-  "caption": "COMPLEMENTARY Instagram caption (120-180 words) that adds EXTRA analysis, builder action steps, and a plain-text source credit ({assets['source_label']}) NOT verbatim repeated from the slides. NEVER include any http://, https://, github.com, or raw URLs in the Instagram caption (they are unclickable on IG and trigger Meta cybersecurity false positives). End with Save/Follow CTA + 5 niche hashtags."
+  "caption": "COMPLEMENTARY Instagram caption (120-180 words) that adds EXTRA analysis, builder action steps, and a plain-text source credit ({assets['source_label']}) NOT verbatim repeated from the slides. Always spell brand names accurately (e.g. OpenAI, never 'Open AI'; ChatGPT, GitHub). NEVER include any http://, https://, github.com, or raw URLs in the Instagram caption (they are unclickable on IG and trigger Meta cybersecurity false positives). End with Save/Follow CTA + 5 niche hashtags."
 }}"""
 
     raw = call_gpt62(
@@ -195,7 +225,7 @@ Return STRICT JSON ONLY:
         expect_json=True,
     )
     m = re.search(r"\{.*\}", raw, re.DOTALL)
-    data = json.loads(m.group(0) if m else raw)
+    data = _normalize_nested_strings(json.loads(m.group(0) if m else raw))
 
     accent = data.get("accent_hex", "#38bdf8")
     source_lbl = html_lib.escape(assets["source_label"])
@@ -210,7 +240,8 @@ Return STRICT JSON ONLY:
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
       width: 1080px; height: 1350px; overflow: hidden;
-      background: radial-gradient(circle at 85% 12%, {accent}22 0%, #090d16 48%, #05070c 100%);
+      background: linear-gradient(180deg, #0b101b 0%, #070b13 54%, #05070c 100%);
+      border-top: 6px solid {accent};
       color: #f8fafc; font-family: 'Inter', 'DejaVu Sans', system-ui, sans-serif;
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 64px 68px 56px 68px;
@@ -364,8 +395,17 @@ Return STRICT JSON ONLY:
     return out_paths, data["caption"]
 
 
-def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True) -> dict:
+def produce_news_pair(
+    title: str,
+    url: str,
+    slug: str,
+    render_video: bool = True,
+    make_reel: bool | None = None,
+) -> dict:
     """Produce BOTH a Real-Source News Reel + Real-Source News 5-Slide PPT Carousel."""
+    if make_reel is not None:
+        render_video = bool(make_reel)
+    title = normalize_brand_spelling(title)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
     work_dir = NEWS_OUT_DIR / f"news_{ts}_{slug}"
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -379,7 +419,9 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
 
     # 2. Generate 5-Slide News PPT Carousel (uses real_news_photo.jpg + real_article_card.jpg!)
     slides, carousel_caption = generate_news_carousel_slides(work_dir, title, assets)
-    (work_dir / "carousel_caption.txt").write_text(carousel_caption, encoding="utf-8")
+    carousel_caption = normalize_brand_spelling(carousel_caption)
+    carousel_caption_path = work_dir / "carousel_caption.txt"
+    carousel_caption_path.write_text(carousel_caption, encoding="utf-8")
     print(f"  [News Carousel] Rendered {len(slides)} slides (1080x1350) with real source assets!", flush=True)
 
     # 3. Generate Real-Source News Reel (V4.0 Iron Shell + Real Photo/Screenshot + Source Credit!)
@@ -399,19 +441,24 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
         f"`real_article_card.jpg`) inside a crisp editorial news frame inside `#creative-stage`!\n"
         f"- Every real image/screenshot frame MUST include a visible bottom-right credit pill reading `{source_lbl}`!\n"
         f"- Use HTML Flexbox for all labels/badges/callouts (never fixed-width SVG text boxes).\n"
+        f"- Always spell brand names accurately: OpenAI (never 'Open AI'), ChatGPT, GitHub.\n"
+        f"- Avoid bright corner radial-gradient glare overlays; keep the background clean, dark, and legible.\n"
         f"ARTICLE EXCERPT:\n{assets['article_excerpt'][:1500]}"
     )
 
-    sb = generate_v40_storyboard(title, url, assets["domain"], "news-reel", assets["article_excerpt"][:2000], extra_context=extra_ctx)
+    sb = _normalize_nested_strings(
+        generate_v40_storyboard(title, url, assets["domain"], "news-reel", assets["article_excerpt"][:2000], extra_context=extra_ctx)
+    )
     (work_dir / "storyboard_v40.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Use real press photo / live article screenshot as primary L2 assets (fallback to gpt-image-2.6-flare if missing)
+    # Use softly blurred real press photo / article screenshot as L2 ambient backdrops
+    # (foreground `real_news_photo.jpg` & `real_article_card.jpg` remain razor-sharp!)
     if assets.get("real_photo_path"):
-        shutil.copy2(assets["real_photo_path"], work_dir / "l2_scene_1.jpg")
+        _write_blurred_backdrop(assets["real_photo_path"], work_dir / "l2_scene_1.jpg", radius=16)
     else:
         generate_l2_openai_image(sb.get("image_prompt_1", title), work_dir / "l2_scene_1.jpg")
     if assets.get("real_card_path"):
-        shutil.copy2(assets["real_card_path"], work_dir / "l2_scene_2.jpg")
+        _write_blurred_backdrop(assets["real_card_path"], work_dir / "l2_scene_2.jpg", radius=18)
     else:
         generate_l2_openai_image(sb.get("image_prompt_2", title), work_dir / "l2_scene_2.jpg")
 
@@ -430,6 +477,10 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
             work_dir, sb, al, source_domain=assets["domain"], mode="news-reel",
             width=1080, height=1920, prev_error=last_err,
         )
+        bundle = {
+            k: normalize_brand_spelling(v) if isinstance(v, str) else v
+            for k, v in bundle.items()
+        }
         html_path = assemble_v40_shell_html(work_dir, sb, al, bundle, width=1080, height=1920)
         try:
             smoke_test_v40_stage(html_path, al["beat_starts"], al["duration"], 1080, 1920)
@@ -453,7 +504,8 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
                 pg.screenshot(path=str(work_dir / f"news_reel_b{bi}.jpg"), type="jpeg", quality=90)
             br.close()
 
-    (work_dir / "reel_caption.txt").write_text(sb["caption"], encoding="utf-8")
+    reel_caption_path = work_dir / "reel_caption.txt"
+    reel_caption_path.write_text(normalize_brand_spelling(sb["caption"]), encoding="utf-8")
 
     mp4_path = work_dir / f"news_{slug}.mp4"
     if render_video and html_path is not None:
@@ -463,10 +515,16 @@ def produce_news_pair(title: str, url: str, slug: str, render_video: bool = True
         )
         print(f"  [News Reel] Rendered broadcast MP4 -> {mp4_path}", flush=True)
 
+    mp4_str = str(mp4_path) if mp4_path.exists() else None
+    slide_strs = [str(s) for s in slides]
     return {
         "work_dir": str(work_dir),
-        "slides": [str(s) for s in slides],
-        "mp4": str(mp4_path) if mp4_path.exists() else None,
+        "slides": slide_strs,
+        "carousel_slides": slide_strs,
+        "carousel_caption": str(carousel_caption_path),
+        "mp4": mp4_str,
+        "reel_mp4": mp4_str,
+        "reel_caption": str(reel_caption_path),
         "source_label": source_lbl,
     }
 

@@ -294,7 +294,7 @@ RETURN STRICT JSON ONLY:
     {{"id": "beat_5", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}},
     {{"id": "beat_6", "bg_slot": 2, "spoken": "...", "visual_concept": "..."}}
   ],
-  "caption": "Resonant US English IG Reel caption (90-140 words) extending the insight with 1-2 copy-paste scripts, NOT repeating the script word-for-word, ending with a save/share CTA + 5 niche hashtags."
+  "caption": "Resonant US English IG Reel caption (90-140 words) extending the insight with 1-2 copy-paste scripts, NOT repeating the script word-for-word, ending with a save/share CTA, a 1-line psychoeducational disclaimer ('Educational relationship psychology content — not a substitute for licensed therapy.'), and 5 niche hashtags."
 }}"""
 
     elif pl == "rel_story":
@@ -390,9 +390,9 @@ STRICT DESIGN, TONE & COMPLIANCE RULES:
 7. EXACT 7-SLIDE ARC:
    - Slide 1 (COVER): `.cover-badge` (e.g. `10-MIN MONEY AUDIT`), punchy `h1.hero` (<= 8 words), sharp `p.lead` subtitle.
    - Slides 2–5: One clear decision step, math rule, script, or checklist item per slide using `.card-q` / `.card-alert` / `.card-action`.
-   - Slide 6 (REAL COMPARISON / SCENARIO TABLE): 3 crisp real-world scenarios or before/after comparisons using `.cond-line` (smaller gray condition) + `.split-row` (bold dark action + `.mono` numbers).
-   - Slide 7 (ONE-ACTION CHECKLIST + CTA): 3 crisp `.check-item` steps you can finish in 10 minutes + `.card-action` Save/Follow CTA mentioning `{brand}` + `<p class="tiny-disclaimer">{fin_mod.SHORT_DISCLAIMER}</p>`.
-8. CAPTION ALIGNMENT: `caption` MUST mirror the EXACT topic & steps of these 7 slides, list verified sources in the caption (NOT in slide footers), include full educational disclaimer + 5 US personal finance hashtags.
+   - Slide 6 (REAL COMPARISON / SCENARIO TABLE): 3 crisp real-world scenarios with **concrete illustrative dollar-amount math comparisons** (e.g., `$X` vs `$Y` annual tax/interest saved or 10-yr compounding delta using `.cond-line` + `.split-row` + `.mono` numbers, labeled "Illustrative math").
+   - Slide 7 (ONE-ACTION CHECKLIST + CTA): 3 crisp `.check-item` steps you can finish in 10 minutes + `.card-action` Save/Follow & **explicit comment CTA** (e.g., prompt readers to comment a specific 1-word keyword or their current step number) mentioning `{brand}` + `<p class="tiny-disclaimer">{fin_mod.SHORT_DISCLAIMER}</p>`.
+8. CAPTION ALIGNMENT: `caption` MUST mirror the EXACT topic & steps of these 7 slides, include an explicit comment question/keyword CTA to drive engagement, list verified sources in the caption (NOT in slide footers), include full educational disclaimer + 5 US personal finance hashtags.
 
 RETURN STRICT JSON ONLY:
 {{
@@ -587,6 +587,21 @@ RETURN STRICT JSON ONLY:
 # PPT Carousel Renderer (60 Carousels -> JPEGs + caption.txt -> 3 Channel Zips)
 # ---------------------------------------------------------------------------
 
+_INTERNAL_ID_RE = re.compile(
+    r"\b(?:FIN|HLT|REL|AG|GQ|AI)_(?:PPT|BIO|ADV|STY|REEL|NEWS)_\d+\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_internal_ids(text: str) -> str:
+    """Remove any accidentally leaked internal pipeline IDs (e.g. HLT_PPT_017, REL_PPT_018) from visible copy."""
+    if not text:
+        return text
+    cleaned = _INTERNAL_ID_RE.sub("", text)
+    cleaned = re.sub(r"\s*·\s*(?=<|$)", "", cleaned)
+    return cleaned
+
+
 def _render_single_ppt(item: dict, spec: dict, out_dir: Path, img_model: str) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -609,10 +624,10 @@ def _render_single_ppt(item: dict, spec: dict, out_dir: Path, img_model: str) ->
         br = p.chromium.launch(headless=True)
         pg = br.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
         for idx, sl in enumerate(slides, 1):
-            tag = html_lib.escape(str(sl.get("tag", f"SLIDE {idx}")))
-            body_html = sl.get("html", "")
+            tag = html_lib.escape(_strip_internal_ids(str(sl.get("tag", f"SLIDE {idx}"))))
+            body_html = _strip_internal_ids(sl.get("html", ""))
             if pl == "fin_ppt":
-                memo_id = html_lib.escape(item.get("memo_id", "MEMO"))
+                memo_id = html_lib.escape(_strip_internal_ids(item.get("memo_id", "MEMO")))
                 doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{fin_mod.SHELL_CSS}\n{custom_css}</style></head>
                 <body>
                   <div class="paper-frame"></div>
@@ -631,7 +646,7 @@ def _render_single_ppt(item: dict, spec: dict, out_dir: Path, img_model: str) ->
                 <body>
                   <div class="lab-header">
                     <div class="lab-brand"><span class="lab-dot"></span>{html_lib.escape(brand)}</div>
-                    <div class="lab-tag">BIOMECHANICS LAB · {item['id']}</div>
+                    <div class="lab-tag">BIOMECHANICS LAB · ANATOMY GUIDE</div>
                   </div>
                   <div class="slide-stage" id="slide-stage">{body_html}</div>
                   <div class="lab-footer">
@@ -645,7 +660,7 @@ def _render_single_ppt(item: dict, spec: dict, out_dir: Path, img_model: str) ->
                   <div class="inner-border"></div>
                   <div class="psy-header">
                     <div class="psy-brand">{html_lib.escape(brand)}</div>
-                    <div class="psy-series">NOTES ON CONNECTION · {item['id']}</div>
+                    <div class="psy-series">NOTES ON CONNECTION</div>
                   </div>
                   <div class="slide-stage" id="slide-stage">{body_html}</div>
                   <div class="psy-footer">
@@ -653,6 +668,8 @@ def _render_single_ppt(item: dict, spec: dict, out_dir: Path, img_model: str) ->
                     <span>{"SWIPE → " if idx == 1 else ""}{idx} / {n_slides}</span>
                   </div>
                 </body></html>"""
+            if _INTERNAL_ID_RE.search(doc):
+                raise RuntimeError(f"Internal ID leak guard triggered on {item['id']} slide {idx}!")
 
             hp = out_dir / f"slide_{idx}.html"
             jp = out_dir / f"slide_{idx}.jpg"

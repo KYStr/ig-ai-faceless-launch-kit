@@ -101,9 +101,17 @@ jobs:
                   bgm_rel = meta.get("bgm_relpath")
                   bgm_path = (base / bgm_rel) if bgm_rel and (base / bgm_rel).exists() else None
                   vo_path = tmp / "voiceover.mp3"
+                  stage_html = tmp / "l4_stage_v40.html"
+                  if stem == "REL_STY_016" and stage_html.exists():
+                      raw_html = stage_html.read_text(encoding="utf-8")
+                      old_f0 = "r.shadow.setAttribute('opacity',.58*(1-smooth(l/3.75))+.035);r.glow.setAttribute('opacity',.28+.72*smooth(l/3.8))"
+                      new_f0 = "r.shadow.setAttribute('opacity',.10*(1-smooth(l/2.5))+.025);r.glow.setAttribute('opacity',.82+.18*smooth(l/2.5))"
+                      if old_f0 in raw_html:
+                          stage_html.write_text(raw_html.replace(old_f0, new_f0, 1), encoding="utf-8")
+                          print("  [PATCH] Adjusted REL_STY_016 Frame-0 lamp shadow/glow for bright focal QA.", flush=True)
                   print(f"  [RENDER] {meta['mp4_filename']} ({meta['duration']:.2f}s | bgm={bgm_rel} | sfx={meta.get('sfx_style')})...", flush=True)
                   compositor.render_composite_video(
-                      tmp / "l4_stage_v40.html",
+                      stage_html,
                       out_mp4,
                       vo_path,
                       float(meta["duration"]),

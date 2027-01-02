@@ -34,6 +34,7 @@ EST = ZoneInfo("America/New_York")
 REPO = os.environ.get("GITHUB_REPOSITORY", "KYStr/ig-ai-faceless-launch-kit")
 STATE_FILE = BASE_DIR / "studio" / "vault_publish_state.json"
 NEWS_HISTORY_FILE = BASE_DIR / "studio" / "news_history.json"
+NEWS_RELEASE = "daily-news-media"
 
 
 def load_state() -> dict:
@@ -258,6 +259,35 @@ def list_release_assets(tag: str) -> list[dict]:
     return json.loads(out).get("assets", [])
 
 
+def ensure_release(tag: str, title: str, notes: str = "") -> None:
+    """Create the GitHub Release `tag` if it does not already exist."""
+    chk = subprocess.run(
+        ["gh", "release", "view", tag, "--repo", REPO],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if chk.returncode != 0:
+        subprocess.run(
+            [
+                "gh", "release", "create", tag, "--repo", REPO,
+                "--title", title,
+                "--notes", notes or f"Auto-managed release assets for {tag}.",
+            ],
+            check=True,
+        )
+
+
+def upload_release_files(tag: str, files: list[Path | str]) -> None:
+    """Upload one or more files to GitHub Release `tag` with `--clobber`."""
+    paths = [str(f) for f in files if f and Path(f).exists()]
+    if not paths:
+        return
+    subprocess.run(
+        ["gh", "release", "upload", tag, "--repo", REPO, "--clobber"] + paths,
+        check=True,
+    )
+
+
 def run_vault_reel_slot(prefix: str, state_key: str, state: dict, dry_run: bool) -> None:
     assets = list_release_assets("vault-rendered-mp4s")
     asset_map = {a["name"]: a["url"] for a in assets}
@@ -335,50 +365,40 @@ def run_news_prep_and_carousel(state: dict, dry_run: bool) -> None:
     res = produce_news_pair(title, url, slug, render_video=not dry_run)
     work_dir = Path(res["work_dir"])
 
-    # Ensure daily-news-media release exists
-    subprocess.run(
-        ["gh", "release", "view", "daily-news-media", "--repo", REPO],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+    ensure_release(
+        NEWS_RELEASE,
+        "Daily Real-Source AI News Media",
+        "Auto-generated daily AI news Carousels & broadcast Reels with real source photos.",
     )
-    if subprocess.run(
-        ["gh", "release", "view", "daily-news-media", "--repo", REPO],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    ).returncode != 0:
-        subprocess.run(
-            [
-                "gh", "release", "create", "daily-news-media", "--repo", REPO,
-                "--title", "Daily Real-Source AI News Media",
-                "--notes", "Auto-generated daily AI news Carousels & broadcast Reels with real source photos.",
-            ],
-            check=True,
-        )
 
-    # Rename slides & mp4 with unique date prefix before uploading to release
+    # Rename slides, mp4 & captions with unique date prefix before uploading to release
     slide_urls: list[str] = []
-    upload_paths: list[str] = []
+    upload_paths: list[Path] = []
     for idx, sp in enumerate(res["slides"], 1):
         dst = work_dir / f"{prefix}_slide_{idx}.jpg"
         Path(sp).rename(dst)
-        upload_paths.append(str(dst))
-        slide_urls.append(f"https://github.com/{REPO}/releases/download/daily-news-media/{dst.name}")
+        upload_paths.append(dst)
+        slide_urls.append(f"https://github.com/{REPO}/releases/download/{NEWS_RELEASE}/{dst.name}")
+
+    car_caption = (work_dir / "carousel_caption.txt").read_text(encoding="utf-8").strip()
+    reel_caption = (work_dir / "reel_caption.txt").read_text(encoding="utf-8").strip()
+
+    car_cap_dst = work_dir / f"{prefix}_carousel_caption.txt"
+    car_cap_dst.write_text(car_caption, encoding="utf-8")
+    upload_paths.append(car_cap_dst)
 
     mp4_url = ""
     if res.get("mp4") and Path(res["mp4"]).exists():
         dst_mp4 = work_dir / f"{prefix}.mp4"
         Path(res["mp4"]).rename(dst_mp4)
-        upload_paths.append(str(dst_mp4))
-        mp4_url = f"https://github.com/{REPO}/releases/download/daily-news-media/{dst_mp4.name}"
+        upload_paths.append(dst_mp4)
+        mp4_url = f"https://github.com/{REPO}/releases/download/{NEWS_RELEASE}/{dst_mp4.name}"
+        reel_cap_dst = work_dir / f"{prefix}_reel_caption.txt"
+        reel_cap_dst.write_text(reel_caption, encoding="utf-8")
+        upload_paths.append(reel_cap_dst)
 
     if not dry_run:
-        subprocess.run(
-            ["gh", "release", "upload", "daily-news-media", "--repo", REPO, "--clobber"] + upload_paths,
-            check=True,
-        )
-
-    car_caption = (work_dir / "carousel_caption.txt").read_text(encoding="utf-8").strip()
-    reel_caption = (work_dir / "reel_caption.txt").read_text(encoding="utf-8").strip()
+        upload_release_files(NEWS_RELEASE, upload_paths)
 
     # Publish 5-Slide News PPT Carousel NOW!
     mid = publish_carousel_urls(slide_urls, car_caption, dry_run=dry_run)

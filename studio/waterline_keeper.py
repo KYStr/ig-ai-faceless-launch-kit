@@ -127,7 +127,7 @@ def run_keeper(target_pipeline: str = "all", dry_run: bool = False) -> dict:
             print(f"[Waterline Keeper] Building fresh AI news buffer pair -> {pick['title']}", flush=True)
             res = produce_news_pair(pick["title"], pick["url"], prefix, make_reel=(news_reel_need > built))
 
-            # Upload carousel slides if news PPT needs buffer
+            # Upload carousel slides + caption if news PPT needs buffer
             if news_ppt_need > built:
                 slide_files = []
                 for idx, sp in enumerate(res["carousel_slides"], 1):
@@ -135,9 +135,12 @@ def run_keeper(target_pipeline: str = "all", dry_run: bool = False) -> dict:
                     dst = src.parent / f"{prefix}_slide_{idx}.jpg"
                     src.rename(dst)
                     slide_files.append(dst)
-                va.upload_release_files(va.NEWS_RELEASE, slide_files)
+                cap_src = Path(res["carousel_caption"])
+                cap_txt = cap_src.read_text(encoding="utf-8").strip()
+                cap_dst = cap_src.parent / f"{prefix}_carousel_caption.txt"
+                cap_dst.write_text(cap_txt, encoding="utf-8")
+                va.upload_release_files(va.NEWS_RELEASE, slide_files + [cap_dst])
                 image_urls = [f"https://github.com/{REPO}/releases/download/{va.NEWS_RELEASE}/{f.name}" for f in slide_files]
-                cap_txt = Path(res["carousel_caption"]).read_text(encoding="utf-8").strip()
                 buf_ppt = va_state.setdefault("news_buffer_ppt", [])
                 if len(buf_ppt) < 10:
                     buf_ppt.append({"prefix": prefix, "title": pick["title"], "image_urls": image_urls, "caption": cap_txt, "created_at": datetime.now(EST).isoformat()})
