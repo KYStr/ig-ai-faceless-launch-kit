@@ -53,7 +53,8 @@
     "news_20261217_claude-conjectures_carousel",
     "news_20261217_claude-conjectures_reel",
     "news_20261218_gemini-helium_carousel",
-    "news_20261218_gemini-helium_reel"
+    "news_20261218_gemini-helium_reel",
+    "news_20270102_0846_river-1-base-2-66t-paramet_reel"
   ],
   "pending_news_reel": null,
   "daily_done": {
@@ -350,6 +351,12 @@
       "item": "GQ_020_images.mp4",
       "ig_media_id": "17949522039402512",
       "published_at_est": "2027-01-02T08:12:01.237911-05:00"
+    },
+    {
+      "slot": "news-reel",
+      "item": "River-1-Base: 2.66T-parameter open-weight model",
+      "ig_media_id": "18134735683849906",
+      "published_at_est": "2027-01-02T09:17:08.750659-05:00"
     }
   ],
   "news_buffer_ppt": [
@@ -381,13 +388,6 @@
     }
   ],
   "news_buffer_reels": [
-    {
-      "prefix": "news_20270102_0846_river-1-base-2-66t-paramet",
-      "title": "River-1-Base: 2.66T-parameter open-weight model",
-      "mp4_asset": "news_20270102_0846_river-1-base-2-66t-paramet_reel.mp4",
-      "caption_asset": "news_20270102_0846_river-1-base-2-66t-paramet_reel_caption.txt",
-      "created_at": "2027-01-02T08:50:00.998336-05:00"
-    },
     {
       "prefix": "news_20270102_0850_localhost-has-automatic-su",
       "title": "localhost has automatic subdomains",
