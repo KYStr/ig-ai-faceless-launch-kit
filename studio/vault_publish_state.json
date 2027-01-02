@@ -351,5 +351,49 @@
       "ig_media_id": "17949522039402512",
       "published_at_est": "2027-01-02T08:12:01.237911-05:00"
     }
+  ],
+  "news_buffer_ppt": [
+    {
+      "prefix": "news_20270102_0846_river-1-base-2-66t-paramet",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "image_urls": [
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0846_river-1-base-2-66t-paramet_slide_1.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0846_river-1-base-2-66t-paramet_slide_2.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0846_river-1-base-2-66t-paramet_slide_3.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0846_river-1-base-2-66t-paramet_slide_4.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0846_river-1-base-2-66t-paramet_slide_5.jpg"
+      ],
+      "caption": "River’s most interesting result is a loss score, not a chatbot demo. On its private late-December set of 444 open-source files, River reports 0.1856 bits per byte for River-1-Base, the lowest loss among the models shown on that chart. Lower loss means better prediction of the held-out text in that test; it doesn’t establish better code edits, more reliable tool use, or lower serving costs. The evaluation also used 4K-token windows, so it doesn’t validate performance across the full million-token context.\n\nIf you’re evaluating it, start with recent repo tasks your current model struggles with. Hold the prompt and token budget fixed, score whether each patch passes tests, then compare latency and cost per successful task. Check the weight license before committing engineering time.\n\nSource: river.ai · Jan 2027\n\nSave this for your next model eval and follow @agentkystr for AI release coverage. #OpenWeightModels #ModelEvaluation #LLMInference #LongContextAI #FoundationModels",
+      "created_at": "2027-01-02T08:49:44.021167-05:00"
+    },
+    {
+      "prefix": "news_20270102_0850_localhost-has-automatic-su",
+      "title": "localhost has automatic subdomains",
+      "image_urls": [
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0850_localhost-has-automatic-su_slide_1.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0850_localhost-has-automatic-su_slide_2.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0850_localhost-has-automatic-su_slide_3.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0850_localhost-has-automatic-su_slide_4.jpg",
+        "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0850_localhost-has-automatic-su_slide_5.jpg"
+      ],
+      "caption": "A frontend and backend can run on the same laptop without sharing a browser origin. That makes this setup useful for catching cross-origin bugs before staging, especially if your deployed UI and API already live on different hostnames.\n\nTry it with two services you already run. Give each a .localhost name, keep their existing ports, and update the frontend’s API base URL. If your dev server rejects the hostname, check its allowed-host settings. Then open DevTools and test one real API call. If the browser blocks it, check whether the API allows the frontend’s exact origin, including its port.\n\nOne distinction worth keeping: a secure context is a browser classification, not encrypted transport. Use a TLS-enabled environment to validate actual HTTPS behavior.\n\nSource: charemza.name · Jan 2027\n\nSave this for your next local setup and follow @agentkystr for more builder tips.\n\n#Localhost #LocalDev #WebDevTools #BrowserSecurity #DevWorkflow",
+      "created_at": "2027-01-02T08:53:06.647429-05:00"
+    }
+  ],
+  "news_buffer_reels": [
+    {
+      "prefix": "news_20270102_0846_river-1-base-2-66t-paramet",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "mp4_asset": "news_20270102_0846_river-1-base-2-66t-paramet_reel.mp4",
+      "caption_asset": "news_20270102_0846_river-1-base-2-66t-paramet_reel_caption.txt",
+      "created_at": "2027-01-02T08:50:00.998336-05:00"
+    },
+    {
+      "prefix": "news_20270102_0850_localhost-has-automatic-su",
+      "title": "localhost has automatic subdomains",
+      "mp4_asset": "news_20270102_0850_localhost-has-automatic-su_reel.mp4",
+      "caption_asset": "news_20270102_0850_localhost-has-automatic-su_reel_caption.txt",
+      "created_at": "2027-01-02T08:53:20.784416-05:00"
+    }
   ]
 }

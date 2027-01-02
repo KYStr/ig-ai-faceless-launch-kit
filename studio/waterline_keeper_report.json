@@ -1,0 +1,114 @@
+{
+  "checked_at": "2027-01-02T13:45:54Z",
+  "master_enabled": true,
+  "daily_budget_cap_usd": 15.0,
+  "target_pipeline": "all",
+  "actions": [
+    {
+      "pipeline": "ag_gq_reels",
+      "status": "replenish_queued",
+      "in_vault": 29,
+      "waterline": 50,
+      "deficit": 21,
+      "est_cost_usd": 6.72,
+      "note": "缺口 21 件（預估 5 折成本 $6.72，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "ag_ai_reels",
+      "status": "replenish_queued",
+      "in_vault": 32,
+      "waterline": 50,
+      "deficit": 18,
+      "est_cost_usd": 5.76,
+      "note": "缺口 18 件（預估 5 折成本 $5.76，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "ag_ppt",
+      "status": "replenish_queued",
+      "in_vault": 45,
+      "waterline": 50,
+      "deficit": 5,
+      "est_cost_usd": 0.4,
+      "note": "缺口 5 件（預估 5 折成本 $0.4，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "fin_ppt",
+      "status": "replenish_queued",
+      "in_vault": 21,
+      "waterline": 24,
+      "deficit": 3,
+      "est_cost_usd": 0.24,
+      "note": "缺口 3 件（預估 5 折成本 $0.24，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "fin_reels",
+      "status": "paused_manual",
+      "in_vault": 0,
+      "waterline": 3,
+      "deficit": 3,
+      "note": "低於水位，但此產線自動補貨為關閉狀態"
+    },
+    {
+      "pipeline": "hlt_ppt",
+      "status": "replenish_queued",
+      "in_vault": 21,
+      "waterline": 30,
+      "deficit": 9,
+      "est_cost_usd": 0.72,
+      "note": "缺口 9 件（預估 5 折成本 $0.72，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "hlt_biomech",
+      "status": "replenish_queued",
+      "in_vault": 41,
+      "waterline": 45,
+      "deficit": 4,
+      "est_cost_usd": 1.28,
+      "note": "缺口 4 件（預估 5 折成本 $1.28，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "rel_ppt",
+      "status": "replenish_queued",
+      "in_vault": 21,
+      "waterline": 30,
+      "deficit": 9,
+      "est_cost_usd": 0.72,
+      "note": "缺口 9 件（預估 5 折成本 $0.72，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "rel_advice",
+      "status": "replenish_queued",
+      "in_vault": 31,
+      "waterline": 40,
+      "deficit": 9,
+      "est_cost_usd": 2.88,
+      "note": "缺口 9 件（預估 5 折成本 $2.88，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "rel_story",
+      "status": "replenish_queued",
+      "in_vault": 30,
+      "waterline": 40,
+      "deficit": 10,
+      "est_cost_usd": 3.2,
+      "note": "缺口 10 件（預估 5 折成本 $3.2，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "ag_news_pair",
+      "status": "replenished_live",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "note": "已補進時效新聞緩衝槽 (news_20270102_0846_river-1-base-2-66t-paramet)"
+    },
+    {
+      "pipeline": "ag_news_pair",
+      "status": "replenished_live",
+      "title": "localhost has automatic subdomains",
+      "note": "已補進時效新聞緩衝槽 (news_20270102_0850_localhost-has-automatic-su)"
+    }
+  ],
+  "summary": {
+    "full_auto_stopped": 0,
+    "below_waterline": 12,
+    "replenished": 2
+  }
+}
