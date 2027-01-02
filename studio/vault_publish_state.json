@@ -17,7 +17,8 @@
     "GQ_017_grades.mp4",
     "GQ_018_groups.mp4",
     "GQ_019_hours.mp4",
-    "GQ_020_images.mp4"
+    "GQ_020_images.mp4",
+    "GQ_021_json.mp4"
   ],
   "published_ai": [
     "AI_003_open-webui.mp4",
@@ -371,6 +372,12 @@
       "item": "localhost has automatic subdomains",
       "ig_media_id": "18204125641395166",
       "published_at_est": "2027-01-02T09:23:31.858345-05:00"
+    },
+    {
+      "slot": "published_gq",
+      "item": "GQ_021_json.mp4",
+      "ig_media_id": "17920638024577224",
+      "published_at_est": "2027-01-02T14:25:45.245318-05:00"
     }
   ],
   "news_buffer_ppt": [
