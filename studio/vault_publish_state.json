@@ -35,7 +35,8 @@
     "AI_015_smolagents.mp4",
     "AI_016_agno.mp4",
     "AI_017_cline.mp4",
-    "AI_018_aider.mp4"
+    "AI_018_aider.mp4",
+    "AI_027_mem0.mp4"
   ],
   "published_carousels": [
     "CAR_001",
@@ -357,6 +358,12 @@
       "item": "River-1-Base: 2.66T-parameter open-weight model",
       "ig_media_id": "18134735683849906",
       "published_at_est": "2027-01-02T09:17:08.750659-05:00"
+    },
+    {
+      "slot": "instant:published_ai",
+      "item": "AI_027_mem0.mp4",
+      "ig_media_id": "18136933796486168",
+      "published_at_est": "2027-01-02T09:19:50.119367-05:00"
     }
   ],
   "news_buffer_ppt": [

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:17:11Z",
+  "generated_at": "2027-01-02T14:19:51Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -577,12 +577,6 @@
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_026_deepeval.mp4"
             },
             {
-              "id": "AI_027_mem0",
-              "title": "AI 027 mem0",
-              "status": "mp4_ready",
-              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_027_mem0.mp4"
-            },
-            {
               "id": "AI_028_letta",
               "title": "AI 028 letta",
               "status": "mp4_ready",
@@ -817,6 +811,12 @@
               "title": "AI 018 aider",
               "status": "published",
               "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_018_aider.mp4"
+            },
+            {
+              "id": "AI_027_mem0",
+              "title": "AI 027 mem0",
+              "status": "published",
+              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/vault-rendered-mp4s/AI_027_mem0.mp4"
             }
           ],
           "queued": [],
@@ -2413,6 +2413,13 @@
   "publish_history": [
     {
       "channel": "@agentkystr",
+      "slot": "instant:published_ai",
+      "item": "AI_027_mem0.mp4",
+      "ig_media_id": "18136933796486168",
+      "published_at": "2027-01-02T09:19:50.119367-05:00"
+    },
+    {
+      "channel": "@agentkystr",
       "slot": "news-reel",
       "item": "River-1-Base: 2.66T-parameter open-weight model",
       "ig_media_id": "18134735683849906",
@@ -2683,23 +2690,36 @@
       "item": "GQ_006_checksum.mp4",
       "ig_media_id": "18138916999779677",
       "published_at": "2026-12-16T17:12:27.543133-05:00"
-    },
-    {
-      "channel": "@agentkystr",
-      "slot": "news-reel",
-      "item": "We call upon Congress to protect open source and open-weight A.I.",
-      "ig_media_id": "18137086084763439",
-      "published_at": "2026-12-16T07:32:20.991358-05:00"
     }
   ],
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2027-01-02T14:18:59Z",
+      "databaseId": 53309527089,
+      "event": "workflow_dispatch",
+      "status": "in_progress",
+      "updatedAt": "2027-01-02T14:19:02Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309527089",
+      "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2027-01-02T14:17:28Z",
+      "databaseId": 53309352811,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "updatedAt": "2027-01-02T14:18:49Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309352811",
+      "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
+    },
+    {
+      "conclusion": "success",
       "createdAt": "2027-01-02T14:15:21Z",
       "databaseId": 53309108011,
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "updatedAt": "2027-01-02T14:15:38Z",
+      "status": "completed",
+      "updatedAt": "2027-01-02T14:17:19Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309108011",
       "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
     },
@@ -2792,26 +2812,6 @@
       "updatedAt": "2027-01-02T11:54:59Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53293750741",
       "workflowName": "Verify Instagram Connection"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2027-01-02T07:48:58Z",
-      "databaseId": 53268303490,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2027-01-02T07:49:15Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53268303490",
-      "workflowName": "IG Slot 5: Real-Source AI News Reel (20:19 EST)"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2027-01-02T06:49:15Z",
-      "databaseId": 53262340364,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2027-01-02T06:50:12Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53262340364",
-      "workflowName": "Waterline Auto-Stop & Replenish Controller"
     }
   ]
 }
