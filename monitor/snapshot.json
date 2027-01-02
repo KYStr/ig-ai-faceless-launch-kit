@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:19:51Z",
+  "generated_at": "2027-01-02T14:23:33Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -1214,14 +1214,7 @@
           "schedule": "每日 20:19 EST (Slot 5)",
           "voice": "Fish Ethan (536d3a5e) · 1.12x",
           "drive_url": "https://drive.google.com/drive/folders/1v60TS4eg7qeKWzEcuWeiHEfglhgT1okN",
-          "in_vault": [
-            {
-              "id": "news_20270102_0850_localhost-has-automatic-su",
-              "title": "localhost has automatic subdomains",
-              "status": "mp4_ready",
-              "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/releases/download/daily-news-media/news_20270102_0850_localhost-has-automatic-su_reel.mp4"
-            }
-          ],
+          "in_vault": [],
           "published": [
             {
               "id": "news_20261216_we-call-upon-congress-to-pro_reel",
@@ -1250,6 +1243,12 @@
             {
               "id": "news_20270102_0846_river-1-base-2-66t-paramet_reel",
               "title": "news 20270102 0846 river-1-base-2-66t-paramet",
+              "status": "published",
+              "url": ""
+            },
+            {
+              "id": "news_20270102_0850_localhost-has-automatic-su_reel",
+              "title": "news 20270102 0850 localhost-has-automatic-su",
               "status": "published",
               "url": ""
             }
@@ -2413,6 +2412,13 @@
   "publish_history": [
     {
       "channel": "@agentkystr",
+      "slot": "news-reel",
+      "item": "localhost has automatic subdomains",
+      "ig_media_id": "18204125641395166",
+      "published_at": "2027-01-02T09:23:31.858345-05:00"
+    },
+    {
+      "channel": "@agentkystr",
       "slot": "instant:published_ai",
       "item": "AI_027_mem0.mp4",
       "ig_media_id": "18136933796486168",
@@ -2683,23 +2689,36 @@
       "item": "CAR_003_prompt-patterns",
       "ig_media_id": "18291574459292339",
       "published_at": "2026-12-16T18:29:02.345467-05:00"
-    },
-    {
-      "channel": "@agentkystr",
-      "slot": "published_gq",
-      "item": "GQ_006_checksum.mp4",
-      "ig_media_id": "18138916999779677",
-      "published_at": "2026-12-16T17:12:27.543133-05:00"
     }
   ],
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2027-01-02T14:22:01Z",
+      "databaseId": 53309887848,
+      "event": "workflow_dispatch",
+      "status": "in_progress",
+      "updatedAt": "2027-01-02T14:22:05Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309887848",
+      "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2027-01-02T14:20:06Z",
+      "databaseId": 53309659174,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "updatedAt": "2027-01-02T14:21:52Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309659174",
+      "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
+    },
+    {
+      "conclusion": "success",
       "createdAt": "2027-01-02T14:18:59Z",
       "databaseId": 53309527089,
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "updatedAt": "2027-01-02T14:19:02Z",
+      "status": "completed",
+      "updatedAt": "2027-01-02T14:19:56Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309527089",
       "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
     },
@@ -2792,26 +2811,6 @@
       "updatedAt": "2027-01-02T12:33:20Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53297862846",
       "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2027-01-02T12:30:47Z",
-      "databaseId": 53297670245,
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "updatedAt": "2027-01-02T12:30:53Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53297670245",
-      "workflowName": "Verify Instagram Connection"
-    },
-    {
-      "conclusion": "failure",
-      "createdAt": "2027-01-02T11:54:52Z",
-      "databaseId": 53293750741,
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "updatedAt": "2027-01-02T11:54:59Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53293750741",
-      "workflowName": "Verify Instagram Connection"
     }
   ]
 }

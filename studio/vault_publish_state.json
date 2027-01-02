@@ -55,7 +55,8 @@
     "news_20261217_claude-conjectures_reel",
     "news_20261218_gemini-helium_carousel",
     "news_20261218_gemini-helium_reel",
-    "news_20270102_0846_river-1-base-2-66t-paramet_reel"
+    "news_20270102_0846_river-1-base-2-66t-paramet_reel",
+    "news_20270102_0850_localhost-has-automatic-su_reel"
   ],
   "pending_news_reel": null,
   "daily_done": {
@@ -364,6 +365,12 @@
       "item": "AI_027_mem0.mp4",
       "ig_media_id": "18136933796486168",
       "published_at_est": "2027-01-02T09:19:50.119367-05:00"
+    },
+    {
+      "slot": "news-reel",
+      "item": "localhost has automatic subdomains",
+      "ig_media_id": "18204125641395166",
+      "published_at_est": "2027-01-02T09:23:31.858345-05:00"
     }
   ],
   "news_buffer_ppt": [
@@ -394,13 +401,5 @@
       "created_at": "2027-01-02T08:53:06.647429-05:00"
     }
   ],
-  "news_buffer_reels": [
-    {
-      "prefix": "news_20270102_0850_localhost-has-automatic-su",
-      "title": "localhost has automatic subdomains",
-      "mp4_asset": "news_20270102_0850_localhost-has-automatic-su_reel.mp4",
-      "caption_asset": "news_20270102_0850_localhost-has-automatic-su_reel_caption.txt",
-      "created_at": "2027-01-02T08:53:20.784416-05:00"
-    }
-  ]
+  "news_buffer_reels": []
 }
