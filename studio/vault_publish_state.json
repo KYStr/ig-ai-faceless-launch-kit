@@ -401,5 +401,20 @@
       "created_at": "2027-01-02T08:53:06.647429-05:00"
     }
   ],
-  "news_buffer_reels": []
+  "news_buffer_reels": [
+    {
+      "prefix": "news_20270102_1337_river-1-base-2-66t-paramet",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "mp4_asset": "news_20270102_1337_river-1-base-2-66t-paramet_reel.mp4",
+      "caption_asset": "news_20270102_1337_river-1-base-2-66t-paramet_reel_caption.txt",
+      "created_at": "2027-01-02T13:40:37.871223-05:00"
+    },
+    {
+      "prefix": "news_20270102_1340_localhost-has-automatic-su",
+      "title": "localhost has automatic subdomains",
+      "mp4_asset": "news_20270102_1340_localhost-has-automatic-su_reel.mp4",
+      "caption_asset": "news_20270102_1340_localhost-has-automatic-su_reel_caption.txt",
+      "created_at": "2027-01-02T13:44:08.005153-05:00"
+    }
+  ]
 }

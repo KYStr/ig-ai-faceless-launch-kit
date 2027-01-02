@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T13:45:54Z",
+  "checked_at": "2027-01-02T18:37:07Z",
   "master_enabled": true,
   "daily_budget_cap_usd": 15.0,
   "target_pipeline": "all",
@@ -16,11 +16,11 @@
     {
       "pipeline": "ag_ai_reels",
       "status": "replenish_queued",
-      "in_vault": 32,
+      "in_vault": 31,
       "waterline": 50,
-      "deficit": 18,
-      "est_cost_usd": 5.76,
-      "note": "缺口 18 件（預估 5 折成本 $5.76，待下輪 Batch 補齊）"
+      "deficit": 19,
+      "est_cost_usd": 6.08,
+      "note": "缺口 19 件（預估 5 折成本 $6.08，待下輪 Batch 補齊）"
     },
     {
       "pipeline": "ag_ppt",
@@ -30,6 +30,13 @@
       "deficit": 5,
       "est_cost_usd": 0.4,
       "note": "缺口 5 件（預估 5 折成本 $0.4，待下輪 Batch 補齊）"
+    },
+    {
+      "pipeline": "ag_news_ppt",
+      "status": "auto_stopped_full",
+      "in_vault": 2,
+      "waterline": 2,
+      "note": "水位已達標，自動停機待機"
     },
     {
       "pipeline": "fin_ppt",
@@ -97,18 +104,18 @@
       "pipeline": "ag_news_pair",
       "status": "replenished_live",
       "title": "River-1-Base: 2.66T-parameter open-weight model",
-      "note": "已補進時效新聞緩衝槽 (news_20270102_0846_river-1-base-2-66t-paramet)"
+      "note": "已補進時效新聞緩衝槽 (news_20270102_1337_river-1-base-2-66t-paramet)"
     },
     {
       "pipeline": "ag_news_pair",
       "status": "replenished_live",
       "title": "localhost has automatic subdomains",
-      "note": "已補進時效新聞緩衝槽 (news_20270102_0850_localhost-has-automatic-su)"
+      "note": "已補進時效新聞緩衝槽 (news_20270102_1340_localhost-has-automatic-su)"
     }
   ],
   "summary": {
-    "full_auto_stopped": 0,
-    "below_waterline": 12,
+    "full_auto_stopped": 1,
+    "below_waterline": 11,
     "replenished": 2
   }
 }
