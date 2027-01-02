@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:23:33Z",
+  "generated_at": "2027-01-02T15:23:36Z",
   "repo": "KYStr/ig-ai-faceless-launch-kit",
   "drive_root_url": "https://drive.google.com/drive/folders/1E_Fz2LwN5RR-28qrv9d23ChuT2qIOjMK",
   "waterlines_config": {
@@ -2694,11 +2694,21 @@
   "recent_runs": [
     {
       "conclusion": "",
+      "createdAt": "2027-01-02T15:23:23Z",
+      "databaseId": 53317018306,
+      "event": "schedule",
+      "status": "in_progress",
+      "updatedAt": "2027-01-02T15:23:26Z",
+      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53317018306",
+      "workflowName": "Update Live Production Monitor Snapshot"
+    },
+    {
+      "conclusion": "success",
       "createdAt": "2027-01-02T14:22:01Z",
       "databaseId": 53309887848,
       "event": "workflow_dispatch",
-      "status": "in_progress",
-      "updatedAt": "2027-01-02T14:22:05Z",
+      "status": "completed",
+      "updatedAt": "2027-01-02T14:23:40Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53309887848",
       "workflowName": "Console On-Demand Instant Publish (Fire Next / Pick Item / Build News Now)"
     },
@@ -2801,16 +2811,6 @@
       "updatedAt": "2027-01-02T13:10:52Z",
       "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53301936585",
       "workflowName": "Verify Instagram Connection"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2027-01-02T12:32:29Z",
-      "databaseId": 53297862846,
-      "event": "schedule",
-      "status": "completed",
-      "updatedAt": "2027-01-02T12:33:20Z",
-      "url": "https://github.com/KYStr/ig-ai-faceless-launch-kit/actions/runs/53297862846",
-      "workflowName": "Astra 50%-Off Batch Orchestrator (100 Reels + 60 PPTs)"
     }
   ]
 }
