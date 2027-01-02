@@ -134,6 +134,14 @@ def _publish_or_create_news(state: dict, pipeline_id: str, item_id: str, dry_run
             if item_id and item_id.upper() != "NEXT":
                 idx = next((i for i, x in enumerate(buf) if x.get("prefix") == item_id), 0)
             chosen = buf.pop(idx)
+            if not chosen.get("video_url") and chosen.get("mp4_asset"):
+                chosen["video_url"] = f"https://github.com/{REPO}/releases/download/{va.NEWS_RELEASE}/{chosen['mp4_asset']}"
+            if not chosen.get("caption") and chosen.get("caption_asset"):
+                cap_url = f"https://github.com/{REPO}/releases/download/{va.NEWS_RELEASE}/{chosen['caption_asset']}"
+                try:
+                    chosen["caption"] = urllib.request.urlopen(cap_url, timeout=20).read().decode("utf-8").strip()
+                except Exception:
+                    chosen["caption"] = f"{chosen.get('title', 'Breaking AI News')}\n\nFollow @agentkystr for daily AI intel.\n\n#AINews #AITools #Automation"
             state["pending_news_reel"] = chosen
             state["news_buffer_reels"] = buf
             va.save_state(state)
